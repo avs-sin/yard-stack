@@ -8,6 +8,9 @@ export type ProductCategory =
   | 'Accessories'
   | 'Game'
   | 'Energy Drinks'
+  | 'Cocktail Mixers'
+  | 'Cocktail Syrups'
+  | 'Non-Alcoholic Spirits'
 
 export type Product = {
   id: number

@@ -231,6 +231,7 @@ const ShopView = ({ products }: Props) => {
             <ShopToolbar
               count={filteredProducts.length}
               total={products.length}
+              heading={category === 'all' ? 'All Products' : category}
               sort={sort}
               onSortChange={setSort}
               view={view}
@@ -242,7 +243,10 @@ const ShopView = ({ products }: Props) => {
             />
 
             {filteredProducts.length === 0 ? (
-              <p className='text-muted-foreground py-16 text-center'>No products match your filters.</p>
+              <p className='text-muted-foreground py-16 text-center'>
+                No products match your filters. Browse Energy Drinks, Cocktail Mixers, Cocktail Syrups, or
+                Non-Alcoholic Spirits.
+              </p>
             ) : (
               <>
                 {view === 'grid' ? (

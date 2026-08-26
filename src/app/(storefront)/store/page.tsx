@@ -12,7 +12,8 @@ import { getHomeData } from '@/shopix/server/actions'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Home',
-  description: 'Wholesale Ghost Energy 8.4 oz RTD cases from Next Wave Beverage in Union City.',
+  description:
+    'Wholesale Ghost Energy, LAVA cocktail mixers, and Seven Giants non-alcoholic tequila from Next Wave Beverage in Union City.',
   url: '/store'
 })
 

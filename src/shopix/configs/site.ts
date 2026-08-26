@@ -5,7 +5,7 @@ const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 export const siteConfig = {
   name: 'Next Wave Beverage',
   description:
-    'Wholesale Ghost Energy 8.4 oz RTD cases from Next Wave Beverage in Union City. Authentic flavors. Zero sugars. No BS.',
+    'Wholesale Ghost Energy, LAVA cocktail mixers, and Seven Giants non-alcoholic tequila from Next Wave Beverage in Union City.',
   url: baseUrl,
   ogImage: `${baseUrl}/og-image.png`,
   links: {

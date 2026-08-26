@@ -242,10 +242,10 @@ const CheckoutView = () => {
         <img src='/images/checkout-page/empty-bag.webp' alt='Empty cart' className='mb-6 max-w-72' />
         <h4 className='mb-2 text-xl font-semibold md:text-2xl lg:text-3xl'>No cases in this quote yet</h4>
         <p className='text-muted-foreground text-sm'>
-          Add a published Ghost Energy SKU from the shop. This checkout is a wholesale quote — it does not charge a
-          card.{' '}
+          Add a published SKU from the shop — Ghost Energy, LAVA, or Seven Giants. This checkout is a wholesale quote —
+          it does not charge a card.{' '}
           <Link href='/store/shop' className='text-primary underline underline-offset-4'>
-            Browse Ghost cases
+            Browse the catalog
           </Link>
         </p>
       </div>

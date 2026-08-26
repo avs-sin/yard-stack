@@ -14,6 +14,7 @@ import {
 } from '@/fake-db/caseflow/adapters'
 import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
 import { getCaseflowState, updateCaseflowState } from '@/fake-db/caseflow/store'
+import { ghostPurchaseOrders, ghostSkus, ghostVendorOrders, isGhostSku } from '@/lib/caseflow-ghost'
 import {
   CASEFLOW_SESSION_COOKIE,
   getCaseflowSession,
@@ -54,14 +55,14 @@ export async function getCaseflowSnapshot() {
 
 export async function getCaseflowProducts(): Promise<Product[]> {
   const { session, state } = await getCaseflowSnapshot()
-  let skus = state.skus
+  let skus = ghostSkus(state)
 
   if (session.role === 'vendor') {
     skus = skus.filter(sku => sku.publicationStatus === 'Published')
   }
 
   if (session.role === 'manufacturer') {
-    skus = skus.filter(sku => sku.manufacturerId === session.actorId)
+    skus = skus.filter(sku => sku.manufacturerId === session.actorId && isGhostSku(sku))
   }
 
   return skus.map((item, index) => skuToProduct(item, index))
@@ -73,13 +74,14 @@ export async function getCaseflowOrders(): Promise<Order[]> {
   if (session.role === 'manufacturer') {
     const retailer = state.companies.find(company => company.id === CASEFLOW_IDS.retailer)
 
-    return state.purchaseOrders
+    return ghostPurchaseOrders(state)
       .filter(po => po.manufacturerId === session.actorId)
       .map(po => purchaseOrderToOrder(po, retailer?.name ?? 'Vendor', retailer?.email ?? ''))
   }
 
+  const ghostOrders = ghostVendorOrders(state)
   const orders =
-    session.role === 'vendor' ? state.orders.filter(order => order.retailerId === session.actorId) : state.orders
+    session.role === 'vendor' ? ghostOrders.filter(order => order.retailerId === session.actorId) : ghostOrders
 
   return orders.map(vendorOrderToOrder)
 }
@@ -90,17 +92,10 @@ export async function getCaseflowCustomers(): Promise<Customer[]> {
 
   if (!retailer) return []
 
-  const spent = state.orders
-    .filter(order => order.retailerId === retailer.id)
-    .reduce((sum, order) => sum + order.totalCents, 0)
+  const orders = ghostVendorOrders(state).filter(order => order.retailerId === retailer.id)
+  const spent = orders.reduce((sum, order) => sum + order.totalCents, 0)
 
-  return [
-    retailerToCustomer(
-      retailer,
-      state.orders.filter(order => order.retailerId === retailer.id).length,
-      spent
-    )
-  ]
+  return [retailerToCustomer(retailer, orders.length, spent)]
 }
 
 export async function getCaseflowVendors(): Promise<Vendor[]> {
@@ -109,7 +104,7 @@ export async function getCaseflowVendors(): Promise<Vendor[]> {
 
   if (!manufacturer) return []
 
-  return [manufacturerToVendor(manufacturer, state.skus.filter(sku => sku.manufacturerId === manufacturer.id).length)]
+  return [manufacturerToVendor(manufacturer, ghostSkus(state).filter(sku => sku.manufacturerId === manufacturer.id).length)]
 }
 
 export async function addSkuToCart(skuId: string) {
@@ -122,7 +117,7 @@ export async function addSkuToCart(skuId: string) {
   const state = getCaseflowState()
   const sku = state.skus.find(item => item.id === skuId)
 
-  if (!sku || !isOrderable(sku)) {
+  if (!sku || !isGhostSku(sku) || !isOrderable(sku)) {
     return { ok: false as const, message: 'This SKU cannot be added to the cart' }
   }
 

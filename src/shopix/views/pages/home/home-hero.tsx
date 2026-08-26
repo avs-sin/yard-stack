@@ -98,7 +98,7 @@ const HomeHero = () => {
             </Card>
             <Card className='bg-muted justify-between gap-0 pb-0 shadow-none ring-0'>
               <CardContent className='space-y-4'>
-                <h2 className='text-2xl font-bold sm:text-3xl'>Browse the Ghost case catalog</h2>
+                <h2 className='text-2xl font-bold sm:text-3xl'>Browse the case catalog</h2>
                 <Button
                   variant='outline'
                   size='lg'

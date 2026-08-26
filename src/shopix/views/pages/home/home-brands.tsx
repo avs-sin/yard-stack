@@ -14,7 +14,7 @@ const HomeBrands = ({ brands }: Props) => {
     <section className='py-6 md:py-10 lg:py-14'>
       <ContentLayout>
         <div className='space-y-8'>
-          <h2 className='text-center text-2xl font-bold sm:text-3xl'>Featured Flavors</h2>
+          <h2 className='text-center text-2xl font-bold sm:text-3xl'>Featured Brands</h2>
 
           <div className='relative mx-auto w-8/9 overflow-hidden'>
             <div className='from-background pointer-events-none absolute inset-y-0 left-0 z-1 w-35 bg-linear-to-r to-transparent' />

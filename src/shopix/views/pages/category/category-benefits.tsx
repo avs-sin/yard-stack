@@ -11,7 +11,7 @@ const benefits = [
   {
     icon: TruckIcon,
     title: 'Union City cut-off',
-    description: 'Published Ghost cases ship from the Next Wave warehouse on the Friday restock cycle.'
+    description: 'Published cases ship from the Next Wave warehouse on the Friday restock cycle.'
   },
   {
     icon: WalletIcon,

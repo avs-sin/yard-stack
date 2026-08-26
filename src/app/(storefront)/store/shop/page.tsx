@@ -12,7 +12,8 @@ import { generateMetadata as generateSEOMetadata } from '@/shopix/lib/seo'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Shop',
-  description: 'Browse Ghost Energy cases from Next Wave Beverage. Filter by flavor, pack, and price.',
+  description:
+    'Browse Ghost Energy, LAVA mixers and syrups, and Seven Giants non-alcoholic spirits from Next Wave Beverage.',
   url: '/shop'
 })
 

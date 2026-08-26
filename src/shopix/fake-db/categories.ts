@@ -7,18 +7,18 @@ export const db: Category[] = [
     href: '/store/shop?category=Energy+Drinks'
   },
   {
-    name: '24-Pack Cases',
-    image: '/images/ecommerce-products/orange-cream.webp',
-    href: '/store/shop'
+    name: 'Cocktail Mixers',
+    image: '/images/ecommerce-products/lava-spicy-jalapeno-margarita.webp',
+    href: '/store/shop?category=Cocktail+Mixers'
   },
   {
-    name: 'Single Cans',
-    image: '/images/ecommerce-products/welchs-grape.webp',
-    href: '/store/shop'
+    name: 'Cocktail Syrups',
+    image: '/images/ecommerce-products/lava-simple-syrup.webp',
+    href: '/store/shop?category=Cocktail+Syrups'
   },
   {
-    name: 'Coming Soon',
-    image: '/images/ecommerce-products/strawberry-watermelon.webp',
-    href: '/store/shop'
+    name: 'Non-Alcoholic Spirits',
+    image: '/images/ecommerce-products/seven-giants-blanco.webp',
+    href: '/store/shop?category=Non-Alcoholic+Spirits'
   }
 ]

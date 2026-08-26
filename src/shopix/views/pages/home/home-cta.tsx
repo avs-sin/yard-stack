@@ -21,8 +21,8 @@ const HomeCTA = () => {
                 Ghost Energy cases from Next Wave Beverage.
               </h2>
               <p className='mb-4 max-w-xl text-base lg:text-lg'>
-                8.4 oz RTD cases priced by the case. Published flavors ship from Union City. Scheduled SKUs stay visible
-                until they go live.
+                8.4 oz RTD cases, plus LAVA mixers and syrups and Seven Giants non-alcoholic tequila. Published cases
+                ship from Union City.
               </p>
               <Button
                 size='lg'

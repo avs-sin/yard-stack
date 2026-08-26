@@ -16,6 +16,21 @@ export const categoryFilters: Record<string, CategoryFilterConfig> = {
     priceMin: 26.4,
     priceMax: 54
   },
+  'Cocktail Mixers': {
+    brands: ['LAVA'],
+    priceMin: 56,
+    priceMax: 59.4
+  },
+  'Cocktail Syrups': {
+    brands: ['LAVA'],
+    priceMin: 49.5,
+    priceMax: 66
+  },
+  'Non-Alcoholic Spirits': {
+    brands: ['Seven Giants'],
+    priceMin: 108,
+    priceMax: 108
+  },
   'Beauty & Skincare': {
     brands: ['Bellavita', 'Garnier', 'Lakme', 'Mamaearth', 'Nivea'],
     priceMin: 8.99,

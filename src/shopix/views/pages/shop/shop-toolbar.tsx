@@ -22,6 +22,7 @@ export const sortOptions: { label: string; value: SortKey }[] = [
 type Props = {
   count: number
   total: number
+  heading?: string
   sort: SortKey
   onSortChange: (value: SortKey) => void
   view: 'grid' | 'list'
@@ -29,7 +30,15 @@ type Props = {
   onOpenFilters?: () => void
 }
 
-const ShopToolbar = ({ count, sort, onSortChange, view, onViewChange, onOpenFilters }: Props) => {
+const ShopToolbar = ({
+  count,
+  heading = 'All Products',
+  sort,
+  onSortChange,
+  view,
+  onViewChange,
+  onOpenFilters
+}: Props) => {
   return (
     <div className='flex flex-wrap items-center justify-between gap-4'>
       <div className='flex items-center gap-3'>
@@ -39,7 +48,9 @@ const ShopToolbar = ({ count, sort, onSortChange, view, onViewChange, onOpenFilt
             Filters
           </Button>
         )}
-        <p className='text-xl font-semibold'>All Products ({count})</p>
+        <p className='text-xl font-semibold'>
+          {heading} ({count})
+        </p>
       </div>
 
       <div className='flex flex-wrap items-center gap-3.5'>

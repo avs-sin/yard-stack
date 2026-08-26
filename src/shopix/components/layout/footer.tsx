@@ -22,10 +22,10 @@ const footerLinks = [
   {
     title: 'Explore',
     links: [
-      { title: 'Shop Ghost Energy', href: '/store/shop' },
-      { title: 'Checkout quote', href: '/store/checkout' },
-      { title: 'FAQ', href: '/store/faq' },
-      { title: 'Contact', href: '/store/contact' }
+      { title: 'Shop the catalog', href: '/store/shop' },
+      { title: 'Cocktail Mixers', href: '/store/shop?category=Cocktail+Mixers' },
+      { title: 'Cocktail Syrups', href: '/store/shop?category=Cocktail+Syrups' },
+      { title: 'Non-Alcoholic Spirits', href: '/store/shop?category=Non-Alcoholic+Spirits' }
     ]
   },
   {
@@ -33,6 +33,7 @@ const footerLinks = [
     links: [
       { title: 'Vendor portal', href: '/vendor' },
       { title: 'Distributor portal', href: '/distributor' },
+      { title: 'FAQ', href: '/store/faq' },
       { title: 'Privacy Policy', href: '/store/privacy-policy' },
       { title: 'Help', href: '/store/help' }
     ]
@@ -136,7 +137,7 @@ const Footer = () => {
             <Link href='/store' className='text-primary font-bold hover:underline'>
               Next Wave Beverage
             </Link>
-            . Ghost Energy cases for Tuscan Cove and retail partners.
+            . Ghost Energy, LAVA, and Seven Giants cases for Tuscan Cove and retail partners.
           </p>
 
           <div className='flex items-center gap-6'>

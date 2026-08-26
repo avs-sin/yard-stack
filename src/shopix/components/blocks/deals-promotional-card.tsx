@@ -61,7 +61,7 @@ export const DealsPromotionalCard = () => {
 
   return (
     <Card className='h-full justify-between bg-linear-to-br from-[#6AA4E1] to-[#9DC0E2] py-6 text-white shadow-none ring-0'>
-      <CardHeader className='px-6 text-3xl font-bold xl:text-4xl'>Ghost Energy case quotes</CardHeader>
+      <CardHeader className='px-6 text-3xl font-bold xl:text-4xl'>Wholesale case quotes</CardHeader>
       <CardContent className='px-6'>
         <div className='flex flex-col gap-6'>
           <div>

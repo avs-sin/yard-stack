@@ -3,9 +3,12 @@ import { CASEFLOW_IDS, SEEDED_VENDOR_ORDER_IDS } from '@/fake-db/caseflow/ids'
 import {
   DISTRIBUTOR_COMPANY_EMAIL,
   DISTRIBUTOR_COMPANY_NAME,
+  MANUFACTURER_COMPANY_EMAIL,
+  MANUFACTURER_COMPANY_NAME,
   VENDOR_COMPANY_EMAIL,
   VENDOR_COMPANY_NAME
 } from '@/lib/caseflow-brand'
+import { GHOST_MANUFACTURER_ID } from '@/lib/caseflow-ghost'
 import type { CaseflowState } from '@/types/caseflow'
 
 const globalStore = globalThis as typeof globalThis & { __caseflowState?: CaseflowState }
@@ -37,10 +40,48 @@ function syncCompanyIdentities(state: CaseflowState) {
     distributorLocation.name = `${DISTRIBUTOR_COMPANY_NAME} warehouse`
   }
 
+  const manufacturer = state.companies.find(company => company.id === GHOST_MANUFACTURER_ID)
+
+  if (manufacturer && manufacturer.name !== MANUFACTURER_COMPANY_NAME) {
+    manufacturer.name = MANUFACTURER_COMPANY_NAME
+    manufacturer.email = MANUFACTURER_COMPANY_EMAIL
+  }
+
+  const manufacturerLocation = state.locations.find(item => item.id === CASEFLOW_IDS.locationGhost)
+
+  if (manufacturerLocation && manufacturerLocation.name !== `${MANUFACTURER_COMPANY_NAME} ship-from`) {
+    manufacturerLocation.name = `${MANUFACTURER_COMPANY_NAME} ship-from`
+  }
+
+  for (const sku of state.skus) {
+    if (sku.manufacturerId === GHOST_MANUFACTURER_ID) {
+      sku.brand = MANUFACTURER_COMPANY_NAME
+      sku.manufacturerName = MANUFACTURER_COMPANY_NAME
+    }
+  }
+
   for (const order of state.orders) {
     if (order.retailerId === CASEFLOW_IDS.retailer) {
       order.retailerName = VENDOR_COMPANY_NAME
       order.retailerEmail = VENDOR_COMPANY_EMAIL
+    }
+
+    for (const line of order.lines) {
+      if (line.manufacturerId === GHOST_MANUFACTURER_ID) {
+        line.manufacturerName = MANUFACTURER_COMPANY_NAME
+      }
+    }
+  }
+
+  for (const purchaseOrder of state.purchaseOrders) {
+    if (purchaseOrder.manufacturerId === GHOST_MANUFACTURER_ID) {
+      purchaseOrder.manufacturerName = MANUFACTURER_COMPANY_NAME
+
+      for (const line of purchaseOrder.lines) {
+        if (line.manufacturerId === GHOST_MANUFACTURER_ID) {
+          line.manufacturerName = MANUFACTURER_COMPANY_NAME
+        }
+      }
     }
   }
 }
