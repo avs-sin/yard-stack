@@ -17,6 +17,7 @@ import Link from 'next/link'
 import { useQueryStates } from 'nuqs'
 
 import { useCaseflowSession } from '@/contexts/caseflow-session-context'
+import { getOrderRecordHref } from '@/lib/order-href'
 
 // Type Imports
 import type { Order } from '@/types/order'
@@ -43,13 +44,7 @@ import OrderTableToolbar from './table-toolbar'
 
 const OrderNumberLink = ({ order }: { order: Order['order'] }) => {
   const { session } = useCaseflowSession()
-
-  const href =
-    session?.role === 'manufacturer'
-      ? `/manufacturer/purchase-orders/${order}`
-      : session?.role === 'vendor'
-        ? `/vendor/orders/${order}`
-        : `/distributor/orders/${order}`
+  const href = getOrderRecordHref(session?.role, order)
 
   return (
     <Link href={href} className='text-primary font-medium'>
@@ -201,7 +196,7 @@ const columns: ColumnDef<Order>[] = [
   {
     id: 'actions',
     header: () => 'Actions',
-    cell: ({ row }) => <OrderRowActions rowId={row.original.id} />,
+    cell: ({ row }) => <OrderRowActions rowId={row.original.id} order={row.original.order} />,
     size: 70,
     enableSorting: false,
     enableHiding: false

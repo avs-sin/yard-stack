@@ -9,6 +9,10 @@ import {
 } from '@remixicon/react'
 
 import type { CaseflowRole } from '@/types/caseflow'
+import { DISTRIBUTOR_MANUFACTURERS_HREF } from '@/lib/distributor-manufacturers'
+import { DISTRIBUTOR_PRODUCT_TABS } from '@/lib/distributor-products'
+import { DISTRIBUTOR_VENDORS_HREF } from '@/lib/distributor-vendors'
+import { MANUFACTURER_PRODUCT_TABS } from '@/lib/manufacturer-products'
 import { VENDOR_PORTAL_TABS } from '@/lib/vendor-portal'
 import type { NavigationSection } from '@/views/pages/dashboard/menu-sheet'
 
@@ -17,52 +21,12 @@ const distributorNav: NavigationSection[] = [
   {
     title: 'Products',
     icon: <RiBox1Line className='size-4 shrink-0' />,
-    items: [
-      { title: 'Product List', href: '/distributor/products' },
-      { title: 'Add Product', href: '/products/add' },
-      { title: 'Category List', href: '/products/categories-list' }
-    ]
+    href: DISTRIBUTOR_PRODUCT_TABS[0].href
   },
-  {
-    title: 'Orders',
-    icon: <RiReceiptLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Order List', href: '/distributor/orders' },
-      { title: 'Order Details', href: `/distributor/orders/5434` },
-      { title: 'Order Tracking', href: `/distributor/orders/5434/tracking` }
-    ]
-  },
-  {
-    title: 'Vendors',
-    icon: <RiGroupLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'All Vendors', href: '/customer/all' },
-      { title: 'Vendor Account', href: '/customer/overview' },
-      { title: 'Security', href: '/customer/security' },
-      { title: 'Address & Billing', href: '/customer/billing' },
-      { title: 'Notifications', href: '/customer/notifications' }
-    ]
-  },
-  {
-    title: 'Manufacturers',
-    icon: <RiStoreLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Manufacturer List', href: '/vendor/list' },
-      { title: 'Manufacturer Details', href: '/vendor/details' }
-    ]
-  },
-  {
-    title: 'Settings',
-    icon: <RiSettingsLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Distributor Details', href: '/settings/store' },
-      { title: 'Payments', href: '/settings/payments' },
-      { title: 'Checkout', href: '/settings/checkout' },
-      { title: 'Shipping & Delivery', href: '/settings/shipping' },
-      { title: 'Locations', href: '/settings/locations' },
-      { title: 'Notifications', href: '/settings/notifications' }
-    ]
-  }
+  { title: 'Orders', icon: <RiReceiptLine className='size-4 shrink-0' />, href: '/distributor/orders' },
+  { title: 'Vendors', icon: <RiGroupLine className='size-4 shrink-0' />, href: DISTRIBUTOR_VENDORS_HREF },
+  { title: 'Manufacturers', icon: <RiStoreLine className='size-4 shrink-0' />, href: DISTRIBUTOR_MANUFACTURERS_HREF },
+  { title: 'Settings', icon: <RiSettingsLine className='size-4 shrink-0' />, href: '/settings/store' }
 ]
 
 const vendorNavIcons = {
@@ -83,20 +47,12 @@ const manufacturerNav: NavigationSection[] = [
   {
     title: 'Products',
     icon: <RiBox1Line className='size-4 shrink-0' />,
-    items: [
-      { title: 'Product List', href: '/manufacturer/products' },
-      { title: 'Add Product', href: '/products/add' },
-      { title: 'Categories', href: '/products/categories-list' }
-    ]
+    href: MANUFACTURER_PRODUCT_TABS[0].href
   },
   {
     title: 'Purchase Orders',
     icon: <RiReceiptLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Purchase Order List', href: '/manufacturer/purchase-orders' },
-      { title: 'Purchase Order Details', href: '/manufacturer/purchase-orders/5434-GHOST' },
-      { title: 'Purchase Order Tracking', href: '/manufacturer/purchase-orders/5434-GHOST/tracking' }
-    ]
+    href: '/manufacturer/purchase-orders'
   },
   { title: 'Shipping & Delivery', icon: <RiTruckLine className='size-4 shrink-0' />, href: '/settings/shipping' },
   { title: 'Locations', icon: <RiStoreLine className='size-4 shrink-0' />, href: '/settings/locations' },

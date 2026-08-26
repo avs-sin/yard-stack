@@ -28,7 +28,9 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 // Store Imports
+import { useCaseflowSession } from '@/contexts/caseflow-session-context'
 import { useProductStore } from '@/store/product-store'
+import { getProductAddHref } from '@/lib/distributor-products'
 import { productsSearchParams } from '@/lib/search-params/products'
 
 // Type Imports
@@ -41,6 +43,7 @@ type Props = {
 }
 
 const ProductTableToolbar = ({ table, hideAdd }: Props) => {
+  const { session } = useCaseflowSession()
   const [search, setSearch] = useQueryState('search', productsSearchParams.search)
 
   useEffect(() => {
@@ -199,7 +202,7 @@ const ProductTableToolbar = ({ table, hideAdd }: Props) => {
             </DropdownMenuContent>
           </DropdownMenu>
           {!hideAdd && (
-            <Link href='/products/add' className={buttonVariants()}>
+            <Link href={getProductAddHref(session?.role)} className={buttonVariants()}>
               <RiAddLine className='size-4' />
               <span className='max-sm:hidden'>Add Product</span>
             </Link>

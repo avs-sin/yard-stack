@@ -1,18 +1,13 @@
-// Server Action Imports
-import { getOrders } from '@/app/server/actions'
+import { redirect } from 'next/navigation'
 
-// Component Imports
-import ContentCard from '@/components/layout/content-card'
-import OrderListView from '@/views/pages/order/order-list'
+import { getCaseflowSession } from '@/lib/caseflow-session'
 
 const OrderListPage = async () => {
-  const orders = await getOrders()
+  const session = await getCaseflowSession()
 
-  return (
-    <ContentCard>
-      <OrderListView orders={orders} />
-    </ContentCard>
-  )
+  if (!session || session.role === 'distributor') redirect('/distributor/orders')
+  if (session.role === 'manufacturer') redirect('/manufacturer/purchase-orders')
+  redirect('/vendor/orders')
 }
 
 export default OrderListPage

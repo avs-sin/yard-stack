@@ -21,6 +21,15 @@ const PATH_LABELS: Record<string, string> = {
   'products/list': 'Product List',
   'products/add': 'Add Product',
   'products/categories-list': 'Category List',
+  'distributor/products/add': 'Add Product',
+  'distributor/products/categories': 'Category List',
+  'manufacturer/products/add': 'Add Product',
+  'manufacturer/products/categories': 'Category List',
+  'distributor/orders': 'Orders',
+  'distributor/manufacturers': 'Manufacturers',
+  'distributor/manufacturers/1': 'Ghost Energy',
+  'manufacturer/purchase-orders': 'Purchase Orders',
+  'manufacturer/purchase-orders/5434-GHOST': '5434-GHOST',
   'products/discount-coupons': 'Discount Coupons',
   'order/list': 'Order List',
   'order/details': 'Order Details',
@@ -30,6 +39,11 @@ const PATH_LABELS: Record<string, string> = {
   'customer/security': 'Security',
   'customer/billing': 'Address & Billing',
   'customer/notifications': 'Notifications',
+  'distributor/vendors': 'Vendors',
+  'distributor/vendors/1001': 'Tuscan Cove',
+  'distributor/vendors/1001/security': 'Security',
+  'distributor/vendors/1001/billing': 'Address & Billing',
+  'distributor/vendors/1001/notifications': 'Notifications',
   'vendor/list': 'Vendor List',
   'vendor/create': 'Create Vendor',
   'vendor/details': 'Vendor Details',
@@ -42,6 +56,9 @@ const PATH_LABELS: Record<string, string> = {
 
 const SEGMENT_LABELS: Record<string, string> = {
   products: 'Products',
+  vendors: 'Vendors',
+  manufacturers: 'Manufacturers',
+  orders: 'Orders',
   order: 'Order',
   customer: 'Customer',
   vendor: 'Vendor',
@@ -50,12 +67,22 @@ const SEGMENT_LABELS: Record<string, string> = {
 }
 
 const SEGMENT_HREFS: Record<string, string> = {
-  products: '/products/list',
-  order: '/order/list',
+  distributor: '/distributor',
+  manufacturer: '/manufacturer',
   customer: '/customer/all',
-  vendor: '/vendor/list',
+  vendor: '/vendor',
   settings: '/settings/store',
   user: '/user/profile'
+}
+
+const PATH_HREFS: Record<string, string> = {
+  'distributor/products': '/distributor/products',
+  'distributor/orders': '/distributor/orders',
+  'distributor/vendors': '/distributor/vendors',
+  'distributor/vendors/1001': '/distributor/vendors/1001',
+  'distributor/manufacturers': '/distributor/manufacturers',
+  'manufacturer/products': '/manufacturer/products',
+  'manufacturer/purchase-orders': '/manufacturer/purchase-orders'
 }
 
 const DynamicBreadcrumb = () => {
@@ -95,7 +122,7 @@ const DynamicBreadcrumb = () => {
                 SEGMENT_LABELS[seg] ??
                 seg.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
 
-              const href = SEGMENT_HREFS[seg]
+              const href = PATH_HREFS[fullPath] ?? SEGMENT_HREFS[seg]
 
               return (
                 <span key={seg} className='contents'>

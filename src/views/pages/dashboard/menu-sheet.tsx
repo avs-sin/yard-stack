@@ -18,6 +18,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTr
 import PortalLogo from '@/components/layout/portal-logo'
 
 // Util Imports
+import { isNavHrefActive } from '@/lib/vendor-portal'
 import { cn } from '@/lib/utils'
 
 // Type Imports
@@ -58,10 +59,15 @@ const MenuSheet = ({ trigger, logoName, role, navigationData }: Props) => {
   const pathname = usePathname()
 
   // Vars
+  const navHrefs = navigationData.flatMap(item => [
+    ...(item.href ? [item.href] : []),
+    ...((item.items ?? []).flatMap(child => (child.type === 'label' || !child.href ? [] : [child.href])))
+  ])
+
   const isItemActive = (href: string) => pathname === href || pathname.startsWith(href)
 
   const isSectionActive = (navItem: NavigationSection) => {
-    if (navItem.href) return navItem.href === '/' ? pathname === '/' : pathname.startsWith(navItem.href)
+    if (navItem.href) return isNavHrefActive(pathname, navItem.href, navHrefs)
 
     if (navItem.groups) {
       return navItem.groups.some(group => group.items.some(item => pathname.startsWith(item.href)))

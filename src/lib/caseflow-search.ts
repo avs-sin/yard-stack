@@ -11,6 +11,9 @@ import {
 
 import { createCaseflowSeed } from '@/fake-db/caseflow/seed'
 import { ghostSkus } from '@/lib/caseflow-ghost'
+import { DISTRIBUTOR_PRODUCT_TABS } from '@/lib/distributor-products'
+import { MANUFACTURER_PRODUCT_TABS } from '@/lib/manufacturer-products'
+import { DISTRIBUTOR_VENDOR_FIXTURE_ID, vendorAccountHref } from '@/lib/distributor-vendors'
 import { getNavigationForRole } from '@/lib/caseflow-nav'
 import { MANUFACTURER_COMPANY_NAME } from '@/lib/caseflow-brand'
 import type { SearchData } from '@/assets/data/search'
@@ -18,11 +21,12 @@ import type { CaseflowRole } from '@/types/caseflow'
 import type { NavigationItem, NavigationSection } from '@/views/pages/dashboard/menu-sheet'
 
 function iconForHref(href: string) {
+  if (href.includes('/vendors') || href.includes('customer')) return RiGroupLine
   if (href.includes('catalog') || href.includes('product')) return RiBox1Line
   if (href.includes('cart')) return RiShoppingCartLine
   if (href.includes('checkout')) return RiReceiptLine
   if (href.includes('purchase-order') || href.includes('/orders')) return RiTruckLine
-  if (href.includes('customer') || href.includes('vendor/account') || href.includes('vendor/list') || href.includes('vendor/details')) return RiStoreLine
+  if (href.includes('manufacturers') || href.includes('customer') || href.includes('vendor/account') || href.includes('vendor/list') || href.includes('vendor/details')) return RiStoreLine
   if (href.includes('settings') || href.includes('shipping') || href.includes('locations')) return RiSettingsLine
   if (href.includes('distributor') || href.includes('manufacturer') || href === '/vendor') return RiBarChart2Line
 
@@ -70,8 +74,104 @@ function catalogHref(role: CaseflowRole | null) {
   return '/distributor/products'
 }
 
+const DISTRIBUTOR_SETTINGS_SEARCH = [
+  { name: 'Payments', href: '/settings/payments' },
+  { name: 'Checkout', href: '/settings/checkout' },
+  { name: 'Shipping & Delivery', href: '/settings/shipping' },
+  { name: 'Locations', href: '/settings/locations' },
+  { name: 'Notifications', href: '/settings/notifications' }
+]
+
+function withDistributorSectionPages(role: CaseflowRole | null, portal: SearchData[]): SearchData[] {
+  if (role !== 'distributor') return portal
+
+  return portal.map(group => {
+    if (group.title === 'Products') {
+      return {
+        ...group,
+        data: [
+          ...group.data,
+          ...DISTRIBUTOR_PRODUCT_TABS.filter(tab => tab.id !== 'list').map(tab => ({
+            icon: iconForHref(tab.href),
+            name: tab.label,
+            href: tab.href,
+            tags: [tab.label.toLowerCase(), 'products', 'ghost energy']
+          }))
+        ]
+      }
+    }
+
+    if (group.title === 'Vendors') {
+      const vendorTabs = [
+        { name: 'Vendor Account', href: vendorAccountHref(DISTRIBUTOR_VENDOR_FIXTURE_ID) },
+        { name: 'Security', href: vendorAccountHref(DISTRIBUTOR_VENDOR_FIXTURE_ID, 'security') },
+        { name: 'Address & Billing', href: vendorAccountHref(DISTRIBUTOR_VENDOR_FIXTURE_ID, 'billing') },
+        { name: 'Notifications', href: vendorAccountHref(DISTRIBUTOR_VENDOR_FIXTURE_ID, 'notifications') }
+      ]
+
+      return {
+        ...group,
+        data: [
+          ...group.data,
+          ...vendorTabs.map(item => ({
+            icon: iconForHref(item.href),
+            name: item.name,
+            href: item.href,
+            tags: [item.name.toLowerCase(), 'vendors', 'ghost energy']
+          }))
+        ]
+      }
+    }
+
+    if (group.title === 'Settings') {
+      return {
+        ...group,
+        data: [
+          ...group.data,
+          ...DISTRIBUTOR_SETTINGS_SEARCH.map(item => ({
+            icon: iconForHref(item.href),
+            name: item.name,
+            href: item.href,
+            tags: [item.name.toLowerCase(), 'settings', 'ghost energy']
+          }))
+        ]
+      }
+    }
+
+    return group
+  })
+}
+
+function withManufacturerSectionPages(role: CaseflowRole | null, portal: SearchData[]): SearchData[] {
+  if (role !== 'manufacturer') return portal
+
+  return portal.map(group => {
+    if (group.title === 'Products') {
+      return {
+        ...group,
+        data: [
+          ...group.data,
+          ...MANUFACTURER_PRODUCT_TABS.filter(tab => tab.id !== 'list').map(tab => ({
+            icon: iconForHref(tab.href),
+            name: tab.label,
+            href: tab.href,
+            tags: [tab.label.toLowerCase(), 'products', 'ghost energy']
+          }))
+        ]
+      }
+    }
+
+    return group
+  })
+}
+
 export function getSearchDataForRole(role: CaseflowRole | null): SearchData[] {
-  const portal = flattenNav(getNavigationForRole(role)).filter(group => group.data.length > 0)
+  const portal = withManufacturerSectionPages(
+    role,
+    withDistributorSectionPages(role, flattenNav(getNavigationForRole(role)))
+  ).filter(
+    group => group.data.length > 0
+  )
   const skus = ghostSkus(createCaseflowSeed())
 
   return [

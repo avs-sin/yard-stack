@@ -1,7 +1,9 @@
 'use client'
 
 // React Imports
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+
+import Link from 'next/link'
 
 // Third-party Imports
 import type { ColumnDef, ColumnFiltersState, PaginationState } from '@tanstack/react-table'
@@ -47,6 +49,7 @@ import { useDeleteRow } from '@/hooks/use-delete-row'
 import { usePagination } from '@/hooks/use-pagination'
 
 // Util Imports
+import { manufacturerRecordHref } from '@/lib/distributor-manufacturers'
 import { cn } from '@/lib/utils'
 
 import VendorRowActions from './row-actions'
@@ -83,7 +86,26 @@ function StarRating({ rating }: { rating: string }) {
   )
 }
 
-const columns: ColumnDef<Vendor>[] = [
+type VendorTableLabels = {
+  title: string
+  searchPlaceholder: string
+  nameHeader: string
+  empty: string
+  exportPrefix: string
+  exportSheet: string
+}
+
+const defaultLabels: VendorTableLabels = {
+  title: 'All Vendors',
+  searchPlaceholder: 'Search Vendors',
+  nameHeader: 'Vendor',
+  empty: 'No vendors found.',
+  exportPrefix: 'vendors',
+  exportSheet: 'Vendors'
+}
+
+function getVendorColumns(nameHeader: string, recordHref?: (id: number) => string): ColumnDef<Vendor>[] {
+  return [
   {
     id: 'select',
     header: ({ table }) => (
@@ -102,23 +124,38 @@ const columns: ColumnDef<Vendor>[] = [
     enableHiding: false
   },
   {
-    header: 'Vendor',
+    header: nameHeader,
     accessorKey: 'vendor_name',
-    cell: ({ row }) => (
-      <div className='flex items-center gap-3'>
-        <Avatar className='size-9 rounded-lg'>
-          <AvatarImage
-            src={`/images/vendors/vendors-logo-${row.original.logo_id}.webp`}
-            alt={row.original.vendor_name}
-          />
-          <AvatarFallback className='rounded-lg text-xs'>{row.original.vendor_name[0]}</AvatarFallback>
-        </Avatar>
-        <div className='flex flex-col'>
-          <span className='font-medium'>{row.original.vendor_name}</span>
-          <span className='text-muted-foreground text-xs'>{row.original.vendor_category}</span>
-        </div>
-      </div>
-    ),
+    cell: ({ row }) => {
+      const content = (
+        <>
+          <Avatar className='size-9 rounded-lg'>
+            <AvatarImage
+              src={`/images/vendors/vendors-logo-${row.original.logo_id}.webp`}
+              alt={row.original.vendor_name}
+            />
+            <AvatarFallback className='rounded-lg text-xs'>{row.original.vendor_name[0]}</AvatarFallback>
+          </Avatar>
+          <div className='flex flex-col'>
+            <span className='font-medium'>{row.original.vendor_name}</span>
+            <span className='text-muted-foreground text-xs'>{row.original.vendor_category}</span>
+          </div>
+        </>
+      )
+
+      if (!recordHref) {
+        return <div className='flex items-center gap-3'>{content}</div>
+      }
+
+      return (
+        <Link
+          href={recordHref(row.original.id)}
+          className='hover:text-primary -mx-2 -my-3 flex items-center gap-3 px-2 py-3'
+        >
+          {content}
+        </Link>
+      )
+    },
     size: 220
   },
   {
@@ -162,14 +199,26 @@ const columns: ColumnDef<Vendor>[] = [
   {
     id: 'actions',
     header: () => 'Actions',
-    cell: ({ row }) => <VendorRowActions rowId={row.original.id} />,
+    cell: ({ row }) => <VendorRowActions rowId={row.original.id} recordHref={recordHref} />,
     size: 70,
     enableSorting: false,
     enableHiding: false
   }
-]
+  ]
+}
 
-const VendorTable = ({ data }: { data: Vendor[] }) => {
+const VendorTable = ({
+  data,
+  kind,
+  labels: labelOverrides
+}: {
+  data: Vendor[]
+  kind?: 'manufacturers'
+  labels?: Partial<VendorTableLabels>
+}) => {
+  const labels = { ...defaultLabels, ...labelOverrides }
+  const recordHref = kind === 'manufacturers' ? manufacturerRecordHref : undefined
+  const columns = useMemo(() => getVendorColumns(labels.nameHeader, recordHref), [labels.nameHeader, recordHref])
   // States
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
@@ -207,7 +256,7 @@ const VendorTable = ({ data }: { data: Vendor[] }) => {
     const link = document.createElement('a')
 
     link.href = url
-    link.download = `vendors-${new Date().toISOString().split('T')[0]}.csv`
+    link.download = `${labels.exportPrefix}-${new Date().toISOString().split('T')[0]}.csv`
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -217,14 +266,14 @@ const VendorTable = ({ data }: { data: Vendor[] }) => {
     const ws = XLSX.utils.json_to_sheet(rows)
     const wb = XLSX.utils.book_new()
 
-    XLSX.utils.book_append_sheet(wb, ws, 'Vendors')
-    XLSX.writeFile(wb, `vendors-${new Date().toISOString().split('T')[0]}.xlsx`)
+    XLSX.utils.book_append_sheet(wb, ws, labels.exportSheet)
+    XLSX.writeFile(wb, `${labels.exportPrefix}-${new Date().toISOString().split('T')[0]}.xlsx`)
   }
 
   return (
     <div className='bg-card ring-foreground/10 overflow-hidden rounded-xl shadow-xs ring-1'>
       <div className='p-6'>
-        <h5 className='text-foreground mb-4 text-lg font-medium'>All Vendors</h5>
+        <h5 className='text-foreground mb-4 text-lg font-medium'>{labels.title}</h5>
         <div className='flex flex-col items-center gap-3 md:flex-row'>
           <div className='w-full max-w-60 md:w-auto'>
             <Label htmlFor='vendor-search' className='sr-only'>
@@ -236,7 +285,7 @@ const VendorTable = ({ data }: { data: Vendor[] }) => {
               </InputGroupAddon>
               <InputGroupInput
                 id='vendor-search'
-                placeholder='Search Vendors'
+                placeholder={labels.searchPlaceholder}
                 value={(table.getColumn('vendor_name')?.getFilterValue() as string) ?? ''}
                 onChange={e => table.getColumn('vendor_name')?.setFilterValue(e.target.value)}
               />
@@ -322,7 +371,7 @@ const VendorTable = ({ data }: { data: Vendor[] }) => {
             ) : (
               <TableRow>
                 <TableCell colSpan={columns.length} className='h-24 text-center'>
-                  No vendors found.
+                  {labels.empty}
                 </TableCell>
               </TableRow>
             )}

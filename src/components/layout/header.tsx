@@ -30,7 +30,7 @@ import PortalLogo from '@/components/layout/portal-logo'
 import { useCaseflowSession } from '@/contexts/caseflow-session-context'
 import { getPortalBrandName, getPortalInitials } from '@/lib/caseflow-brand'
 import { getNavigationForRole } from '@/lib/caseflow-nav'
-import { isBestHrefMatch } from '@/lib/vendor-portal'
+import { isNavHrefActive } from '@/lib/vendor-portal'
 
 // Hook Imports
 import { useSettings } from '@/hooks/use-settings'
@@ -64,7 +64,7 @@ const Header = () => {
 
   const isNavActive = (navItem: NavigationSection): boolean => {
     if (navItem.href) {
-      return isBestHrefMatch(pathname, navItem.href, navHrefs)
+      return isNavHrefActive(pathname, navItem.href, navHrefs)
     }
 
     if (navItem.groups) {

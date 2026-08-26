@@ -33,3 +33,14 @@ export function isBestHrefMatch(pathname: string, href: string, candidates: stri
 
   return best === href
 }
+
+export function getNavHrefPrefix(href: string): string {
+  if (href.startsWith('/settings')) return '/settings'
+  if (href.startsWith('/customer')) return '/customer'
+
+  return href
+}
+
+export function isNavHrefActive(pathname: string, href: string, candidates: string[]): boolean {
+  return isBestHrefMatch(pathname, getNavHrefPrefix(href), candidates.map(getNavHrefPrefix))
+}

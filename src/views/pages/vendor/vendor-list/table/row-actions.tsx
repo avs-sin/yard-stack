@@ -1,12 +1,9 @@
 'use client'
 
-// Next Imports
 import Link from 'next/link'
 
-// Third-party Imports
 import { RiMore2Line, RiEyeLine, RiPencilLine, RiDeleteBinLine } from '@remixicon/react'
 
-// Component Imports
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -16,13 +13,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-
-// Store Imports
 import { useVendorStore } from '@/store/vendor-store'
 
-const VendorRowActions = ({ rowId }: { rowId: number }) => {
-  // Store
+const VendorRowActions = ({
+  rowId,
+  recordHref
+}: {
+  rowId: number
+  recordHref?: (id: number) => string
+}) => {
   const deleteRow = useVendorStore(s => s.deleteRow)
+  const href = recordHref?.(rowId) ?? '/vendor/details'
 
   return (
     <DropdownMenu>
@@ -31,7 +32,7 @@ const VendorRowActions = ({ rowId }: { rowId: number }) => {
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link href='/vendor/details' />}>
+          <DropdownMenuItem render={<Link href={href} />}>
             <RiEyeLine className='mr-2 size-4' />
             View
           </DropdownMenuItem>

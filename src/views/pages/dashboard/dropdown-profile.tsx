@@ -92,7 +92,7 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
 
         <DropdownMenuGroup>
           {session?.role === 'distributor' && (
-            <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/vendor/list' />}>
+            <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/distributor/manufacturers' />}>
               <RiStoreLine className='text-foreground size-4' />
               <span>Manufacturers</span>
             </DropdownMenuItem>

@@ -12,6 +12,34 @@ const leftoverOrderPages = [
   'src/app/(pages)/order/tracking/page.tsx'
 ]
 
+const leftoverOrderListPage = 'src/app/(pages)/order/list/page.tsx'
+
+const leftoverProductPages = [
+  'src/app/(pages)/products/add/page.tsx',
+  'src/app/(pages)/products/categories-list/page.tsx',
+  'src/app/(pages)/products/list/page.tsx',
+  'src/app/(pages)/products/discount-coupons/page.tsx'
+]
+
+const leftoverManufacturerPages = [
+  'src/app/(pages)/vendor/list/page.tsx',
+  'src/app/(pages)/vendor/details/page.tsx',
+  'src/app/(pages)/vendor/create/page.tsx'
+]
+
+const leftoverTrackingPages = [
+  'src/app/(pages)/distributor/orders/[id]/tracking/page.tsx',
+  'src/app/(pages)/manufacturer/purchase-orders/[id]/tracking/page.tsx'
+]
+
+const leftoverVendorPages = [
+  'src/app/(pages)/customer/all/page.tsx',
+  'src/app/(pages)/customer/overview/page.tsx',
+  'src/app/(pages)/customer/security/page.tsx',
+  'src/app/(pages)/customer/billing/page.tsx',
+  'src/app/(pages)/customer/notifications/page.tsx'
+]
+
 describe('leftover template pages are Ghost Energy only', () => {
   const skuNames = ghostSkus(createCaseflowSeed()).map(sku => sku.productName)
 
@@ -35,6 +63,43 @@ describe('leftover template pages are Ghost Energy only', () => {
     }
   })
 
+  it('legacy /customer pages redirect distributors into vendor list and account routes', () => {
+    for (const file of leftoverVendorPages) {
+      const source = readFileSync(file, 'utf8')
+
+      expect(source).toMatch(/redirect\(/)
+      expect(source).toMatch(/DISTRIBUTOR_VENDORS_HREF|vendorAccountHref/)
+    }
+  })
+
+  it('legacy product add, list, and category list redirect into tabbed product pages', () => {
+    for (const file of leftoverProductPages) {
+      const source = readFileSync(file, 'utf8')
+
+      expect(source).toMatch(/redirect\(/)
+      expect(source).toMatch(/\/distributor\/products/)
+      expect(source).toMatch(/\/manufacturer\/products/)
+    }
+  })
+
+  it('legacy /vendor/list and /vendor/details redirect distributors into manufacturers', () => {
+    for (const file of leftoverManufacturerPages) {
+      const source = readFileSync(file, 'utf8')
+
+      expect(source).toMatch(/redirect\(/)
+      expect(source).toMatch(/DISTRIBUTOR_MANUFACTURERS_HREF|manufacturerRecordHref/)
+    }
+  })
+
+  it('legacy tracking URLs redirect onto the order or purchase order', () => {
+    for (const file of leftoverTrackingPages) {
+      const source = readFileSync(file, 'utf8')
+
+      expect(source).toMatch(/redirect\(/)
+      expect(source).not.toMatch(/OrderRecord|OrderTrackingView/)
+    }
+  })
+
   it('legacy /order/details and /order/tracking redirect into Caseflow orders', () => {
     for (const file of leftoverOrderPages) {
       const source = readFileSync(file, 'utf8')
@@ -43,6 +108,15 @@ describe('leftover template pages are Ghost Energy only', () => {
       expect(source).toMatch(/\/distributor\/orders/)
       expect(source).not.toMatch(/OrderDetailsView|OrderTrackingView/)
     }
+  })
+
+  it('legacy /order/list redirects each role into Caseflow orders', () => {
+    const source = readFileSync(leftoverOrderListPage, 'utf8')
+
+    expect(source).toMatch(/redirect\(/)
+    expect(source).toMatch(/\/distributor\/orders/)
+    expect(source).toMatch(/\/manufacturer\/purchase-orders|\/vendor\/orders/)
+    expect(source).not.toMatch(/OrderListView/)
   })
 
   it('keeps Ghost Energy as the only manufacturer brand in leftover reviews', () => {

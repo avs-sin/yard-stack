@@ -1,9 +1,9 @@
 'use client'
 
-// Third-party Imports
+import Link from 'next/link'
+
 import { RiMore2Line, RiEyeLine, RiPencilLine, RiDeleteBinLine } from '@remixicon/react'
 
-// Component Imports
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -13,13 +13,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-
-// Store Imports
+import { useCaseflowSession } from '@/contexts/caseflow-session-context'
+import { getOrderRecordHref } from '@/lib/order-href'
 import { useOrderStore } from '@/store/order-store'
+import type { Order } from '@/types/order'
 
-const OrderRowActions = ({ rowId }: { rowId: number }) => {
-  // Hooks
+const OrderRowActions = ({ rowId, order }: { rowId: number; order: Order['order'] }) => {
   const deleteRow = useOrderStore(s => s.deleteRow)
+  const { session } = useCaseflowSession()
+  const href = getOrderRecordHref(session?.role, order)
 
   return (
     <DropdownMenu>
@@ -28,7 +30,7 @@ const OrderRowActions = ({ rowId }: { rowId: number }) => {
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
         <DropdownMenuGroup>
-          <DropdownMenuItem>
+          <DropdownMenuItem render={<Link href={href} />}>
             <RiEyeLine className='mr-2 size-4' />
             View
           </DropdownMenuItem>
