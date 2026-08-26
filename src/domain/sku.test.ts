@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isOrderable, isVisibleInVendorCatalog, matchesSkuFilters } from '@/domain/sku'
+import { isOrderable, isVisibleInStorefront, isVisibleInVendorCatalog, matchesSkuFilters } from '@/domain/sku'
 import { createCaseflowSeed } from '@/fake-db/caseflow/seed'
 import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
 
@@ -20,6 +20,12 @@ describe('sku visibility', () => {
     expect(isVisibleInVendorCatalog(skuById(CASEFLOW_IDS.skuOriginalGrape))).toBe(true)
     expect(isVisibleInVendorCatalog(skuById(CASEFLOW_IDS.skuStrawberryWatermelon))).toBe(false)
     expect(isVisibleInVendorCatalog(skuById(CASEFLOW_IDS.skuOgColada))).toBe(false)
+  })
+
+  it('shows published and scheduled SKUs on the distributor storefront', () => {
+    expect(isVisibleInStorefront(skuById(CASEFLOW_IDS.skuWelchGrape))).toBe(true)
+    expect(isVisibleInStorefront(skuById(CASEFLOW_IDS.skuStrawberryWatermelon))).toBe(true)
+    expect(isVisibleInStorefront(skuById(CASEFLOW_IDS.skuOgColada))).toBe(false)
   })
 
   it('allows ordering only published in-stock SKUs', () => {

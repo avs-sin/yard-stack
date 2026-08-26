@@ -4,6 +4,14 @@ export function isVisibleInVendorCatalog(sku: Sku): boolean {
   return sku.publicationStatus === 'Published'
 }
 
+export function isVisibleInStorefront(sku: Sku): boolean {
+  return sku.publicationStatus !== 'Inactive'
+}
+
+export function storefrontSkus(skus: Sku[]): Sku[] {
+  return skus.filter(isVisibleInStorefront)
+}
+
 export function isOrderable(sku: Sku): boolean {
   return sku.publicationStatus === 'Published' && sku.stockStatus === 'In Stock'
 }

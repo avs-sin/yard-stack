@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
+import ContentCard from '@/shopix/components/layout/content-card'
+import { WriteReviewView } from '@/shopix/views/pages/write-review'
+import { getProductById, getSampleProduct } from '@/shopix/server/actions'
+
+// Utils Imports
+import { generateMetadata as generateSEOMetadata } from '@/shopix/lib/seo'
+
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Write a Review',
+  description: 'Share your experience with this product. Rate the quality, fit, delivery, and value for money.',
+  url: '/write-review'
+})
+
+type Props = {
+  searchParams: Promise<{ product?: string }>
+}
+
+const WriteReviewPage = async ({ searchParams }: Props) => {
+  const { product: productId } = await searchParams
+
+  const product = (productId ? await getProductById(productId) : null) ?? (await getSampleProduct())
+
+  if (!product) notFound()
+
+  return (
+    <ContentCard>
+      <WriteReviewView product={product} />
+    </ContentCard>
+  )
+}
+
+export default WriteReviewPage
