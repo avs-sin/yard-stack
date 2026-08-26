@@ -1,0 +1,255 @@
+'use server'
+
+import { cookies } from 'next/headers'
+import { revalidatePath } from 'next/cache'
+
+import { placeOrder } from '@/domain/place-order'
+import { isOrderable } from '@/domain/sku'
+import {
+  manufacturerToVendor,
+  purchaseOrderToOrder,
+  retailerToCustomer,
+  skuToProduct,
+  vendorOrderToOrder
+} from '@/fake-db/caseflow/adapters'
+import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
+import { getCaseflowState, updateCaseflowState } from '@/fake-db/caseflow/store'
+import {
+  CASEFLOW_SESSION_COOKIE,
+  getCaseflowSession,
+  ROLE_ACTORS
+} from '@/lib/caseflow-session'
+import type { CaseflowRole, ShippingStatus } from '@/types/caseflow'
+import type { Customer } from '@/types/customer'
+import type { Order } from '@/types/order'
+import type { Product } from '@/types/product'
+import type { Vendor } from '@/types/vendor'
+
+function revalidatePortals() {
+  revalidatePath('/', 'layout')
+}
+
+export async function setCaseflowRole(role: CaseflowRole) {
+  const store = await cookies()
+
+  store.set(
+    CASEFLOW_SESSION_COOKIE,
+    JSON.stringify({ role, actorId: ROLE_ACTORS[role] }),
+    { path: '/', sameSite: 'lax' }
+  )
+  revalidatePortals()
+
+  if (role === 'distributor') return '/distributor'
+  if (role === 'vendor') return '/vendor'
+
+  return '/manufacturer'
+}
+
+export async function getCaseflowSnapshot() {
+  const session = (await getCaseflowSession()) ?? { role: 'distributor' as const, actorId: ROLE_ACTORS.distributor }
+  const state = getCaseflowState()
+
+  return { session, state }
+}
+
+export async function getCaseflowProducts(): Promise<Product[]> {
+  const { session, state } = await getCaseflowSnapshot()
+  let skus = state.skus
+
+  if (session.role === 'vendor') {
+    skus = skus.filter(sku => sku.publicationStatus === 'Published')
+  }
+
+  if (session.role === 'manufacturer') {
+    skus = skus.filter(sku => sku.manufacturerId === session.actorId)
+  }
+
+  return skus.map((item, index) => skuToProduct(item, index))
+}
+
+export async function getCaseflowOrders(): Promise<Order[]> {
+  const { session, state } = await getCaseflowSnapshot()
+
+  if (session.role === 'manufacturer') {
+    const retailer = state.companies.find(company => company.id === CASEFLOW_IDS.retailer)
+
+    return state.purchaseOrders
+      .filter(po => po.manufacturerId === session.actorId)
+      .map(po => purchaseOrderToOrder(po, retailer?.name ?? 'Vendor', retailer?.email ?? ''))
+  }
+
+  const orders =
+    session.role === 'vendor' ? state.orders.filter(order => order.retailerId === session.actorId) : state.orders
+
+  return orders.map(vendorOrderToOrder)
+}
+
+export async function getCaseflowCustomers(): Promise<Customer[]> {
+  const state = getCaseflowState()
+  const retailer = state.companies.find(company => company.id === CASEFLOW_IDS.retailer)
+
+  if (!retailer) return []
+
+  const spent = state.orders
+    .filter(order => order.retailerId === retailer.id)
+    .reduce((sum, order) => sum + order.totalCents, 0)
+
+  return [
+    retailerToCustomer(
+      retailer,
+      state.orders.filter(order => order.retailerId === retailer.id).length,
+      spent
+    )
+  ]
+}
+
+export async function getCaseflowVendors(): Promise<Vendor[]> {
+  const state = getCaseflowState()
+  const manufacturer = state.companies.find(company => company.id === CASEFLOW_IDS.manufacturerGhost)
+
+  if (!manufacturer) return []
+
+  return [manufacturerToVendor(manufacturer, state.skus.filter(sku => sku.manufacturerId === manufacturer.id).length)]
+}
+
+export async function addSkuToCart(skuId: string) {
+  const session = await getCaseflowSession()
+
+  if (session?.role !== 'vendor') {
+    return { ok: false as const, message: 'Only the vendor portal can add to the cart' }
+  }
+
+  const state = getCaseflowState()
+  const sku = state.skus.find(item => item.id === skuId)
+
+  if (!sku || !isOrderable(sku)) {
+    return { ok: false as const, message: 'This SKU cannot be added to the cart' }
+  }
+
+  updateCaseflowState(current => {
+    const existing = current.cart.lines.find(line => line.skuId === skuId)
+
+    if (existing) existing.caseQuantity += 1
+    else current.cart.lines.push({ skuId, caseQuantity: 1 })
+  })
+  revalidatePortals()
+
+  return { ok: true as const }
+}
+
+export async function updateCartQuantity(skuId: string, caseQuantity: number) {
+  updateCaseflowState(current => {
+    if (caseQuantity <= 0) {
+      current.cart.lines = current.cart.lines.filter(line => line.skuId !== skuId)
+
+      return
+    }
+
+    const existing = current.cart.lines.find(line => line.skuId === skuId)
+
+    if (existing) existing.caseQuantity = Math.floor(caseQuantity)
+  })
+  revalidatePortals()
+}
+
+export async function removeCartLine(skuId: string) {
+  updateCaseflowState(current => {
+    current.cart.lines = current.cart.lines.filter(line => line.skuId !== skuId)
+  })
+  revalidatePortals()
+}
+
+export async function placeVendorOrder(paymentMethod: string, deliveryLocationId: string) {
+  const session = await getCaseflowSession()
+
+  if (session?.role !== 'vendor') {
+    return { ok: false as const, message: 'Only the vendor portal can place an order' }
+  }
+
+  const state = getCaseflowState()
+  const retailer = state.companies.find(company => company.id === session.actorId)
+
+  if (!retailer) {
+    return { ok: false as const, message: 'Retailer account was not found' }
+  }
+
+  const nextNumber = String(5400 + state.orders.length + 1)
+
+  const result = placeOrder({
+    orderId: `order_${nextNumber}`,
+    orderNumber: nextNumber,
+    retailer,
+    deliveryLocationId,
+    paymentMethod,
+    createdAt: new Date().toISOString(),
+    lines: state.cart.lines,
+    skus: state.skus,
+    checkout: state.checkout
+  })
+
+  if (!result.ok) {
+    return { ok: false as const, message: result.message }
+  }
+
+  updateCaseflowState(current => {
+    current.orders.push(result.order)
+    current.purchaseOrders.push(...result.purchaseOrders)
+    current.cart.lines = []
+    current.tracking.push({
+      id: `track_${result.order.id}_placed`,
+      vendorOrderId: result.order.id,
+      purchaseOrderId: result.purchaseOrders[0]?.id ?? null,
+      status: 'Placed',
+      label: `Vendor order ${result.order.orderNumber} placed (sample data)`,
+      at: result.order.createdAt,
+      sample: true
+    })
+  })
+  revalidatePortals()
+
+  return { ok: true as const, orderNumber: result.order.orderNumber }
+}
+
+export async function updateShippingStatus(vendorOrderId: string, status: ShippingStatus) {
+  const session = await getCaseflowSession()
+
+  if (session?.role !== 'manufacturer' && session?.role !== 'distributor') {
+    return { ok: false as const, message: 'This role cannot update shipping' }
+  }
+
+  updateCaseflowState(current => {
+    const order = current.orders.find(item => item.id === vendorOrderId || item.orderNumber === vendorOrderId)
+
+    if (!order) return
+
+    if (session.role === 'manufacturer') {
+      const po = current.purchaseOrders.find(
+        item => item.vendorOrderId === order.id && item.manufacturerId === session.actorId
+      )
+
+      if (!po) return
+
+      po.shippingStatus = status
+      order.shippingStatus = status
+    } else {
+      order.shippingStatus = status
+
+      for (const po of current.purchaseOrders.filter(item => item.vendorOrderId === order.id)) {
+        po.shippingStatus = status
+      }
+    }
+
+    current.tracking.push({
+      id: `track_${order.id}_${status}_${Date.now()}`,
+      vendorOrderId: order.id,
+      purchaseOrderId: order.purchaseOrderIds[0] ?? null,
+      status,
+      label: `Shipping updated to ${status} (sample data)`,
+      at: new Date().toISOString(),
+      sample: true
+    })
+  })
+  revalidatePortals()
+
+  return { ok: true as const }
+}
