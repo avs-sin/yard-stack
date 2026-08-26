@@ -2,6 +2,8 @@ import type { CaseflowRole } from '@/types/caseflow'
 
 export const VENDOR_COMPANY_NAME = 'Tuscan Cove'
 export const VENDOR_COMPANY_EMAIL = 'orders@tuscancove.local'
+export const DISTRIBUTOR_COMPANY_NAME = 'Next Wave Beverage'
+export const DISTRIBUTOR_COMPANY_EMAIL = 'orders@nextwave.local'
 
 export function getPortalBrandName(role: CaseflowRole | null | undefined, fallback: string) {
   if (role === 'distributor') return 'Next Wave Bev'

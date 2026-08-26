@@ -1,7 +1,12 @@
 import { CASEFLOW_IDS, DEMO_IN_STOCK_QTY } from '@/fake-db/caseflow/ids'
 import { CASEFLOW_SKU_IMAGES } from '@/fake-db/caseflow/sku-images'
-import { VENDOR_COMPANY_EMAIL, VENDOR_COMPANY_NAME } from '@/lib/caseflow-brand'
-import type { CaseflowState, Sku } from '@/types/caseflow'
+import {
+  DISTRIBUTOR_COMPANY_EMAIL,
+  DISTRIBUTOR_COMPANY_NAME,
+  VENDOR_COMPANY_EMAIL,
+  VENDOR_COMPANY_NAME
+} from '@/lib/caseflow-brand'
+import type { CaseflowState, OrderLineSnapshot, PurchaseOrder, Sku, TrackingEvent, VendorOrder } from '@/types/caseflow'
 
 const brand = 'GHOST Energy'
 const productType = 'RTD energy drink'
@@ -28,14 +33,191 @@ function sku(partial: Omit<Sku, 'brand' | 'productType' | 'manufacturerId' | 'ma
   }
 }
 
+function ghostLine(
+  skuId: string,
+  skuCode: string,
+  productName: string,
+  packConfiguration: string,
+  casePriceCents: number,
+  caseQuantity: number
+): OrderLineSnapshot {
+  return {
+    skuId,
+    sku: skuCode,
+    productName,
+    packConfiguration,
+    unitSize,
+    casePriceCents,
+    caseQuantity,
+    lineTotalCents: casePriceCents * caseQuantity,
+    manufacturerId: CASEFLOW_IDS.manufacturerGhost,
+    manufacturerName
+  }
+}
+
+function vendorPurchasePair(input: {
+  orderId: string
+  orderNumber: string
+  poId: string
+  poNumber: string
+  createdAt: string
+  paymentStatus: VendorOrder['paymentStatus']
+  shippingStatus: VendorOrder['shippingStatus']
+  lines: OrderLineSnapshot[]
+}): { order: VendorOrder; purchaseOrder: PurchaseOrder } {
+  const subtotalCents = input.lines.reduce((sum, line) => sum + line.lineTotalCents, 0)
+
+  return {
+    order: {
+      id: input.orderId,
+      orderNumber: input.orderNumber,
+      retailerId: CASEFLOW_IDS.retailer,
+      retailerName: VENDOR_COMPANY_NAME,
+      retailerEmail: VENDOR_COMPANY_EMAIL,
+      deliveryLocationId: CASEFLOW_IDS.locationRetailer,
+      createdAt: input.createdAt,
+      paymentStatus: input.paymentStatus,
+      shippingStatus: input.shippingStatus,
+      paymentMethod: 'Sample card (fixture)',
+      subtotalCents,
+      shippingCents: 0,
+      taxCents: 0,
+      totalCents: subtotalCents,
+      purchaseOrderIds: [input.poId],
+      lines: input.lines
+    },
+    purchaseOrder: {
+      id: input.poId,
+      poNumber: input.poNumber,
+      vendorOrderId: input.orderId,
+      vendorOrderNumber: input.orderNumber,
+      manufacturerId: CASEFLOW_IDS.manufacturerGhost,
+      manufacturerName,
+      deliveryLocationId: CASEFLOW_IDS.locationRetailer,
+      createdAt: input.createdAt,
+      shippingStatus: input.shippingStatus,
+      manufacturerTotalCents: subtotalCents,
+      lines: input.lines
+    }
+  }
+}
+
+/** Restaurant-scale Tuscan Cove purchases from Next Wave Beverage. */
+export function createCaseflowSeedFulfillment(): {
+  orders: VendorOrder[]
+  purchaseOrders: PurchaseOrder[]
+  tracking: TrackingEvent[]
+} {
+  const tropicalMango = (qty: number) =>
+    ghostLine(CASEFLOW_IDS.skuTropicalMango, 'FG-RTD-ENGY-TM8.4-24PK', 'Tropical Mango', '24-pack', 5280, qty)
+  const orangeCream = (qty: number) =>
+    ghostLine(CASEFLOW_IDS.skuOrangeCream, 'FG-RTD-ENGY-OC8.4-24PK', 'Orange Cream', '24-pack', 5280, qty)
+  const welchGrape = (qty: number) =>
+    ghostLine(CASEFLOW_IDS.skuWelchGrape, 'FG-RTD-ENGY-WG8.4', 'Welch’s Grape', 'Single', 2640, qty)
+
+  const first = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order,
+    orderNumber: CASEFLOW_IDS.orderNumber,
+    poId: CASEFLOW_IDS.purchaseOrder,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber,
+    createdAt: '2026-08-20T15:30:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Pending',
+    lines: [tropicalMango(2)]
+  })
+
+  const weekly = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5435,
+    orderNumber: CASEFLOW_IDS.orderNumber5435,
+    poId: CASEFLOW_IDS.purchaseOrder5435,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5435,
+    createdAt: '2026-08-22T18:10:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Delivered',
+    lines: [orangeCream(2), welchGrape(1)]
+  })
+
+  const addon = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5436,
+    orderNumber: CASEFLOW_IDS.orderNumber5436,
+    poId: CASEFLOW_IDS.purchaseOrder5436,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5436,
+    createdAt: '2026-08-24T16:45:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Dispatched',
+    lines: [tropicalMango(1), orangeCream(1)]
+  })
+
+  return {
+    orders: [first.order, weekly.order, addon.order],
+    purchaseOrders: [first.purchaseOrder, weekly.purchaseOrder, addon.purchaseOrder],
+    tracking: [
+      {
+        id: 'track_5434_placed',
+        vendorOrderId: CASEFLOW_IDS.order,
+        purchaseOrderId: CASEFLOW_IDS.purchaseOrder,
+        status: 'Placed',
+        label: 'Vendor order 5434 placed (sample data)',
+        at: '2026-08-20T15:30:00.000Z',
+        sample: true
+      },
+      {
+        id: 'track_5434_pending',
+        vendorOrderId: CASEFLOW_IDS.order,
+        purchaseOrderId: CASEFLOW_IDS.purchaseOrder,
+        status: 'Pending',
+        label: 'Purchase order 5434-GHOST is pending shipment (sample data)',
+        at: '2026-08-20T15:35:00.000Z',
+        sample: true
+      },
+      {
+        id: 'track_5435_placed',
+        vendorOrderId: CASEFLOW_IDS.order5435,
+        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5435,
+        status: 'Placed',
+        label: 'Vendor order 5435 placed (sample data)',
+        at: '2026-08-22T18:10:00.000Z',
+        sample: true
+      },
+      {
+        id: 'track_5435_delivered',
+        vendorOrderId: CASEFLOW_IDS.order5435,
+        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5435,
+        status: 'Delivered',
+        label: 'Purchase order 5435-GHOST delivered to Tuscan Cove (sample data)',
+        at: '2026-08-23T14:20:00.000Z',
+        sample: true
+      },
+      {
+        id: 'track_5436_placed',
+        vendorOrderId: CASEFLOW_IDS.order5436,
+        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5436,
+        status: 'Placed',
+        label: 'Vendor order 5436 placed (sample data)',
+        at: '2026-08-24T16:45:00.000Z',
+        sample: true
+      },
+      {
+        id: 'track_5436_dispatched',
+        vendorOrderId: CASEFLOW_IDS.order5436,
+        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5436,
+        status: 'Dispatched',
+        label: 'Purchase order 5436-GHOST dispatched from Next Wave Beverage (sample data)',
+        at: '2026-08-25T09:05:00.000Z',
+        sample: true
+      }
+    ]
+  }
+}
+
 export function createCaseflowSeed(): CaseflowState {
   return {
     companies: [
       {
         id: CASEFLOW_IDS.distributor,
         kind: 'distributor',
-        name: 'Caseflow Distributor',
-        email: 'distributor@caseflow.local'
+        name: DISTRIBUTOR_COMPANY_NAME,
+        email: DISTRIBUTOR_COMPANY_EMAIL
       },
       {
         id: CASEFLOW_IDS.retailer,
@@ -64,7 +246,7 @@ export function createCaseflowSeed(): CaseflowState {
       {
         id: CASEFLOW_IDS.locationDistributor,
         companyId: CASEFLOW_IDS.distributor,
-        name: 'Distributor warehouse',
+        name: `${DISTRIBUTOR_COMPANY_NAME} warehouse`,
         addressLine: '800 Warehouse Way',
         city: 'Union City',
         state: 'CA',
@@ -154,86 +336,6 @@ export function createCaseflowSeed(): CaseflowState {
       shippingCents: 0,
       taxRateBps: 0
     },
-    orders: [
-      {
-        id: CASEFLOW_IDS.order,
-        orderNumber: CASEFLOW_IDS.orderNumber,
-        retailerId: CASEFLOW_IDS.retailer,
-        retailerName: VENDOR_COMPANY_NAME,
-        retailerEmail: VENDOR_COMPANY_EMAIL,
-        deliveryLocationId: CASEFLOW_IDS.locationRetailer,
-        createdAt: '2026-08-20T15:30:00.000Z',
-        paymentStatus: 'Paid',
-        shippingStatus: 'Pending',
-        paymentMethod: 'Sample card (fixture)',
-        subtotalCents: 10560,
-        shippingCents: 0,
-        taxCents: 0,
-        totalCents: 10560,
-        purchaseOrderIds: [CASEFLOW_IDS.purchaseOrder],
-        lines: [
-          {
-            skuId: CASEFLOW_IDS.skuTropicalMango,
-            sku: 'FG-RTD-ENGY-TM8.4-24PK',
-            productName: 'Tropical Mango',
-            packConfiguration: '24-pack',
-            unitSize: '8.4 oz',
-            casePriceCents: 5280,
-            caseQuantity: 2,
-            lineTotalCents: 10560,
-            manufacturerId: CASEFLOW_IDS.manufacturerGhost,
-            manufacturerName
-          }
-        ]
-      }
-    ],
-    purchaseOrders: [
-      {
-        id: CASEFLOW_IDS.purchaseOrder,
-        poNumber: CASEFLOW_IDS.purchaseOrderNumber,
-        vendorOrderId: CASEFLOW_IDS.order,
-        vendorOrderNumber: CASEFLOW_IDS.orderNumber,
-        manufacturerId: CASEFLOW_IDS.manufacturerGhost,
-        manufacturerName,
-        deliveryLocationId: CASEFLOW_IDS.locationRetailer,
-        createdAt: '2026-08-20T15:30:00.000Z',
-        shippingStatus: 'Pending',
-        manufacturerTotalCents: 10560,
-        lines: [
-          {
-            skuId: CASEFLOW_IDS.skuTropicalMango,
-            sku: 'FG-RTD-ENGY-TM8.4-24PK',
-            productName: 'Tropical Mango',
-            packConfiguration: '24-pack',
-            unitSize: '8.4 oz',
-            casePriceCents: 5280,
-            caseQuantity: 2,
-            lineTotalCents: 10560,
-            manufacturerId: CASEFLOW_IDS.manufacturerGhost,
-            manufacturerName
-          }
-        ]
-      }
-    ],
-    tracking: [
-      {
-        id: 'track_5434_placed',
-        vendorOrderId: CASEFLOW_IDS.order,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder,
-        status: 'Placed',
-        label: 'Vendor order 5434 placed (sample data)',
-        at: '2026-08-20T15:30:00.000Z',
-        sample: true
-      },
-      {
-        id: 'track_5434_pending',
-        vendorOrderId: CASEFLOW_IDS.order,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder,
-        status: 'Pending',
-        label: 'Purchase order 5434-GHOST is pending shipment (sample data)',
-        at: '2026-08-20T15:35:00.000Z',
-        sample: true
-      }
-    ]
+    ...createCaseflowSeedFulfillment()
   }
 }

@@ -15,7 +15,15 @@ export const CASEFLOW_IDS = {
   order: 'order_5434',
   orderNumber: '5434',
   purchaseOrder: 'po_5434_ghost',
-  purchaseOrderNumber: '5434-GHOST'
+  purchaseOrderNumber: '5434-GHOST',
+  order5435: 'order_5435',
+  orderNumber5435: '5435',
+  purchaseOrder5435: 'po_5435_ghost',
+  purchaseOrderNumber5435: '5435-GHOST',
+  order5436: 'order_5436',
+  orderNumber5436: '5436',
+  purchaseOrder5436: 'po_5436_ghost',
+  purchaseOrderNumber5436: '5436-GHOST'
 } as const
 
 /** Demo-only case quantity for in-stock SKUs so the walkthrough can place orders. Not a real inventory count. */
