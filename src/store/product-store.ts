@@ -2,10 +2,10 @@
 import { create } from 'zustand'
 
 type ProductStore = {
-  deletedIds: number[]
-  deleteRow: (id: number) => void
-  stockOverrides: Record<number, boolean>
-  toggleStock: (id: number, currentValue: boolean) => void
+  deletedIds: Array<string | number>
+  deleteRow: (id: string | number) => void
+  stockOverrides: Record<string, boolean>
+  toggleStock: (id: string | number, currentValue: boolean) => void
   statusFilter: string
   categoryFilter: string
   stockFilter: string

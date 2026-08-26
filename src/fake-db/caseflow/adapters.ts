@@ -1,10 +1,11 @@
 import { formatCents } from '@/domain/money'
-import { skuImageFilename } from '@/fake-db/caseflow/sku-images'
+import { skuImageFilename, skuImageSrc } from '@/fake-db/caseflow/sku-images'
 import type { Customer } from '@/types/customer'
 import type { Order } from '@/types/order'
 import type { Product } from '@/types/product'
 import type { Vendor } from '@/types/vendor'
 import type { Company, PurchaseOrder, Sku, SkuPublicationStatus, VendorOrder } from '@/types/caseflow'
+import type { Order as StorefrontOrder, OrderStatus as StorefrontOrderStatus } from '@/shopix/types/order'
 
 const publicationToProductStatus: Record<SkuPublicationStatus, Product['status']> = {
   Scheduled: 'Scheduled',
@@ -12,9 +13,9 @@ const publicationToProductStatus: Record<SkuPublicationStatus, Product['status']
   Inactive: 'Inactive'
 }
 
-export function skuToProduct(sku: Sku, index: number): Product {
+export function skuToProduct(sku: Sku): Product {
   return {
-    id: index + 1,
+    id: sku.id,
     product_name: sku.productName,
     category: sku.category as Product['category'],
     stock: sku.stockStatus === 'In Stock' ? 'In_Stock' : 'Out_of_Stock',
@@ -33,7 +34,7 @@ export function vendorOrderToOrder(order: VendorOrder): Order {
   const method = order.paymentMethod.toLowerCase().includes('paypal') ? 'paypal' : 'mastercard'
 
   return {
-    id: Number(order.orderNumber.replace(/\D/g, '')) || 5434,
+    id: order.id,
     order: order.orderNumber,
     customer: order.retailerName,
     email: order.retailerEmail,
@@ -52,7 +53,7 @@ export function purchaseOrderToOrder(po: PurchaseOrder, retailerName: string, re
   const created = new Date(po.createdAt)
 
   return {
-    id: Number(po.vendorOrderNumber.replace(/\D/g, '')) || 5434,
+    id: po.id,
     order: po.poNumber,
     customer: retailerName,
     email: retailerEmail,
@@ -95,6 +96,36 @@ export function manufacturerToVendor(company: Company, productCount: number): Ve
     join_date: '08/20/2026',
     total_sales: 'Not provided',
     logo_id: 1
+  }
+}
+
+function storefrontShippingStatus(status: VendorOrder['shippingStatus']): StorefrontOrderStatus {
+  if (status === 'Delivered') return 'delivered'
+  if (status === 'Cancelled') return 'cancelled'
+
+  return 'in-progress'
+}
+
+export function vendorOrderToStorefrontOrder(order: VendorOrder): StorefrontOrder {
+  const created = new Date(order.createdAt)
+  const first = order.lines[0]
+
+  return {
+    id: order.id,
+    orderId: order.id,
+    status: storefrontShippingStatus(order.shippingStatus),
+    date: created.toLocaleDateString('en-US', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC'
+    }),
+    title: first?.productName ?? `Order ${order.orderNumber}`,
+    description: `Tuscan Cove restock ${order.orderNumber} from Next Wave Beverage.`,
+    image: first ? skuImageSrc(first.skuId) : '/images/ecommerce-products/placeholder.svg',
+    price: order.totalCents / 100,
+    originalPrice: order.subtotalCents / 100,
+    href: first ? `/store/product/${first.skuId}` : '/store/shop'
   }
 }
 

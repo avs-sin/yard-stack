@@ -4,8 +4,7 @@ import {
   RiReceiptLine,
   RiGroupLine,
   RiStoreLine,
-  RiSettingsLine,
-  RiTruckLine
+  RiShoppingBagLine
 } from '@remixicon/react'
 
 import type { CaseflowRole } from '@/types/caseflow'
@@ -14,55 +13,8 @@ import type { NavigationSection } from '@/views/pages/dashboard/menu-sheet'
 
 const distributorNav: NavigationSection[] = [
   { title: 'Dashboard', icon: <RiBarChart2Line className='size-4 shrink-0' />, href: '/distributor' },
-  {
-    title: 'Products',
-    icon: <RiBox1Line className='size-4 shrink-0' />,
-    items: [
-      { title: 'Product List', href: '/distributor/products' },
-      { title: 'Add Product', href: '/products/add' },
-      { title: 'Category List', href: '/products/categories-list' }
-    ]
-  },
-  {
-    title: 'Orders',
-    icon: <RiReceiptLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Order List', href: '/distributor/orders' },
-      { title: 'Order Details', href: `/distributor/orders/5434` },
-      { title: 'Order Tracking', href: `/distributor/orders/5434/tracking` }
-    ]
-  },
-  {
-    title: 'Vendors',
-    icon: <RiGroupLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'All Vendors', href: '/customer/all' },
-      { title: 'Vendor Account', href: '/customer/overview' },
-      { title: 'Security', href: '/customer/security' },
-      { title: 'Address & Billing', href: '/customer/billing' },
-      { title: 'Notifications', href: '/customer/notifications' }
-    ]
-  },
-  {
-    title: 'Manufacturers',
-    icon: <RiStoreLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Manufacturer List', href: '/vendor/list' },
-      { title: 'Manufacturer Details', href: '/vendor/details' }
-    ]
-  },
-  {
-    title: 'Settings',
-    icon: <RiSettingsLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Distributor Details', href: '/settings/store' },
-      { title: 'Payments', href: '/settings/payments' },
-      { title: 'Checkout', href: '/settings/checkout' },
-      { title: 'Shipping & Delivery', href: '/settings/shipping' },
-      { title: 'Locations', href: '/settings/locations' },
-      { title: 'Notifications', href: '/settings/notifications' }
-    ]
-  }
+  { title: 'Products', icon: <RiBox1Line className='size-4 shrink-0' />, href: '/distributor/products' },
+  { title: 'Orders', icon: <RiReceiptLine className='size-4 shrink-0' />, href: '/distributor/orders' }
 ]
 
 const vendorNavIcons = {
@@ -80,45 +32,36 @@ const vendorNav: NavigationSection[] = VENDOR_PORTAL_TABS.map(tab => ({
 
 const manufacturerNav: NavigationSection[] = [
   { title: 'Dashboard', icon: <RiBarChart2Line className='size-4 shrink-0' />, href: '/manufacturer' },
-  {
-    title: 'Products',
-    icon: <RiBox1Line className='size-4 shrink-0' />,
-    items: [
-      { title: 'Product List', href: '/manufacturer/products' },
-      { title: 'Add Product', href: '/products/add' },
-      { title: 'Categories', href: '/products/categories-list' }
-    ]
-  },
-  {
-    title: 'Purchase Orders',
-    icon: <RiReceiptLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Purchase Order List', href: '/manufacturer/purchase-orders' },
-      { title: 'Purchase Order Details', href: '/manufacturer/purchase-orders/5434-GHOST' },
-      { title: 'Purchase Order Tracking', href: '/manufacturer/purchase-orders/5434-GHOST/tracking' }
-    ]
-  },
-  { title: 'Shipping & Delivery', icon: <RiTruckLine className='size-4 shrink-0' />, href: '/settings/shipping' },
-  { title: 'Locations', icon: <RiStoreLine className='size-4 shrink-0' />, href: '/settings/locations' },
-  { title: 'Company', icon: <RiSettingsLine className='size-4 shrink-0' />, href: '/settings/store' }
+  { title: 'Products', icon: <RiBox1Line className='size-4 shrink-0' />, href: '/manufacturer/products' },
+  { title: 'Purchase Orders', icon: <RiReceiptLine className='size-4 shrink-0' />, href: '/manufacturer/purchase-orders' }
+]
+
+const storeNav: NavigationSection[] = [
+  { title: 'Store', icon: <RiStoreLine className='size-4 shrink-0' />, href: '/store' },
+  { title: 'Shop', icon: <RiShoppingBagLine className='size-4 shrink-0' />, href: '/store/shop' },
+  { title: 'Orders', icon: <RiReceiptLine className='size-4 shrink-0' />, href: '/store/account/orders' },
+  { title: 'Account', icon: <RiGroupLine className='size-4 shrink-0' />, href: '/store/account' }
 ]
 
 const pickerNav: NavigationSection[] = [
   { title: 'Distributor', icon: <RiBarChart2Line className='size-4 shrink-0' />, href: '/distributor' },
   { title: 'Vendor', icon: <RiGroupLine className='size-4 shrink-0' />, href: '/vendor' },
-  { title: 'Manufacturer', icon: <RiStoreLine className='size-4 shrink-0' />, href: '/manufacturer' }
+  { title: 'Manufacturer', icon: <RiStoreLine className='size-4 shrink-0' />, href: '/manufacturer' },
+  { title: 'Store', icon: <RiShoppingBagLine className='size-4 shrink-0' />, href: '/store' }
 ]
 
 export function getNavigationForRole(role: CaseflowRole | null): NavigationSection[] {
   if (role === 'distributor') return distributorNav
   if (role === 'vendor') return vendorNav
   if (role === 'manufacturer') return manufacturerNav
+  if (role === 'store') return storeNav
 
   return pickerNav
 }
 
 export function isPortalAllowed(pathname: string, role: CaseflowRole | null): boolean {
   if (pathname === '/' || pathname.startsWith('/pages/')) return true
+  if (pathname.startsWith('/store')) return role === 'store' || role === null
 
   if (pathname.startsWith('/distributor')) return role === 'distributor'
   if (pathname.startsWith('/manufacturer')) return role === 'manufacturer'

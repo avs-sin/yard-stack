@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 
+import { getCaseflowSnapshot } from '@/app/server/caseflow-actions'
+import { CaseflowSessionProvider } from '@/contexts/caseflow-session-context'
 import Header from '@/shopix/components/layout/header'
 import Footer from '@/shopix/components/layout/footer'
 import StoreHydration from '@/shopix/components/layout/store-hydration'
@@ -14,15 +16,18 @@ export const metadata: Metadata = {
 
 const StorefrontLayout = async ({ children }: { children: ReactNode }) => {
   const products = await getProducts()
+  const { session, state } = await getCaseflowSnapshot()
 
   return (
     <SettingsProvider>
-      <div className='bg-background flex min-h-full flex-col'>
-        <StoreHydration products={products} />
-        <Header />
-        <main className='flex-1'>{children}</main>
-        <Footer />
-      </div>
+      <CaseflowSessionProvider session={session} cart={state.cart} skus={state.skus}>
+        <div className='bg-background flex min-h-full flex-col'>
+          <StoreHydration products={products} />
+          <Header />
+          <main className='flex-1'>{children}</main>
+          <Footer />
+        </div>
+      </CaseflowSessionProvider>
     </SettingsProvider>
   )
 }

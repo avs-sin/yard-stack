@@ -8,7 +8,8 @@ export const CASEFLOW_SESSION_COOKIE = 'caseflow-session'
 export const ROLE_ACTORS: Record<CaseflowRole, string> = {
   distributor: CASEFLOW_IDS.distributor,
   vendor: CASEFLOW_IDS.retailer,
-  manufacturer: CASEFLOW_IDS.manufacturerGhost
+  manufacturer: CASEFLOW_IDS.manufacturerGhost,
+  store: CASEFLOW_IDS.retailer
 }
 
 export function parseCaseflowSession(value?: string): CaseflowSession | null {
@@ -17,7 +18,12 @@ export function parseCaseflowSession(value?: string): CaseflowSession | null {
   try {
     const parsed = JSON.parse(value) as CaseflowSession
 
-    if (parsed.role === 'distributor' || parsed.role === 'vendor' || parsed.role === 'manufacturer') {
+    if (
+      parsed.role === 'distributor' ||
+      parsed.role === 'vendor' ||
+      parsed.role === 'manufacturer' ||
+      parsed.role === 'store'
+    ) {
       return { role: parsed.role, actorId: parsed.actorId || ROLE_ACTORS[parsed.role] }
     }
   } catch {

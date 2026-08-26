@@ -3,7 +3,7 @@ export type PaymentStatus = 'Paid' | 'Pending' | 'Failed' | 'Cancelled'
 export type PaymentMethod = 'paypal' | 'mastercard'
 
 export type Order = {
-  id: number
+  id: string
   order: number | string
   customer: string
   email: string

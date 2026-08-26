@@ -13,14 +13,15 @@ import {
   vendorOrderToOrder
 } from '@/fake-db/caseflow/adapters'
 import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
-import { getCaseflowState, updateCaseflowState } from '@/fake-db/caseflow/store'
+import { createCaseflowSeed } from '@/fake-db/caseflow/seed'
+import { api, getConvexClient } from '@/lib/convex-server'
 import { ghostPurchaseOrders, ghostSkus, ghostVendorOrders, isGhostSku } from '@/lib/caseflow-ghost'
 import {
   CASEFLOW_SESSION_COOKIE,
   getCaseflowSession,
   ROLE_ACTORS
 } from '@/lib/caseflow-session'
-import type { CaseflowRole, ShippingStatus } from '@/types/caseflow'
+import type { CaseflowRole, CaseflowState, ShippingStatus } from '@/types/caseflow'
 import type { Customer } from '@/types/customer'
 import type { Order } from '@/types/order'
 import type { Product } from '@/types/product'
@@ -30,7 +31,7 @@ function revalidatePortals() {
   revalidatePath('/', 'layout')
 }
 
-export async function setCaseflowRole(role: CaseflowRole) {
+async function writeSessionCookie(role: CaseflowRole) {
   const store = await cookies()
 
   store.set(
@@ -38,17 +39,49 @@ export async function setCaseflowRole(role: CaseflowRole) {
     JSON.stringify({ role, actorId: ROLE_ACTORS[role] }),
     { path: '/', sameSite: 'lax' }
   )
+}
+
+async function ensureConvexSeeded() {
+  const client = getConvexClient()
+  const seeded = await client.query(api.caseflow.hasSeed, {})
+
+  if (seeded) return client
+
+  const seed = createCaseflowSeed()
+
+  await client.mutation(api.caseflow.ensureSeeded, {
+    seed: {
+      ...seed,
+      session: { role: 'distributor' as const, actorId: ROLE_ACTORS.distributor }
+    }
+  })
+
+  return client
+}
+
+export async function setCaseflowRole(role: CaseflowRole) {
+  const client = await ensureConvexSeeded()
+
+  await writeSessionCookie(role)
+  await client.mutation(api.caseflow.setSession, { role, actorId: ROLE_ACTORS[role] })
   revalidatePortals()
 
   if (role === 'distributor') return '/distributor'
   if (role === 'vendor') return '/vendor'
+  if (role === 'store') return '/store'
 
   return '/manufacturer'
 }
 
 export async function getCaseflowSnapshot() {
-  const session = (await getCaseflowSession()) ?? { role: 'distributor' as const, actorId: ROLE_ACTORS.distributor }
-  const state = getCaseflowState()
+  const client = await ensureConvexSeeded()
+  const cookieSession = await getCaseflowSession()
+  const convexSession = await client.query(api.caseflow.getSession, {})
+  const session =
+    cookieSession ??
+    (convexSession ? { role: convexSession.role, actorId: convexSession.actorId } : null) ??
+    { role: 'distributor' as const, actorId: ROLE_ACTORS.distributor }
+  const state = (await client.query(api.caseflow.getSnapshot, {})) as CaseflowState
 
   return { session, state }
 }
@@ -65,7 +98,7 @@ export async function getCaseflowProducts(): Promise<Product[]> {
     skus = skus.filter(sku => sku.manufacturerId === session.actorId && isGhostSku(sku))
   }
 
-  return skus.map((item, index) => skuToProduct(item, index))
+  return skus.map(sku => skuToProduct(sku))
 }
 
 export async function getCaseflowOrders(): Promise<Order[]> {
@@ -81,13 +114,15 @@ export async function getCaseflowOrders(): Promise<Order[]> {
 
   const ghostOrders = ghostVendorOrders(state)
   const orders =
-    session.role === 'vendor' ? ghostOrders.filter(order => order.retailerId === session.actorId) : ghostOrders
+    session.role === 'vendor' || session.role === 'store'
+      ? ghostOrders.filter(order => order.retailerId === session.actorId)
+      : ghostOrders
 
   return orders.map(vendorOrderToOrder)
 }
 
 export async function getCaseflowCustomers(): Promise<Customer[]> {
-  const state = getCaseflowState()
+  const { state } = await getCaseflowSnapshot()
   const retailer = state.companies.find(company => company.id === CASEFLOW_IDS.retailer)
 
   if (!retailer) return []
@@ -99,7 +134,7 @@ export async function getCaseflowCustomers(): Promise<Customer[]> {
 }
 
 export async function getCaseflowVendors(): Promise<Vendor[]> {
-  const state = getCaseflowState()
+  const { state } = await getCaseflowSnapshot()
   const manufacturer = state.companies.find(company => company.id === CASEFLOW_IDS.manufacturerGhost)
 
   if (!manufacturer) return []
@@ -114,42 +149,45 @@ export async function addSkuToCart(skuId: string) {
     return { ok: false as const, message: 'Only the vendor portal can add to the cart' }
   }
 
-  const state = getCaseflowState()
+  const { state } = await getCaseflowSnapshot()
   const sku = state.skus.find(item => item.id === skuId)
 
   if (!sku || !isGhostSku(sku) || !isOrderable(sku)) {
     return { ok: false as const, message: 'This SKU cannot be added to the cart' }
   }
 
-  updateCaseflowState(current => {
-    const existing = current.cart.lines.find(line => line.skuId === skuId)
+  const existing = state.cart.lines.find(line => line.skuId === skuId)
+  const lines = existing
+    ? state.cart.lines.map(line => (line.skuId === skuId ? { ...line, caseQuantity: line.caseQuantity + 1 } : line))
+    : [...state.cart.lines, { skuId, caseQuantity: 1 }]
 
-    if (existing) existing.caseQuantity += 1
-    else current.cart.lines.push({ skuId, caseQuantity: 1 })
-  })
+  const client = getConvexClient()
+  await client.mutation(api.caseflow.replaceCartLines, { lines })
   revalidatePortals()
 
   return { ok: true as const }
 }
 
 export async function updateCartQuantity(skuId: string, caseQuantity: number) {
-  updateCaseflowState(current => {
-    if (caseQuantity <= 0) {
-      current.cart.lines = current.cart.lines.filter(line => line.skuId !== skuId)
+  const { state } = await getCaseflowSnapshot()
+  const lines =
+    caseQuantity <= 0
+      ? state.cart.lines.filter(line => line.skuId !== skuId)
+      : state.cart.lines.map(line =>
+          line.skuId === skuId ? { ...line, caseQuantity: Math.floor(caseQuantity) } : line
+        )
 
-      return
-    }
-
-    const existing = current.cart.lines.find(line => line.skuId === skuId)
-
-    if (existing) existing.caseQuantity = Math.floor(caseQuantity)
-  })
+  const client = getConvexClient()
+  await client.mutation(api.caseflow.replaceCartLines, { lines })
   revalidatePortals()
 }
 
 export async function removeCartLine(skuId: string) {
-  updateCaseflowState(current => {
-    current.cart.lines = current.cart.lines.filter(line => line.skuId !== skuId)
+  const { state } = await getCaseflowSnapshot()
+  const client = getConvexClient()
+
+  await client.mutation(api.caseflow.replaceCartLines, {
+    lines: state.cart.lines.filter(line => line.skuId !== skuId)
   })
   revalidatePortals()
 }
@@ -161,7 +199,7 @@ export async function placeVendorOrder(paymentMethod: string, deliveryLocationId
     return { ok: false as const, message: 'Only the vendor portal can place an order' }
   }
 
-  const state = getCaseflowState()
+  const { state } = await getCaseflowSnapshot()
   const retailer = state.companies.find(company => company.id === session.actorId)
 
   if (!retailer) {
@@ -186,11 +224,12 @@ export async function placeVendorOrder(paymentMethod: string, deliveryLocationId
     return { ok: false as const, message: result.message }
   }
 
-  updateCaseflowState(current => {
-    current.orders.push(result.order)
-    current.purchaseOrders.push(...result.purchaseOrders)
-    current.cart.lines = []
-    current.tracking.push({
+  const client = getConvexClient()
+
+  await client.mutation(api.caseflow.persistPlacedOrder, {
+    order: result.order,
+    purchaseOrders: result.purchaseOrders,
+    tracking: {
       id: `track_${result.order.id}_placed`,
       vendorOrderId: result.order.id,
       purchaseOrderId: result.purchaseOrders[0]?.id ?? null,
@@ -198,11 +237,11 @@ export async function placeVendorOrder(paymentMethod: string, deliveryLocationId
       label: `Vendor order ${result.order.orderNumber} placed (sample data)`,
       at: result.order.createdAt,
       sample: true
-    })
+    }
   })
   revalidatePortals()
 
-  return { ok: true as const, orderNumber: result.order.orderNumber }
+  return { ok: true as const, orderNumber: result.order.orderNumber, orderId: result.order.id }
 }
 
 export async function updateShippingStatus(vendorOrderId: string, status: ShippingStatus) {
@@ -212,38 +251,18 @@ export async function updateShippingStatus(vendorOrderId: string, status: Shippi
     return { ok: false as const, message: 'This role cannot update shipping' }
   }
 
-  updateCaseflowState(current => {
-    const order = current.orders.find(item => item.id === vendorOrderId || item.orderNumber === vendorOrderId)
-
-    if (!order) return
-
-    if (session.role === 'manufacturer') {
-      const po = current.purchaseOrders.find(
-        item => item.vendorOrderId === order.id && item.manufacturerId === session.actorId
-      )
-
-      if (!po) return
-
-      po.shippingStatus = status
-      order.shippingStatus = status
-    } else {
-      order.shippingStatus = status
-
-      for (const po of current.purchaseOrders.filter(item => item.vendorOrderId === order.id)) {
-        po.shippingStatus = status
-      }
-    }
-
-    current.tracking.push({
-      id: `track_${order.id}_${status}_${Date.now()}`,
-      vendorOrderId: order.id,
-      purchaseOrderId: order.purchaseOrderIds[0] ?? null,
-      status,
-      label: `Shipping updated to ${status} (sample data)`,
-      at: new Date().toISOString(),
-      sample: true
-    })
+  const client = await ensureConvexSeeded()
+  const result = await client.mutation(api.caseflow.updateShipping, {
+    vendorOrderId,
+    status,
+    actorRole: session.role,
+    actorId: session.actorId
   })
+
+  if (!result.ok) {
+    return { ok: false as const, message: 'Order was not found' }
+  }
+
   revalidatePortals()
 
   return { ok: true as const }

@@ -22,6 +22,21 @@ export function getPortalBanner(session: CaseflowSession, state: CaseflowState) 
     }
   }
 
+  if (session.role === 'store') {
+    const orders = ghostVendorOrders(state).filter(order => order.retailerId === session.actorId)
+
+    return {
+      title: 'Next Wave Store',
+      subtitle: `Tuscan Cove account orders from ${DISTRIBUTOR_COMPANY_NAME}`,
+      stats: [
+        { label: 'Orders', value: String(orders.length) },
+        { label: 'Shop SKUs', value: String(state.skus.filter(sku => sku.publicationStatus !== 'Inactive').length) },
+        { label: 'Ghost SKUs', value: String(ghostSkus(state).length) },
+        { label: 'Total', value: formatCents(orders.reduce((sum, order) => sum + order.totalCents, 0)) }
+      ] satisfies BannerStat[]
+    }
+  }
+
   if (session.role === 'manufacturer') {
     const manufacturer = state.companies.find(company => company.id === session.actorId)
     const skus = ghostSkus(state).filter(sku => sku.manufacturerId === session.actorId)

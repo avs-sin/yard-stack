@@ -17,7 +17,7 @@ import {
 // Store Imports
 import { useOrderStore } from '@/store/order-store'
 
-const OrderRowActions = ({ rowId }: { rowId: number }) => {
+const OrderRowActions = ({ rowId }: { rowId: string | number }) => {
   // Hooks
   const deleteRow = useOrderStore(s => s.deleteRow)
 

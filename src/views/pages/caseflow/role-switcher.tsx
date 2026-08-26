@@ -11,7 +11,8 @@ import type { CaseflowRole } from '@/types/caseflow'
 const roles: { role: CaseflowRole; label: string }[] = [
   { role: 'distributor', label: 'Distributor' },
   { role: 'vendor', label: 'Vendor' },
-  { role: 'manufacturer', label: 'Manufacturer' }
+  { role: 'manufacturer', label: 'Manufacturer' },
+  { role: 'store', label: 'Store' }
 ]
 
 const RoleSwitcher = () => {

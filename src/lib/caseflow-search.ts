@@ -66,6 +66,7 @@ function flattenNav(sections: NavigationSection[]): SearchData[] {
 function catalogHref(role: CaseflowRole | null) {
   if (role === 'vendor') return '/vendor/catalog'
   if (role === 'manufacturer') return '/manufacturer/products'
+  if (role === 'store') return '/store/shop'
 
   return '/distributor/products'
 }
@@ -114,9 +115,18 @@ export function getSearchSuggestionsForRole(role: CaseflowRole | null) {
     ]
   }
 
+  if (role === 'store') {
+    return [
+      { title: 'Store', href: '/store', icon: RiStoreLine },
+      { title: 'Shop', href: '/store/shop', icon: RiBox1Line },
+      { title: 'Orders', href: '/store/account/orders', icon: RiReceiptLine }
+    ]
+  }
+
   return [
     { title: 'Distributor', href: '/distributor', icon: RiBarChart2Line },
     { title: 'Vendor', href: '/vendor', icon: RiGroupLine },
-    { title: 'Manufacturer', href: '/manufacturer', icon: RiStoreLine }
+    { title: 'Manufacturer', href: '/manufacturer', icon: RiStoreLine },
+    { title: 'Store', href: '/store', icon: RiStoreLine }
   ]
 }

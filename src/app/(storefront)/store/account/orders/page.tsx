@@ -1,25 +1,19 @@
-// Next Imports
 import type { Metadata } from 'next'
 
-// Component Imports
-import OrdersWithClientData from '@/shopix/views/account/orders-with-client-data'
-
-// Utils Imports
+import OrdersView from '@/shopix/views/account/orders'
 import { generateMetadata as generateSEOMetadata } from '@/shopix/lib/seo'
-
-// Data Imports
-import { getOrders } from '@/shopix/server/actions'
+import { getStorefrontOrders } from '@/app/server/storefront-actions'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'My Orders',
-  description: 'Track and manage your Shopix orders.',
-  url: '/account/orders'
+  description: 'Track Tuscan Cove restocks from Next Wave Beverage.',
+  url: '/store/account/orders'
 })
 
 const OrdersPage = async () => {
-  const orders = await getOrders()
+  const orders = await getStorefrontOrders()
 
-  return <OrdersWithClientData staticOrders={orders} />
+  return <OrdersView orders={orders} />
 }
 
 export default OrdersPage

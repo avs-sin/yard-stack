@@ -1,4 +1,4 @@
-export type CaseflowRole = 'distributor' | 'vendor' | 'manufacturer'
+export type CaseflowRole = 'distributor' | 'vendor' | 'manufacturer' | 'store'
 
 export type CompanyKind = 'distributor' | 'retailer' | 'manufacturer'
 
