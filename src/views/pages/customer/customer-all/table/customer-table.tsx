@@ -16,8 +16,11 @@ import {
 import { useQueryStates } from 'nuqs'
 
 // Component Imports
+import Link from 'next/link'
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Checkbox } from '@/components/ui/checkbox'
+import { vendorAccountHref } from '@/lib/distributor-vendors'
 
 // Store Imports
 import { useCustomerStore } from '@/store/customer-store'
@@ -68,7 +71,10 @@ const columns: ColumnDef<Customer>[] = [
         .toUpperCase()
 
       return (
-        <div className='flex items-center gap-3'>
+        <Link
+          href={vendorAccountHref(row.original.customer_id)}
+          className='hover:text-primary -mx-2 -my-3 flex items-center gap-3 px-2 py-3'
+        >
           <Avatar className='size-9'>
             {row.original.image && (
               <AvatarImage src={`/images/avatars/${row.original.image}`} alt={row.original.customer} />
@@ -79,7 +85,7 @@ const columns: ColumnDef<Customer>[] = [
             <span className='font-medium'>{row.original.customer}</span>
             <span className='text-muted-foreground text-xs'>{row.original.email}</span>
           </div>
-        </div>
+        </Link>
       )
     },
     size: 240
@@ -111,7 +117,7 @@ const columns: ColumnDef<Customer>[] = [
   {
     id: 'actions',
     header: () => 'Actions',
-    cell: ({ row }) => <CustomerRowActions rowId={row.original.id} />,
+    cell: ({ row }) => <CustomerRowActions rowId={row.original.id} customerId={row.original.customer_id} />,
     size: 70,
     enableSorting: false,
     enableHiding: false

@@ -1,32 +1,48 @@
-// React Imports
+'use client'
+
 import type { ReactNode } from 'react'
 
-// Next Imports
 import Link from 'next/link'
+import { useParams, usePathname } from 'next/navigation'
 
-// Third-party Imports
 import { RiBellLine, RiLockLine, RiMapPinLine, RiUserLine } from '@remixicon/react'
 
-// Component Imports
 import { buttonVariants } from '@/components/ui/button'
+import {
+  DISTRIBUTOR_VENDOR_FIXTURE_ID,
+  getDistributorVendorAccountTab,
+  vendorAccountHref
+} from '@/lib/distributor-vendors'
 
 import CustomerProfile from './customer-profile'
 import UpgradeCard from './upgrade-card'
 
-const tabs = [
-  { label: 'Overview', icon: RiUserLine, href: '/customer/overview' },
-  { label: 'Security', icon: RiLockLine, href: '/customer/security' },
-  { label: 'Address & Billing', icon: RiMapPinLine, href: '/customer/billing' },
-  { label: 'Notifications', icon: RiBellLine, href: '/customer/notifications' }
-]
+const legacyTabs = [
+  { id: 'overview', label: 'Overview', icon: RiUserLine, href: '/customer/overview' },
+  { id: 'security', label: 'Security', icon: RiLockLine, href: '/customer/security' },
+  { id: 'billing', label: 'Address & Billing', icon: RiMapPinLine, href: '/customer/billing' },
+  { id: 'notifications', label: 'Notifications', icon: RiBellLine, href: '/customer/notifications' }
+] as const
 
-// Props
 type Props = {
   activeTab: string
   children: ReactNode
 }
 
 const CustomerTabLayout = ({ activeTab, children }: Props) => {
+  const pathname = usePathname()
+  const params = useParams<{ id?: string }>()
+  const onDistributorAccount = pathname.startsWith('/distributor/vendors/')
+  const vendorId = params.id ?? String(DISTRIBUTOR_VENDOR_FIXTURE_ID)
+  const activeDistributorTab = getDistributorVendorAccountTab(pathname)
+
+  const tabs = onDistributorAccount
+    ? legacyTabs.map(tab => ({
+        ...tab,
+        href: vendorAccountHref(vendorId, tab.id)
+      }))
+    : legacyTabs
+
   return (
     <div className='space-y-6'>
       <div className='flex flex-col justify-between gap-4 md:flex-row md:items-center'>
@@ -53,16 +69,16 @@ const CustomerTabLayout = ({ activeTab, children }: Props) => {
 
         <div className='order-1 space-y-6 lg:order-2 lg:col-span-2'>
           <div className='flex flex-wrap gap-1 max-sm:justify-center'>
-            {tabs.map(tab => (
-              <Link
-                key={tab.label}
-                href={tab.href}
-                className={buttonVariants({ variant: tab.href === activeTab ? 'default' : 'ghost' })}
-              >
-                <tab.icon className='size-4 shrink-0' />
-                <span className='hidden sm:inline'>{tab.label}</span>
-              </Link>
-            ))}
+            {tabs.map(tab => {
+              const isActive = onDistributorAccount ? tab.id === activeDistributorTab : tab.href === activeTab
+
+              return (
+                <Link key={tab.label} href={tab.href} className={buttonVariants({ variant: isActive ? 'default' : 'ghost' })}>
+                  <tab.icon className='size-4 shrink-0' />
+                  <span className='hidden sm:inline'>{tab.label}</span>
+                </Link>
+              )
+            })}
           </div>
           {children}
         </div>
