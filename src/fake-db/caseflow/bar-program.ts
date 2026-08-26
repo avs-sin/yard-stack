@@ -17,7 +17,21 @@ const DEMO_WHOLESALE_NOTE =
 const LAVA_COLLECTION = 'LAVA Bar Program'
 const SG_COLLECTION = 'Seven Giants Agave'
 
-function barSku(partial: Omit<Sku, 'discountedCasePriceCents' | 'chargeTax' | 'image' | 'description' | 'tags'> & Partial<Sku>): Sku {
+function barSku(
+  partial: Omit<
+    Sku,
+    | 'discountedCasePriceCents'
+    | 'chargeTax'
+    | 'image'
+    | 'description'
+    | 'tags'
+    | 'availableQuantity'
+    | 'stockStatus'
+    | 'publicationStatus'
+    | 'dataQualityNote'
+  > &
+    Partial<Sku>
+): Sku {
   return {
     discountedCasePriceCents: null,
     chargeTax: false,
