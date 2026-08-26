@@ -20,4 +20,5 @@ export type Product = {
   status: ProductStatus
   image: string
   product_brand: string
+  description?: string | null
 }

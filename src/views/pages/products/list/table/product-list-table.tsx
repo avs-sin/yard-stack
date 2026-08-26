@@ -92,25 +92,28 @@ const columns: ColumnDef<Product>[] = [
     accessorKey: 'product_name',
     cell: ({ row }) => (
       <div className='flex items-center gap-3'>
-        <div className='bg-primary/5 flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md'>
+        <div className='bg-primary/5 flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md'>
           <img
             src={`/images/ecommerce-products/${row.original.image}`}
             alt={row.original.product_name}
-            className='size-8 object-contain'
+            className='size-12 object-contain'
             onError={e => {
               ;(e.target as HTMLImageElement).src = '/images/placeholders/sku.svg'
             }}
           />
         </div>
-        <div className='flex flex-col'>
+        <div className='flex min-w-0 flex-col'>
           <span className='font-medium'>{row.original.product_name}</span>
-          <span className='text-muted-foreground line-clamp-1 max-w-48 truncate text-xs'>
+          <span className='text-muted-foreground line-clamp-1 max-w-72 truncate text-xs'>
             {row.original.product_brand}
           </span>
+          {row.original.description ? (
+            <span className='text-muted-foreground mt-0.5 line-clamp-2 max-w-80 text-xs'>{row.original.description}</span>
+          ) : null}
         </div>
       </div>
     ),
-    size: 260
+    size: 340
   },
   {
     header: 'Category',

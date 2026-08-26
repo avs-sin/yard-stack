@@ -23,7 +23,8 @@ export function skuToProduct(sku: Sku, index: number): Product {
     qty: sku.availableQuantity ?? 0,
     status: publicationToProductStatus[sku.publicationStatus],
     image: skuImageFilename(sku.id, sku.image),
-    product_brand: `${sku.brand} · ${sku.packConfiguration}`
+    product_brand: `${sku.brand} · ${sku.packConfiguration}`,
+    description: sku.description
   }
 }
 

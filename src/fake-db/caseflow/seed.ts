@@ -1,18 +1,21 @@
 import { CASEFLOW_IDS, DEMO_IN_STOCK_QTY } from '@/fake-db/caseflow/ids'
+import { CASEFLOW_SKU_DESCRIPTIONS } from '@/fake-db/caseflow/sku-descriptions'
 import { CASEFLOW_SKU_IMAGES } from '@/fake-db/caseflow/sku-images'
 import {
   DISTRIBUTOR_COMPANY_EMAIL,
   DISTRIBUTOR_COMPANY_NAME,
+  MANUFACTURER_COMPANY_EMAIL,
+  MANUFACTURER_COMPANY_NAME,
   VENDOR_COMPANY_EMAIL,
   VENDOR_COMPANY_NAME
 } from '@/lib/caseflow-brand'
 import type { CaseflowState, OrderLineSnapshot, PurchaseOrder, Sku, TrackingEvent, VendorOrder } from '@/types/caseflow'
 
-const brand = 'GHOST Energy'
+const brand = MANUFACTURER_COMPANY_NAME
 const productType = 'RTD energy drink'
 const unitSize = '8.4 oz'
 const category = 'Energy Drinks'
-const manufacturerName = 'GHOST Energy'
+const manufacturerName = MANUFACTURER_COMPANY_NAME
 
 function sku(partial: Omit<Sku, 'brand' | 'productType' | 'manufacturerId' | 'manufacturerName' | 'category' | 'unitSize' | 'barcode' | 'description' | 'collection' | 'discountedCasePriceCents' | 'chargeTax' | 'image' | 'tags'> & Partial<Sku>): Sku {
   return {
@@ -23,7 +26,7 @@ function sku(partial: Omit<Sku, 'brand' | 'productType' | 'manufacturerId' | 'ma
     category,
     unitSize,
     barcode: null,
-    description: null,
+    description: CASEFLOW_SKU_DESCRIPTIONS[partial.id] ?? null,
     collection: null,
     discountedCasePriceCents: null,
     chargeTax: false,
@@ -312,7 +315,7 @@ export function createCaseflowSeed(): CaseflowState {
         id: CASEFLOW_IDS.manufacturerGhost,
         kind: 'manufacturer',
         name: manufacturerName,
-        email: 'supply@ghostenergy.local'
+        email: MANUFACTURER_COMPANY_EMAIL
       }
     ],
     locations: [
@@ -339,7 +342,7 @@ export function createCaseflowSeed(): CaseflowState {
       {
         id: CASEFLOW_IDS.locationGhost,
         companyId: CASEFLOW_IDS.manufacturerGhost,
-        name: 'GHOST ship-from',
+        name: `${MANUFACTURER_COMPANY_NAME} ship-from`,
         addressLine: 'Not provided',
         city: 'Not provided',
         state: 'CA',
