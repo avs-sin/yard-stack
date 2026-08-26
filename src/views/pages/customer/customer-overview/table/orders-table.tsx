@@ -28,21 +28,17 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 // Util Imports
+import { getCustomerOverviewOrders, type CustomerOverviewOrder } from '@/fake-db/caseflow/dashboard-fixtures'
 import { cn } from '@/lib/utils'
 
 import OrdersDataTable from './orders-data-table'
 import OrdersTablePagination from './orders-pagination'
 import OrdersTableToolbar from './orders-toolbar'
 
-export type CustomerOrder = {
-  id: number
-  order: number
-  date: string
-  status: 'Dispatched' | 'Delivered' | 'Out for Delivery' | 'Cancelled'
-  spent: string
-}
+export type CustomerOrder = CustomerOverviewOrder
 
 const statusStyles: Record<CustomerOrder['status'], string> = {
+  Pending: 'bg-amber-600/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400',
   Dispatched: 'bg-amber-600/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400',
   Delivered: 'bg-green-600/10 text-green-600 dark:bg-green-400/10 dark:text-green-400',
   'Out for Delivery': 'bg-blue-600/10 text-blue-600 dark:bg-blue-400/10 dark:text-blue-400',
@@ -116,18 +112,7 @@ const columns: ColumnDef<CustomerOrder>[] = [
   }
 ]
 
-const data: CustomerOrder[] = [
-  { id: 1, order: 5434, date: 'May 16, 2022', status: 'Dispatched', spent: '$73.98' },
-  { id: 2, order: 6745, date: 'May 3, 2023', status: 'Dispatched', spent: '$100.39' },
-  { id: 3, order: 6087, date: 'Dec 15, 2022', status: 'Out for Delivery', spent: '$809.26' },
-  { id: 4, order: 7825, date: 'Aug 5, 2022', status: 'Out for Delivery', spent: '$617.64' },
-  { id: 5, order: 5604, date: 'Jun 18, 2022', status: 'Dispatched', spent: '$384.41' },
-  { id: 6, order: 5390, date: 'Oct 14, 2022', status: 'Delivered', spent: '$162.85' },
-  { id: 7, order: 7279, date: 'Aug 8, 2022', status: 'Delivered', spent: '$591.47' },
-  { id: 8, order: 8134, date: 'Jan 22, 2023', status: 'Cancelled', spent: '$231.00' },
-  { id: 9, order: 8920, date: 'Mar 10, 2023', status: 'Delivered', spent: '$48.75' },
-  { id: 10, order: 9301, date: 'Apr 5, 2023', status: 'Dispatched', spent: '$312.60' }
-]
+const data: CustomerOrder[] = getCustomerOverviewOrders()
 
 const CustomerOrdersTable = () => {
   // States

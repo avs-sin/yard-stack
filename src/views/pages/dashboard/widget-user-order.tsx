@@ -20,76 +20,20 @@ import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
+import { getDashboardFulfillmentTabs, getDashboardOrderCount } from '@/fake-db/caseflow/dashboard-fixtures'
+
 const listItems = ['Share', 'Update', 'Refresh']
 
-const tabs = [
-  {
-    name: 'Packed',
-    value: 'packed',
-    icon: <RiArchiveLine />,
-    contentData: [
-      {
-        label: 'Packing Pending',
-        value: 4250,
-        progress: 80
-      },
-      {
-        label: 'Packing in Progress',
-        value: 2150,
-        progress: 60
-      },
-      {
-        label: 'Packing Complete',
-        value: 1750,
-        progress: 40
-      }
-    ]
-  },
-  {
-    name: 'Shipped',
-    value: 'shipped',
-    icon: <RiTruckLine />,
-    contentData: [
-      {
-        label: 'Shipping Pending',
-        value: 3250,
-        progress: 70
-      },
-      {
-        label: 'Shipping in Progress',
-        value: 1150,
-        progress: 50
-      },
-      {
-        label: 'Shipping Complete',
-        value: 950,
-        progress: 30
-      }
-    ]
-  },
-  {
-    name: 'Received',
-    value: 'received',
-    icon: <RiInboxUnarchiveLine />,
-    contentData: [
-      {
-        label: 'Receiving Pending',
-        value: 2250,
-        progress: 80
-      },
-      {
-        label: 'Receiving in Progress',
-        value: 1150,
-        progress: 50
-      },
-      {
-        label: 'Receiving Complete',
-        value: 950,
-        progress: 30
-      }
-    ]
-  }
-]
+const tabIcons = {
+  packed: <RiArchiveLine />,
+  shipped: <RiTruckLine />,
+  received: <RiInboxUnarchiveLine />
+} as const
+
+const tabs = getDashboardFulfillmentTabs().map(tab => ({
+  ...tab,
+  icon: tabIcons[tab.value as keyof typeof tabIcons]
+}))
 
 const UserOrderCard = ({ className }: { className?: string }) => {
   const { session } = useCaseflowSession()
@@ -130,7 +74,7 @@ const UserOrderCard = ({ className }: { className?: string }) => {
       <CardContent className='flex flex-1 flex-col gap-6'>
         <div className='flex flex-1 flex-col gap-2'>
           <div className='flex items-baseline gap-1'>
-            <span className='text-2xl font-medium'>4,689</span>
+            <span className='text-2xl font-medium'>{getDashboardOrderCount()}</span>
             <span className='text-muted-foreground text-sm'>Orders</span>
           </div>
           <Tabs defaultValue='packed' className='flex-1 justify-between gap-6'>

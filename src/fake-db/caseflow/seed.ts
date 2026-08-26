@@ -102,7 +102,55 @@ function vendorPurchasePair(input: {
   }
 }
 
-/** Restaurant-scale Tuscan Cove purchases from Next Wave Beverage. */
+function restaurantTracking(input: {
+  orderNumber: string
+  orderId: string
+  poId: string
+  poNumber: string
+  placedAt: string
+  shippingStatus: VendorOrder['shippingStatus']
+  statusAt: string
+}): TrackingEvent[] {
+  const placed: TrackingEvent = {
+    id: `track_${input.orderNumber}_placed`,
+    vendorOrderId: input.orderId,
+    purchaseOrderId: input.poId,
+    status: 'Placed',
+    label: `Tuscan Cove order ${input.orderNumber} placed with Next Wave Beverage (sample data)`,
+    at: input.placedAt,
+    sample: true
+  }
+
+  if (input.shippingStatus === 'Pending') {
+    return [
+      placed,
+      {
+        id: `track_${input.orderNumber}_pending`,
+        vendorOrderId: input.orderId,
+        purchaseOrderId: input.poId,
+        status: 'Pending',
+        label: `Purchase order ${input.poNumber} is pending shipment from Next Wave Beverage (sample data)`,
+        at: input.statusAt,
+        sample: true
+      }
+    ]
+  }
+
+  return [
+    placed,
+    {
+      id: `track_${input.orderNumber}_${input.shippingStatus.toLowerCase().replace(/\s+/g, '_')}`,
+      vendorOrderId: input.orderId,
+      purchaseOrderId: input.poId,
+      status: input.shippingStatus,
+      label: `Purchase order ${input.poNumber} ${input.shippingStatus.toLowerCase()} for Tuscan Cove (sample data)`,
+      at: input.statusAt,
+      sample: true
+    }
+  ]
+}
+
+/** Restaurant-scale Tuscan Cove purchases from Next Wave Beverage. July + August 2026 only. */
 export function createCaseflowSeedFulfillment(): {
   orders: VendorOrder[]
   purchaseOrders: PurchaseOrder[]
@@ -115,7 +163,62 @@ export function createCaseflowSeedFulfillment(): {
   const welchGrape = (qty: number) =>
     ghostLine(CASEFLOW_IDS.skuWelchGrape, 'FG-RTD-ENGY-WG8.4', 'Welch’s Grape', 'Single', 2640, qty)
 
-  const first = vendorPurchasePair({
+  const julyRestock = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5431,
+    orderNumber: CASEFLOW_IDS.orderNumber5431,
+    poId: CASEFLOW_IDS.purchaseOrder5431,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5431,
+    createdAt: '2026-07-08T17:15:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Delivered',
+    lines: [welchGrape(2)]
+  })
+
+  const julyService = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5432,
+    orderNumber: CASEFLOW_IDS.orderNumber5432,
+    poId: CASEFLOW_IDS.purchaseOrder5432,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5432,
+    createdAt: '2026-07-16T18:40:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Delivered',
+    lines: [tropicalMango(1)]
+  })
+
+  const julyWeekend = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5433,
+    orderNumber: CASEFLOW_IDS.orderNumber5433,
+    poId: CASEFLOW_IDS.purchaseOrder5433,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5433,
+    createdAt: '2026-07-28T16:20:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Delivered',
+    lines: [orangeCream(2), welchGrape(1)]
+  })
+
+  const augustWeekly = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5435,
+    orderNumber: CASEFLOW_IDS.orderNumber5435,
+    poId: CASEFLOW_IDS.purchaseOrder5435,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5435,
+    createdAt: '2026-08-07T17:05:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Delivered',
+    lines: [orangeCream(2)]
+  })
+
+  const augustAddon = vendorPurchasePair({
+    orderId: CASEFLOW_IDS.order5436,
+    orderNumber: CASEFLOW_IDS.orderNumber5436,
+    poId: CASEFLOW_IDS.purchaseOrder5436,
+    poNumber: CASEFLOW_IDS.purchaseOrderNumber5436,
+    createdAt: '2026-08-14T23:45:00.000Z',
+    paymentStatus: 'Paid',
+    shippingStatus: 'Dispatched',
+    lines: [tropicalMango(1), orangeCream(1)]
+  })
+
+  const augustOpen = vendorPurchasePair({
     orderId: CASEFLOW_IDS.order,
     orderNumber: CASEFLOW_IDS.orderNumber,
     poId: CASEFLOW_IDS.purchaseOrder,
@@ -126,86 +229,66 @@ export function createCaseflowSeedFulfillment(): {
     lines: [tropicalMango(2)]
   })
 
-  const weekly = vendorPurchasePair({
-    orderId: CASEFLOW_IDS.order5435,
-    orderNumber: CASEFLOW_IDS.orderNumber5435,
-    poId: CASEFLOW_IDS.purchaseOrder5435,
-    poNumber: CASEFLOW_IDS.purchaseOrderNumber5435,
-    createdAt: '2026-08-22T18:10:00.000Z',
-    paymentStatus: 'Paid',
-    shippingStatus: 'Delivered',
-    lines: [orangeCream(2), welchGrape(1)]
-  })
-
-  const addon = vendorPurchasePair({
-    orderId: CASEFLOW_IDS.order5436,
-    orderNumber: CASEFLOW_IDS.orderNumber5436,
-    poId: CASEFLOW_IDS.purchaseOrder5436,
-    poNumber: CASEFLOW_IDS.purchaseOrderNumber5436,
-    createdAt: '2026-08-24T16:45:00.000Z',
-    paymentStatus: 'Paid',
-    shippingStatus: 'Dispatched',
-    lines: [tropicalMango(1), orangeCream(1)]
-  })
+  const pairs = [julyRestock, julyService, julyWeekend, augustWeekly, augustAddon, augustOpen]
 
   return {
-    orders: [first.order, weekly.order, addon.order],
-    purchaseOrders: [first.purchaseOrder, weekly.purchaseOrder, addon.purchaseOrder],
+    orders: pairs.map(pair => pair.order),
+    purchaseOrders: pairs.map(pair => pair.purchaseOrder),
     tracking: [
-      {
-        id: 'track_5434_placed',
-        vendorOrderId: CASEFLOW_IDS.order,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder,
-        status: 'Placed',
-        label: 'Vendor order 5434 placed (sample data)',
-        at: '2026-08-20T15:30:00.000Z',
-        sample: true
-      },
-      {
-        id: 'track_5434_pending',
-        vendorOrderId: CASEFLOW_IDS.order,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder,
-        status: 'Pending',
-        label: 'Purchase order 5434-GHOST is pending shipment (sample data)',
-        at: '2026-08-20T15:35:00.000Z',
-        sample: true
-      },
-      {
-        id: 'track_5435_placed',
-        vendorOrderId: CASEFLOW_IDS.order5435,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5435,
-        status: 'Placed',
-        label: 'Vendor order 5435 placed (sample data)',
-        at: '2026-08-22T18:10:00.000Z',
-        sample: true
-      },
-      {
-        id: 'track_5435_delivered',
-        vendorOrderId: CASEFLOW_IDS.order5435,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5435,
-        status: 'Delivered',
-        label: 'Purchase order 5435-GHOST delivered to Tuscan Cove (sample data)',
-        at: '2026-08-23T14:20:00.000Z',
-        sample: true
-      },
-      {
-        id: 'track_5436_placed',
-        vendorOrderId: CASEFLOW_IDS.order5436,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5436,
-        status: 'Placed',
-        label: 'Vendor order 5436 placed (sample data)',
-        at: '2026-08-24T16:45:00.000Z',
-        sample: true
-      },
-      {
-        id: 'track_5436_dispatched',
-        vendorOrderId: CASEFLOW_IDS.order5436,
-        purchaseOrderId: CASEFLOW_IDS.purchaseOrder5436,
-        status: 'Dispatched',
-        label: 'Purchase order 5436-GHOST dispatched from Next Wave Beverage (sample data)',
-        at: '2026-08-25T09:05:00.000Z',
-        sample: true
-      }
+      ...restaurantTracking({
+        orderNumber: CASEFLOW_IDS.orderNumber5431,
+        orderId: CASEFLOW_IDS.order5431,
+        poId: CASEFLOW_IDS.purchaseOrder5431,
+        poNumber: CASEFLOW_IDS.purchaseOrderNumber5431,
+        placedAt: '2026-07-08T17:15:00.000Z',
+        shippingStatus: 'Delivered',
+        statusAt: '2026-07-10T18:00:00.000Z'
+      }),
+      ...restaurantTracking({
+        orderNumber: CASEFLOW_IDS.orderNumber5432,
+        orderId: CASEFLOW_IDS.order5432,
+        poId: CASEFLOW_IDS.purchaseOrder5432,
+        poNumber: CASEFLOW_IDS.purchaseOrderNumber5432,
+        placedAt: '2026-07-16T18:40:00.000Z',
+        shippingStatus: 'Delivered',
+        statusAt: '2026-07-18T17:30:00.000Z'
+      }),
+      ...restaurantTracking({
+        orderNumber: CASEFLOW_IDS.orderNumber5433,
+        orderId: CASEFLOW_IDS.order5433,
+        poId: CASEFLOW_IDS.purchaseOrder5433,
+        poNumber: CASEFLOW_IDS.purchaseOrderNumber5433,
+        placedAt: '2026-07-28T16:20:00.000Z',
+        shippingStatus: 'Delivered',
+        statusAt: '2026-07-30T16:10:00.000Z'
+      }),
+      ...restaurantTracking({
+        orderNumber: CASEFLOW_IDS.orderNumber5435,
+        orderId: CASEFLOW_IDS.order5435,
+        poId: CASEFLOW_IDS.purchaseOrder5435,
+        poNumber: CASEFLOW_IDS.purchaseOrderNumber5435,
+        placedAt: '2026-08-07T17:05:00.000Z',
+        shippingStatus: 'Delivered',
+        statusAt: '2026-08-09T15:40:00.000Z'
+      }),
+      ...restaurantTracking({
+        orderNumber: CASEFLOW_IDS.orderNumber5436,
+        orderId: CASEFLOW_IDS.order5436,
+        poId: CASEFLOW_IDS.purchaseOrder5436,
+        poNumber: CASEFLOW_IDS.purchaseOrderNumber5436,
+        placedAt: '2026-08-14T23:45:00.000Z',
+        shippingStatus: 'Dispatched',
+        statusAt: '2026-08-15T16:20:00.000Z'
+      }),
+      ...restaurantTracking({
+        orderNumber: CASEFLOW_IDS.orderNumber,
+        orderId: CASEFLOW_IDS.order,
+        poId: CASEFLOW_IDS.purchaseOrder,
+        poNumber: CASEFLOW_IDS.purchaseOrderNumber,
+        placedAt: '2026-08-20T15:30:00.000Z',
+        shippingStatus: 'Pending',
+        statusAt: '2026-08-20T15:35:00.000Z'
+      })
     ]
   }
 }

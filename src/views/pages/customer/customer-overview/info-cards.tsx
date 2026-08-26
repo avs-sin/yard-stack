@@ -16,8 +16,8 @@ const CustomerInfoCards = () => {
           <h5 className='text-foreground text-lg font-medium'>Account Balance</h5>
           <div>
             <div className='flex items-center gap-1'>
-              <span className='text-primary text-lg font-medium'>$2345</span>
-              <span className='text-muted-foreground text-sm'>Credit Left</span>
+              <span className='text-primary text-lg font-medium'>$0</span>
+              <span className='text-muted-foreground text-sm'>Open balance</span>
             </div>
             <p className='text-muted-foreground text-sm'>Account balance for next purchase</p>
           </div>
@@ -31,8 +31,8 @@ const CustomerInfoCards = () => {
           </div>
           <h5 className='text-foreground text-lg font-medium'>Loyalty Program</h5>
           <div>
-            <Badge className='border-none bg-green-600/10 text-green-600'>Platinum member</Badge>
-            <p className='text-muted-foreground mt-1 text-sm'>3000 points to next tier</p>
+            <Badge className='border-none bg-green-600/10 text-green-600'>Restaurant account</Badge>
+            <p className='text-muted-foreground mt-1 text-sm'>Paid restocks from Next Wave Beverage</p>
           </div>
         </CardContent>
       </Card>
@@ -45,7 +45,7 @@ const CustomerInfoCards = () => {
           <h5 className='text-foreground text-lg font-medium'>Wishlist</h5>
           <div>
             <div className='flex items-center gap-1'>
-              <span className='text-warning text-lg font-medium'>15</span>
+              <span className='text-warning text-lg font-medium'>0</span>
               <span className='text-muted-foreground text-sm'>Items in Wishlist</span>
             </div>
             <p className='text-muted-foreground text-sm'>Receive notification when items go on sale</p>
@@ -61,8 +61,8 @@ const CustomerInfoCards = () => {
           <h5 className='text-foreground text-lg font-medium'>Coupons</h5>
           <div>
             <div className='flex items-center gap-1'>
-              <span className='text-info text-lg font-medium'>21</span>
-              <span className='text-muted-foreground text-sm'>Coupons you win</span>
+              <span className='text-info text-lg font-medium'>0</span>
+              <span className='text-muted-foreground text-sm'>Coupons</span>
             </div>
             <p className='text-muted-foreground text-sm'>Use coupon on next purchase</p>
           </div>

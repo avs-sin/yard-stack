@@ -1,5 +1,5 @@
 import { createCaseflowSeed, createCaseflowSeedFulfillment } from '@/fake-db/caseflow/seed'
-import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
+import { CASEFLOW_IDS, SEEDED_VENDOR_ORDER_IDS } from '@/fake-db/caseflow/ids'
 import {
   DISTRIBUTOR_COMPANY_EMAIL,
   DISTRIBUTOR_COMPANY_NAME,
@@ -45,26 +45,39 @@ function syncCompanyIdentities(state: CaseflowState) {
   }
 }
 
+function isHistoricalSeedOrderId(orderId: string) {
+  return (SEEDED_VENDOR_ORDER_IDS as readonly string[]).includes(orderId) || /^order_543[1-6]$/.test(orderId)
+}
+
 function ensureSeededFulfillment(state: CaseflowState) {
   const seeded = createCaseflowSeedFulfillment()
+  const seedOrderIds = new Set(seeded.orders.map(order => order.id))
+  const seedPoIds = new Set(seeded.purchaseOrders.map(purchaseOrder => purchaseOrder.id))
+  const seedTrackIds = new Set(seeded.tracking.map(event => event.id))
 
-  for (const order of seeded.orders) {
-    if (!state.orders.some(item => item.id === order.id)) {
-      state.orders.push(structuredClone(order))
-    }
-  }
+  const liveOrders = state.orders.filter(
+    order =>
+      !seedOrderIds.has(order.id) &&
+      !isHistoricalSeedOrderId(order.id) &&
+      order.retailerId === CASEFLOW_IDS.retailer &&
+      order.id.startsWith('order_')
+  )
 
-  for (const purchaseOrder of seeded.purchaseOrders) {
-    if (!state.purchaseOrders.some(item => item.id === purchaseOrder.id)) {
-      state.purchaseOrders.push(structuredClone(purchaseOrder))
-    }
-  }
+  state.orders = [...seeded.orders.map(order => structuredClone(order)), ...liveOrders]
 
-  for (const event of seeded.tracking) {
-    if (!state.tracking.some(item => item.id === event.id)) {
-      state.tracking.push(structuredClone(event))
-    }
-  }
+  const keepOrderIds = new Set(state.orders.map(order => order.id))
+  const livePurchaseOrders = state.purchaseOrders.filter(
+    purchaseOrder => !seedPoIds.has(purchaseOrder.id) && keepOrderIds.has(purchaseOrder.vendorOrderId)
+  )
+  const liveTracking = state.tracking.filter(
+    event => !seedTrackIds.has(event.id) && keepOrderIds.has(event.vendorOrderId)
+  )
+
+  state.purchaseOrders = [
+    ...seeded.purchaseOrders.map(purchaseOrder => structuredClone(purchaseOrder)),
+    ...livePurchaseOrders
+  ]
+  state.tracking = [...seeded.tracking.map(event => structuredClone(event)), ...liveTracking]
 }
 
 function current(): CaseflowState {

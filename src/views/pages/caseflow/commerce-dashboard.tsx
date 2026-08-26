@@ -7,9 +7,16 @@ import PopularProductCard from '@/views/pages/dashboard/widget-popular-product'
 import ProductListTable from '@/views/pages/products/list/table/product-list-table'
 import type { Product } from '@/types/product'
 import type { StatisticsCardProps } from '@/views/pages/dashboard/statistics-card-03'
-import { earningReportChartData } from '@/assets/data/chart'
-import { statData } from '@/assets/data/statistics'
+import { RiBankCardLine, RiMoneyDollarCircleLine, RiWalletLine } from '@remixicon/react'
+import { getEarningInsights } from '@/fake-db/caseflow/dashboard-fixtures'
 import type { ProductTableMode } from '@/views/pages/products/list/table/product-list-table'
+
+const earningInsights = getEarningInsights()
+const earningStatIcons = [<RiWalletLine key='total' />, <RiMoneyDollarCircleLine key='july' />, <RiBankCardLine key='august' />]
+const earningStatData = earningInsights.statData.map((item, index) => ({
+  ...item,
+  icon: earningStatIcons[index]
+}))
 
 type PopularProduct = {
   img: string
@@ -44,20 +51,20 @@ const CommerceDashboard = ({ products, statistics, popularProducts, mode = 'full
         </div>
         <EarningInsightsCard
           title='Earning insights'
-          subTitle='Weekly Earning overview'
-          totalEarning='$4.6K'
-          trend='up'
-          changePercentage={10}
-          description='Template chart retained for later cleanup. Values are not Caseflow fixture metrics.'
-          chartData={earningReportChartData}
-          statData={statData}
+          subTitle='July and August 2026 restaurant restocks'
+          totalEarning={earningInsights.totalEarning}
+          trend={earningInsights.trend}
+          changePercentage={earningInsights.changePercentage}
+          description={earningInsights.description}
+          chartData={earningInsights.chartData}
+          statData={earningStatData}
           className='col-span-full lg:max-xl:-order-1 xl:col-span-4'
         />
         <UserOrderCard className='xl:col-span-2' />
         <OrdersCard className='xl:col-span-2' />
         <PopularProductCard
           title='Popular product'
-          subTitle='Published catalog SKUs'
+          subTitle='Cases purchased by Tuscan Cove'
           productsData={popularProducts}
           className='xl:col-span-2'
         />

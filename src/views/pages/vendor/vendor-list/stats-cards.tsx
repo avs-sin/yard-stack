@@ -2,18 +2,18 @@
 import { Fragment } from 'react'
 
 // Third-party Imports
-import { RiBuildingLine, RiEmotionHappyLine, RiTruckLine, RiWalletLine } from '@remixicon/react'
+import { RiBuildingLine, RiBox1Line, RiTruckLine, RiWalletLine } from '@remixicon/react'
 
 // Component Imports
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import { getVendorListStats } from '@/fake-db/caseflow/dashboard-fixtures'
 
-const stats = [
-  { label: 'Total Vendors', value: '250', icon: RiBuildingLine },
-  { label: 'Average Revenue', value: '$75', icon: RiWalletLine },
-  { label: 'On Delivery', value: '45', icon: RiTruckLine },
-  { label: 'Vendor Satisfaction', value: '89%', icon: RiEmotionHappyLine }
-]
+const icons = [RiBuildingLine, RiWalletLine, RiTruckLine, RiBox1Line]
+const stats = getVendorListStats().map((stat, index) => ({
+  ...stat,
+  icon: icons[index]
+}))
 
 const statGroups = [stats.slice(0, 2), stats.slice(2, 4)]
 

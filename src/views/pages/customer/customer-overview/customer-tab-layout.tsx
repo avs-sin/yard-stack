@@ -31,8 +31,8 @@ const CustomerTabLayout = ({ activeTab, children }: Props) => {
     <div className='space-y-6'>
       <div className='flex flex-col justify-between gap-4 md:flex-row md:items-center'>
         <div className='space-y-1'>
-          <h5 className='text-foreground text-lg font-medium'>Customer ID #634759</h5>
-          <p className='text-muted-foreground text-sm'>Aug 17, 2020, 5:48 (ET)</p>
+          <h5 className='text-foreground text-lg font-medium'>Tuscan Cove · Customer ID #1001</h5>
+          <p className='text-muted-foreground text-sm'>Restaurant account since Jul 8, 2026</p>
         </div>
         <Link
           href='#'

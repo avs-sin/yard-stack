@@ -2,47 +2,18 @@
 import { Fragment } from 'react'
 
 // Third-party Imports
-import { RiGiftLine, RiMacbookLine, RiStoreLine, RiWalletLine } from '@remixicon/react'
+import { RiBox1Line, RiStoreLine, RiTruckLine, RiWalletLine } from '@remixicon/react'
 
 // Component Imports
-import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import { getProductListStats } from '@/fake-db/caseflow/dashboard-fixtures'
 
-const stats = [
-  {
-    label: 'In-store Sales',
-    value: '$5,345.43',
-    orders: '5k orders',
-    change: '+5.7%',
-    positive: true,
-    icon: RiStoreLine
-  },
-  {
-    label: 'Website Sales',
-    value: '$674,347.12',
-    orders: '21k orders',
-    change: '+12.4%',
-    positive: true,
-    icon: RiMacbookLine
-  },
-  {
-    label: 'Discount',
-    value: '$14,235.12',
-    orders: '6k orders',
-    change: null,
-    positive: true,
-    icon: RiGiftLine
-  },
-  {
-    label: 'Affiliate',
-    value: '$8,345.23',
-    orders: '150 orders',
-    change: '-3.5%',
-    positive: false,
-    icon: RiWalletLine
-  }
-]
+const icons = [RiStoreLine, RiTruckLine, RiBox1Line, RiWalletLine]
+const stats = getProductListStats().map((stat, index) => ({
+  ...stat,
+  icon: icons[index]
+}))
 
 const statGroups = [stats.slice(0, 2), stats.slice(2, 4)]
 
@@ -72,20 +43,7 @@ const ProductStatsCards = () => {
                       <div className='space-y-1'>
                         <p className='text-muted-foreground text-sm'>{stat.label}</p>
                         <p className='text-foreground text-2xl font-medium'>{stat.value}</p>
-                        <div className='flex items-center gap-2 text-sm'>
-                          <span className='text-muted-foreground'>{stat.orders}</span>
-                          {stat.change && (
-                            <Badge
-                              className={
-                                stat.positive
-                                  ? 'border-none bg-green-600/10 text-green-600'
-                                  : 'bg-destructive/10 text-destructive border-none'
-                              }
-                            >
-                              {stat.change}
-                            </Badge>
-                          )}
-                        </div>
+                        <p className='text-muted-foreground text-sm'>{stat.detail}</p>
                       </div>
                       <div className='bg-muted flex size-11 items-center justify-center rounded-lg'>
                         <stat.icon className='text-foreground size-6' />

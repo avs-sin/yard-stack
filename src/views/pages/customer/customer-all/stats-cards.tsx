@@ -7,13 +7,13 @@ import { RiBox1Line, RiUserAddLine, RiGroupLine, RiTeamLine } from '@remixicon/r
 // Component Imports
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import { getCustomerListStats } from '@/fake-db/caseflow/dashboard-fixtures'
 
-const stats = [
-  { label: 'Total Customers', value: '15,678', icon: RiTeamLine },
-  { label: 'Average Order', value: '$75', icon: RiBox1Line },
-  { label: 'New Customers', value: '560', icon: RiUserAddLine },
-  { label: 'Active Customers', value: '3,432', icon: RiGroupLine }
-]
+const icons = [RiTeamLine, RiBox1Line, RiUserAddLine, RiGroupLine]
+const stats = getCustomerListStats().map((stat, index) => ({
+  ...stat,
+  icon: icons[index]
+}))
 
 const statGroups = [stats.slice(0, 2), stats.slice(2, 4)]
 

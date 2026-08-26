@@ -7,13 +7,13 @@ import { RiErrorWarningLine, RiCalendarLine, RiCheckDoubleLine, RiWalletLine } f
 // Component Imports
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import { getOrderListStats } from '@/fake-db/caseflow/dashboard-fixtures'
 
-const stats = [
-  { label: 'Pending Payment', value: '56', icon: RiCalendarLine },
-  { label: 'Completed', value: '12,689', icon: RiCheckDoubleLine },
-  { label: 'Refunded', value: '124', icon: RiWalletLine },
-  { label: 'Failed', value: '32', icon: RiErrorWarningLine }
-]
+const icons = [RiCalendarLine, RiCheckDoubleLine, RiWalletLine, RiErrorWarningLine]
+const stats = getOrderListStats().map((stat, index) => ({
+  ...stat,
+  icon: icons[index]
+}))
 
 const statGroups = [stats.slice(0, 2), stats.slice(2, 4)]
 

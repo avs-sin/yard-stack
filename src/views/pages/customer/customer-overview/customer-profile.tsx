@@ -19,7 +19,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { getCustomerAccountSummary } from '@/fake-db/caseflow/dashboard-fixtures'
 import { VENDOR_COMPANY_EMAIL, VENDOR_COMPANY_NAME } from '@/lib/caseflow-brand'
+
+const account = getCustomerAccountSummary()
 
 const editSchema = z.object({
   name: z.string().min(2, 'Name is required.'),
@@ -60,7 +63,7 @@ const CustomerProfile = () => {
           </Avatar>
           <div>
             <h5 className='text-foreground text-lg font-medium'>{VENDOR_COMPANY_NAME}</h5>
-            <span className='text-muted-foreground text-sm'>Customer ID #634759</span>
+            <span className='text-muted-foreground text-sm'>Customer ID #{account.customerId}</span>
           </div>
         </div>
 
@@ -70,7 +73,7 @@ const CustomerProfile = () => {
               <RiShoppingCartLine className='size-5' />
             </div>
             <div>
-              <h5 className='text-foreground text-lg font-medium'>184</h5>
+              <h5 className='text-foreground text-lg font-medium'>{account.orderCount}</h5>
               <span className='text-muted-foreground text-sm'>Orders</span>
             </div>
           </div>
@@ -79,7 +82,7 @@ const CustomerProfile = () => {
               <span className='text-sm font-bold'>$</span>
             </div>
             <div>
-              <h5 className='text-foreground text-lg font-medium'>$12,378</h5>
+              <h5 className='text-foreground text-lg font-medium'>{account.totalSpent}</h5>
               <span className='text-muted-foreground text-sm'>Spent</span>
             </div>
           </div>

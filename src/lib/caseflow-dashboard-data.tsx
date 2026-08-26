@@ -1,6 +1,7 @@
 import { RiBox1Line, RiShoppingCartLine, RiStoreLine, RiTruckLine } from '@remixicon/react'
 
 import { formatCents } from '@/domain/money'
+import { getCasesSoldBySku } from '@/fake-db/caseflow/dashboard-fixtures'
 import { skuImageSrc } from '@/fake-db/caseflow/sku-images'
 import type { CaseflowSession, CaseflowState } from '@/types/caseflow'
 import type { StatisticsCardProps } from '@/views/pages/dashboard/statistics-card-03'
@@ -127,13 +128,16 @@ export function getDashboardStatistics(session: CaseflowSession, state: Caseflow
 }
 
 export function getPopularProducts(state: CaseflowState) {
+  const sold = getCasesSoldBySku(state)
+
   return state.skus
-    .filter(sku => sku.publicationStatus === 'Published')
+    .filter(sku => (sold.get(sku.id) ?? 0) > 0)
+    .sort((left, right) => (sold.get(right.id) ?? 0) - (sold.get(left.id) ?? 0))
     .slice(0, 5)
     .map(sku => ({
       img: skuImageSrc(sku.id, sku.image),
       productName: sku.productName,
       price: formatCents(sku.casePriceCents),
-      visits: sku.packConfiguration
+      visits: `${sold.get(sku.id)} cases`
     }))
 }

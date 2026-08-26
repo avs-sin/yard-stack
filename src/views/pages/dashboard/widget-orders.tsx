@@ -22,64 +22,11 @@ import {
   TimelineLine
 } from '@/components/ui/timeline'
 
+import { getDashboardOrderTabs } from '@/fake-db/caseflow/dashboard-fixtures'
+
 const listItems = ['Share', 'Update', 'Refresh']
 
-const tabs = [
-  {
-    name: 'New',
-    value: 'new',
-    content: [
-      {
-        sender: 'Mytrle Ullrich',
-        senderContent: '101 Boulder, California(CA), 959595',
-        receiver: 'Barry Schowalter',
-        receiverContent: '939 orange, California(CA), 92118'
-      },
-      {
-        sender: 'Lucas Smith',
-        senderContent: '203 Riverdale, New York(NY), 10001',
-        receiver: 'Emma Johnson',
-        receiverContent: '305 Maple Avenue, Austin, Texas(TX), 73301'
-      }
-    ]
-  },
-  {
-    name: 'Pending',
-    value: 'pending',
-    content: [
-      {
-        sender: 'Ava Wilson',
-        senderContent: 'Your package has been dispatched',
-        receiver: 'Ryan Taylor',
-        receiverContent: 'The package is out for delivery today'
-      },
-      {
-        sender: 'Olivia Brown',
-        senderContent: 'Your package has been dispatched',
-        receiver: 'James Davis',
-        receiverContent: 'The package was successfully delivered today at 12:30 PM'
-      }
-    ]
-  },
-  {
-    name: 'Shipping',
-    value: 'shipping',
-    content: [
-      {
-        sender: 'Noah Parker',
-        senderContent: 'Delivering in 2 days from now (July 13, 2025)',
-        receiver: 'Grace Kim',
-        receiverContent: '939 orange, California(CA), 92118'
-      },
-      {
-        sender: 'Lily Wang',
-        senderContent: 'July 11, 2025 (Delivered at 12:30 PM)',
-        receiver: 'Maya Singh',
-        receiverContent: 'July 11, 2025 (Delivered at 12:30 PM)'
-      }
-    ]
-  }
-]
+const { inProgressCount, tabs } = getDashboardOrderTabs()
 
 const OrdersCard = ({ className }: { className?: string }) => {
   return (
@@ -87,7 +34,9 @@ const OrdersCard = ({ className }: { className?: string }) => {
       <CardHeader className='flex justify-between'>
         <div className='flex flex-col gap-1'>
           <span className='text-lg font-semibold'>Orders</span>
-          <span className='text-muted-foreground text-sm'>75 Deliveries in progress</span>
+          <span className='text-muted-foreground text-sm'>
+            {inProgressCount} restaurant {inProgressCount === 1 ? 'delivery' : 'deliveries'} in progress
+          </span>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -120,6 +69,9 @@ const OrdersCard = ({ className }: { className?: string }) => {
 
         {tabs.map(tab => (
           <TabsContent key={tab.value} value={tab.value} className='flex flex-col gap-4'>
+            {tab.content.length === 0 && (
+              <p className='text-muted-foreground px-6 pb-4 text-sm'>No Tuscan Cove deliveries in this status.</p>
+            )}
             {tab.content?.map((item, index) => (
               <div key={index} className='flex flex-col gap-4 pr-6 pl-2'>
                 <Timeline>
