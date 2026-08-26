@@ -3,6 +3,7 @@ import ContentCard from '@/components/layout/content-card'
 import { findVendorOrder } from '@/lib/caseflow-lookup'
 import { requireRole } from '@/lib/caseflow-guard'
 import OrderRecord from '@/views/pages/caseflow/order-record'
+import VendorTabLayout from '@/views/pages/vendor/vendor-tab-layout'
 
 const VendorOrderTrackingPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const denied = await requireRole('vendor')
@@ -21,9 +22,11 @@ const VendorOrderTrackingPage = async ({ params }: { params: Promise<{ id: strin
   const tracking = state.tracking.filter(item => item.vendorOrderId === order.id)
 
   return (
-    <ContentCard>
-      <OrderRecord order={order} location={location} tracking={tracking} title='Tracking' />
-    </ContentCard>
+    <VendorTabLayout>
+      <ContentCard>
+        <OrderRecord order={order} location={location} tracking={tracking} title='Tracking' />
+      </ContentCard>
+    </VendorTabLayout>
   )
 }
 

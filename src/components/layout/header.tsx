@@ -30,6 +30,7 @@ import PortalLogo from '@/components/layout/portal-logo'
 import { useCaseflowSession } from '@/contexts/caseflow-session-context'
 import { getPortalBrandName, getPortalInitials } from '@/lib/caseflow-brand'
 import { getNavigationForRole } from '@/lib/caseflow-nav'
+import { isBestHrefMatch } from '@/lib/vendor-portal'
 
 // Hook Imports
 import { useSettings } from '@/hooks/use-settings'
@@ -56,9 +57,14 @@ const Header = () => {
   const navigationData = getNavigationForRole(session?.role ?? null)
   const brandName = getPortalBrandName(session?.role, themeConfig.templateName)
 
+  const navHrefs = navigationData.flatMap(item => [
+    ...(item.href ? [item.href] : []),
+    ...((item.items ?? []).flatMap(child => (child.type === 'label' || !child.href ? [] : [child.href])))
+  ])
+
   const isNavActive = (navItem: NavigationSection): boolean => {
     if (navItem.href) {
-      return navItem.href === '/' ? pathname === '/' : pathname.startsWith(navItem.href)
+      return isBestHrefMatch(pathname, navItem.href, navHrefs)
     }
 
     if (navItem.groups) {
@@ -72,6 +78,7 @@ const Header = () => {
 
   // Hooks
   const { settings } = useSettings()
+
   const navActiveClass =
     'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground data-open:bg-primary data-open:text-primary-foreground data-open:hover:bg-primary data-popup-open:bg-primary data-popup-open:text-primary-foreground data-popup-open:hover:bg-primary'
 

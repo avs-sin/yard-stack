@@ -5,11 +5,11 @@ import {
   RiGroupLine,
   RiStoreLine,
   RiSettingsLine,
-  RiShoppingCartLine,
   RiTruckLine
 } from '@remixicon/react'
 
 import type { CaseflowRole } from '@/types/caseflow'
+import { VENDOR_PORTAL_TABS } from '@/lib/vendor-portal'
 import type { NavigationSection } from '@/views/pages/dashboard/menu-sheet'
 
 const distributorNav: NavigationSection[] = [
@@ -67,32 +67,18 @@ const distributorNav: NavigationSection[] = [
   }
 ]
 
-const vendorNav: NavigationSection[] = [
-  { title: 'Dashboard', icon: <RiBarChart2Line className='size-4 shrink-0' />, href: '/vendor' },
-  { title: 'Catalog', icon: <RiBox1Line className='size-4 shrink-0' />, href: '/vendor/catalog' },
-  { title: 'Cart', icon: <RiShoppingCartLine className='size-4 shrink-0' />, href: '/vendor/cart' },
-  { title: 'Checkout', icon: <RiReceiptLine className='size-4 shrink-0' />, href: '/vendor/checkout' },
-  {
-    title: 'Orders',
-    icon: <RiTruckLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Order List', href: '/vendor/orders' },
-      { title: 'Order Details', href: '/vendor/orders/5434' },
-      { title: 'Order Tracking', href: '/vendor/orders/5434/tracking' }
-    ]
-  },
-  {
-    title: 'Account',
-    icon: <RiGroupLine className='size-4 shrink-0' />,
-    items: [
-      { title: 'Overview', href: '/customer/overview' },
-      { title: 'Security', href: '/customer/security' },
-      { title: 'Address & Billing', href: '/customer/billing' },
-      { title: 'Notifications', href: '/customer/notifications' }
-    ]
-  },
-  { title: 'Delivery Locations', icon: <RiStoreLine className='size-4 shrink-0' />, href: '/settings/locations' }
-]
+const vendorNavIcons = {
+  overview: <RiBarChart2Line className='size-4 shrink-0' />,
+  catalog: <RiBox1Line className='size-4 shrink-0' />,
+  orders: <RiReceiptLine className='size-4 shrink-0' />,
+  account: <RiGroupLine className='size-4 shrink-0' />
+}
+
+const vendorNav: NavigationSection[] = VENDOR_PORTAL_TABS.map(tab => ({
+  title: tab.label,
+  icon: vendorNavIcons[tab.id],
+  href: tab.href
+}))
 
 const manufacturerNav: NavigationSection[] = [
   { title: 'Dashboard', icon: <RiBarChart2Line className='size-4 shrink-0' />, href: '/manufacturer' },
@@ -143,6 +129,7 @@ export function isPortalAllowed(pathname: string, role: CaseflowRole | null): bo
   if (pathname.startsWith('/vendor/cart')) return role === 'vendor'
   if (pathname.startsWith('/vendor/checkout')) return role === 'vendor'
   if (pathname.startsWith('/vendor/orders')) return role === 'vendor'
+  if (pathname.startsWith('/vendor/account')) return role === 'vendor'
   if (pathname === '/vendor') return role === 'vendor'
 
   return true

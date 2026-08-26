@@ -3,6 +3,7 @@ import ContentCard from '@/components/layout/content-card'
 import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
 import { requireRole } from '@/lib/caseflow-guard'
 import CheckoutPage from '@/views/pages/caseflow/checkout-page'
+import VendorTabLayout from '@/views/pages/vendor/vendor-tab-layout'
 
 const VendorCheckoutPage = async () => {
   const denied = await requireRole('vendor')
@@ -18,15 +19,17 @@ const VendorCheckoutPage = async () => {
   }
 
   return (
-    <ContentCard>
-      <CheckoutPage
-        retailer={retailer}
-        cart={state.cart}
-        skus={state.skus}
-        location={location}
-        checkout={state.checkout}
-      />
-    </ContentCard>
+    <VendorTabLayout>
+      <ContentCard>
+        <CheckoutPage
+          retailer={retailer}
+          cart={state.cart}
+          skus={state.skus}
+          location={location}
+          checkout={state.checkout}
+        />
+      </ContentCard>
+    </VendorTabLayout>
   )
 }
 

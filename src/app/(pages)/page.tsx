@@ -1,18 +1,17 @@
-import { getCaseflowSnapshot, getCaseflowProducts } from '@/app/server/caseflow-actions'
-import CommerceDashboard from '@/views/pages/caseflow/commerce-dashboard'
-import { getDashboardStatistics, getPopularProducts } from '@/lib/caseflow-dashboard-data'
+import { redirect } from 'next/navigation'
+
+import { getCaseflowSnapshot } from '@/app/server/caseflow-actions'
+
+const roleHomes = {
+  distributor: '/distributor',
+  vendor: '/vendor',
+  manufacturer: '/manufacturer'
+} as const
 
 const Home = async () => {
-  const { session, state } = await getCaseflowSnapshot()
-  const products = await getCaseflowProducts()
+  const { session } = await getCaseflowSnapshot()
 
-  return (
-    <CommerceDashboard
-      products={products}
-      statistics={getDashboardStatistics(session, state)}
-      popularProducts={getPopularProducts(state)}
-    />
-  )
+  redirect(roleHomes[session.role])
 }
 
 export default Home

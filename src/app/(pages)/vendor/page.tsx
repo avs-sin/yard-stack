@@ -2,6 +2,7 @@ import { getCaseflowProducts, getCaseflowSnapshot } from '@/app/server/caseflow-
 import { requireRole } from '@/lib/caseflow-guard'
 import { getDashboardStatistics, getPopularProducts } from '@/lib/caseflow-dashboard-data'
 import CommerceDashboard from '@/views/pages/caseflow/commerce-dashboard'
+import VendorTabLayout from '@/views/pages/vendor/vendor-tab-layout'
 
 const VendorDashboardPage = async () => {
   const denied = await requireRole('vendor')
@@ -12,12 +13,14 @@ const VendorDashboardPage = async () => {
   const products = await getCaseflowProducts()
 
   return (
-    <CommerceDashboard
-      products={products}
-      statistics={getDashboardStatistics(session, state)}
-      popularProducts={getPopularProducts(state)}
-      mode='catalog'
-    />
+    <VendorTabLayout>
+      <CommerceDashboard
+        products={products}
+        statistics={getDashboardStatistics(session, state)}
+        popularProducts={getPopularProducts(state)}
+        mode='catalog'
+      />
+    </VendorTabLayout>
   )
 }
 

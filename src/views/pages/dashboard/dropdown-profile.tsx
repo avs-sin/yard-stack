@@ -67,7 +67,7 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
         <DropdownMenuGroup>
           <DropdownMenuItem
             className='gap-2.5 px-4 py-2.5 text-sm'
-            render={<Link href={isVendor ? '/customer/overview' : '/user/profile'} />}
+            render={<Link href={isVendor ? '/vendor/account' : '/user/profile'} />}
           >
             <RiUserLine className='text-foreground size-4' />
             <span>My account</span>

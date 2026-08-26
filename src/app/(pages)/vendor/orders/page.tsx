@@ -2,6 +2,7 @@ import { getOrders } from '@/app/server/actions'
 import ContentCard from '@/components/layout/content-card'
 import { requireRole } from '@/lib/caseflow-guard'
 import OrderListView from '@/views/pages/order/order-list'
+import VendorTabLayout from '@/views/pages/vendor/vendor-tab-layout'
 
 const VendorOrdersPage = async () => {
   const denied = await requireRole('vendor')
@@ -11,9 +12,11 @@ const VendorOrdersPage = async () => {
   const orders = await getOrders()
 
   return (
-    <ContentCard>
-      <OrderListView orders={orders} />
-    </ContentCard>
+    <VendorTabLayout>
+      <ContentCard>
+        <OrderListView orders={orders} />
+      </ContentCard>
+    </VendorTabLayout>
   )
 }
 
