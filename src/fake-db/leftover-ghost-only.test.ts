@@ -5,6 +5,7 @@ import { coupons } from '@/fake-db/coupons'
 import { reviews } from '@/fake-db/reviews'
 import { createCaseflowSeed } from '@/fake-db/caseflow/seed'
 import { MANUFACTURER_COMPANY_NAME } from '@/lib/caseflow-brand'
+import { ghostSkus } from '@/lib/caseflow-ghost'
 
 const leftoverOrderPages = [
   'src/app/(pages)/order/details/page.tsx',
@@ -12,7 +13,7 @@ const leftoverOrderPages = [
 ]
 
 describe('leftover template pages are Ghost Energy only', () => {
-  const skuNames = createCaseflowSeed().skus.map(sku => sku.productName)
+  const skuNames = ghostSkus(createCaseflowSeed()).map(sku => sku.productName)
 
   it('reviews only cover Ghost Energy catalog SKUs', () => {
     expect(reviews.length).toBeGreaterThan(0)

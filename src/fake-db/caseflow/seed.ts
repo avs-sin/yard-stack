@@ -1,3 +1,4 @@
+import { createBarProgramCompanies, createBarProgramLocations, createBarProgramSkus } from '@/fake-db/caseflow/bar-program'
 import { CASEFLOW_IDS, DEMO_IN_STOCK_QTY } from '@/fake-db/caseflow/ids'
 import { CASEFLOW_SKU_DESCRIPTIONS } from '@/fake-db/caseflow/sku-descriptions'
 import { CASEFLOW_SKU_IMAGES } from '@/fake-db/caseflow/sku-images'
@@ -316,7 +317,8 @@ export function createCaseflowSeed(): CaseflowState {
         kind: 'manufacturer',
         name: manufacturerName,
         email: MANUFACTURER_COMPANY_EMAIL
-      }
+      },
+      ...createBarProgramCompanies()
     ],
     locations: [
       {
@@ -348,7 +350,8 @@ export function createCaseflowSeed(): CaseflowState {
         state: 'CA',
         postalCode: 'Not provided',
         country: 'US'
-      }
+      },
+      ...createBarProgramLocations()
     ],
     skus: [
       sku({
@@ -411,7 +414,8 @@ export function createCaseflowSeed(): CaseflowState {
         availableQuantity: null,
         stockStatus: 'Out of Stock',
         publicationStatus: 'Inactive'
-      })
+      }),
+      ...createBarProgramSkus()
     ],
     cart: {
       id: CASEFLOW_IDS.cart,
