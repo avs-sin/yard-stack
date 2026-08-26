@@ -10,6 +10,7 @@ import { Noto_Sans } from 'next/font/google'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 
 // Component Imports
+import { ConvexClientProvider } from '@/app/convex-client-provider'
 import { ThemeProvider } from '@/components/theme-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
@@ -84,11 +85,13 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
     >
       <body className='flex min-h-full w-full flex-auto flex-col' suppressHydrationWarning>
         <ThemeProvider attribute='class' defaultTheme={defaultTheme} enableSystem disableTransitionOnChange>
-          <TooltipProvider>
-            <SettingsProvider settingsCookie={settingsData}>
-              <NuqsAdapter>{children}</NuqsAdapter>
-            </SettingsProvider>
-          </TooltipProvider>
+          <ConvexClientProvider>
+            <TooltipProvider>
+              <SettingsProvider settingsCookie={settingsData}>
+                <NuqsAdapter>{children}</NuqsAdapter>
+              </SettingsProvider>
+            </TooltipProvider>
+          </ConvexClientProvider>
         </ThemeProvider>
       </body>
     </html>

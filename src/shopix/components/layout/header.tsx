@@ -14,11 +14,9 @@ import { Button } from '@/shopix/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shopix/components/ui/avatar'
 import {
   NavigationMenu,
-  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
   navigationMenuTriggerStyle
 } from '@/shopix/components/ui/navigation-menu'
 import WishlistButton from '@/shopix/components/layout/wishlist-button'
@@ -30,10 +28,6 @@ import LanguageDropdown from '@/shopix/components/blocks/dropdown-language'
 import CurrencyDropdown from '@/shopix/components/blocks/dropdown-currency'
 import AccountDropdown from '@/shopix/components/blocks/dropdown-account'
 import MenuSheet from '@/shopix/components/blocks/menu-sheet'
-import { PagesMegamenu } from '@/shopix/components/layout/pages-megamenu'
-import { MegamenuPromotionalCard1 } from '@/shopix/components/layout/megamenu-promotional-card-1'
-import { MegamenuPromotionalCard2 } from '@/shopix/components/layout/megamenu-promotional-card-2'
-import { MegamenuPromotionalCard3 } from '@/shopix/components/layout/megamenu-promotional-card-3'
 import ThemeCustomizer from './ThemeCustomizer'
 
 // Store Imports
@@ -102,6 +96,9 @@ const Header = () => {
             <Link href='/store/contact' className='opacity-80 transition-opacity duration-300 hover:opacity-100'>
               Contact
             </Link>
+            <Link href='/' className='opacity-80 transition-opacity duration-300 hover:opacity-100'>
+              Portals
+            </Link>
           </div>
 
           <div className='flex items-center gap-1.5'>
@@ -167,103 +164,21 @@ const Header = () => {
               >
                 <NavigationMenuList className='flex-wrap justify-start gap-1.5'>
                   {mainNavigation.map(section => {
-                    if (section.href) {
-                      return (
-                        <NavigationMenuItem key={section.title}>
-                          <NavigationMenuLink
-                            render={<Link href={section.href} />}
-                            className={cn(
-                              navigationMenuTriggerStyle(),
-                              darkBarItemClass,
-                              'flex-row items-center gap-1.5'
-                            )}
-                          >
-                            {section.icon}
-                            {section.title}
-                          </NavigationMenuLink>
-                        </NavigationMenuItem>
-                      )
-                    }
+                    if (!section.href) return null
 
                     return (
-                      <NavigationMenuItem key={section.title} value={section.title}>
-                        <NavigationMenuTrigger
-                          className={cn(darkBarItemClass, 'gap-2.5 rounded-md py-2 [&>svg]:ml-0 [&>svg]:size-4')}
+                      <NavigationMenuItem key={section.title}>
+                        <NavigationMenuLink
+                          render={<Link href={section.href} />}
+                          className={cn(
+                            navigationMenuTriggerStyle(),
+                            darkBarItemClass,
+                            'flex-row items-center gap-1.5'
+                          )}
                         >
                           {section.icon}
                           {section.title}
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent className='w-auto p-0'>
-                          {section.title === 'Pages' && section.columns ? (
-                            <PagesMegamenu columns={section.columns} onNavigate={() => setOpenMenu(null)} />
-                          ) : section.title === 'New Arrivals' && section.columns ? (
-                            <PagesMegamenu
-                              columns={section.columns}
-                              columnCount={3}
-                              promotionalCard={<MegamenuPromotionalCard1 />}
-                              onNavigate={() => setOpenMenu(null)}
-                            />
-                          ) : section.title === 'Shops' && section.columns ? (
-                            <PagesMegamenu
-                              columns={section.columns}
-                              columnCount={3}
-                              promotionalCard={<MegamenuPromotionalCard2 />}
-                              onNavigate={() => setOpenMenu(null)}
-                            />
-                          ) : section.title === "Today's Deal" && section.columns ? (
-                            <PagesMegamenu
-                              columns={section.columns}
-                              columnCount={3}
-                              promotionalCard={<MegamenuPromotionalCard3 />}
-                              onNavigate={() => setOpenMenu(null)}
-                            />
-                          ) : section.groups ? (
-                            <div
-                              className='grid gap-4 p-4'
-                              style={{
-                                gridTemplateColumns: `repeat(${Math.min(section.groups.length, 5)}, minmax(200px, 1fr))`
-                              }}
-                            >
-                              {section.groups.map((group, index) => (
-                                <div key={group.title ?? index}>
-                                  {group.title && (
-                                    <p className='text-foreground mb-2.5 text-sm font-semibold'>{group.title}</p>
-                                  )}
-                                  <ul className='grid gap-1'>
-                                    {group.items.map(item => (
-                                      <li key={item.title}>
-                                        <NavigationMenuLink
-                                          render={<Link href={item.href} onClick={() => setOpenMenu(null)} />}
-                                          className='text-muted-foreground hover:text-foreground text-sm leading-5 transition-colors'
-                                        >
-                                          {item.title}
-                                        </NavigationMenuLink>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <ul
-                              className={cn(
-                                'grid gap-1 p-4',
-                                (section.items?.length ?? 0) > 6 ? 'w-96 grid-cols-2' : 'w-48'
-                              )}
-                            >
-                              {section.items?.map(item => (
-                                <li key={item.title}>
-                                  <NavigationMenuLink
-                                    render={<Link href={item.href} onClick={() => setOpenMenu(null)} />}
-                                    className='text-muted-foreground hover:text-foreground text-sm leading-5 transition-colors'
-                                  >
-                                    {item.title}
-                                  </NavigationMenuLink>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </NavigationMenuContent>
+                        </NavigationMenuLink>
                       </NavigationMenuItem>
                     )
                   })}

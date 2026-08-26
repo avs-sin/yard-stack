@@ -13,7 +13,7 @@ export type ProductCategory =
   | 'Non-Alcoholic Spirits'
 
 export type Product = {
-  id: number
+  id: string
   product_name: string
   category: ProductCategory
   stock: ProductStock

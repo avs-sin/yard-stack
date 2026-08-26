@@ -37,7 +37,6 @@ type Props = {
 
 const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
   const { session } = useCaseflowSession()
-  const isVendor = session?.role === 'vendor'
   const displayName = getPortalBrandName(session?.role, 'Next Wave Beverage')
   const displayHandle = getPortalHandle(session?.role)
   const initials = getPortalInitials(session?.role)
@@ -47,7 +46,12 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
       ? '/vendor/orders'
       : session?.role === 'manufacturer'
         ? '/manufacturer/purchase-orders'
-        : '/distributor/orders'
+        : session?.role === 'store'
+          ? '/store/account/orders'
+          : '/distributor/orders'
+
+  const accountHref =
+    session?.role === 'vendor' ? '/vendor/account' : session?.role === 'store' ? '/store/account' : '/user/profile'
 
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
@@ -73,7 +77,7 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
         <DropdownMenuGroup>
           <DropdownMenuItem
             className='gap-2.5 px-4 py-2.5 text-sm'
-            render={<Link href={isVendor ? '/vendor/account' : '/user/profile'} />}
+            render={<Link href={accountHref} />}
           >
             <RiUserLine className='text-foreground size-4' />
             <span>My account</span>
@@ -91,10 +95,10 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
-          {session?.role === 'distributor' && (
-            <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/vendor/list' />}>
+          {session?.role === 'store' && (
+            <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/store/shop' />}>
               <RiStoreLine className='text-foreground size-4' />
-              <span>Manufacturers</span>
+              <span>Shop</span>
             </DropdownMenuItem>
           )}
           <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href={ordersHref} />}>

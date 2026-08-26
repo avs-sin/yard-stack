@@ -5,7 +5,7 @@ import { skuToShopixProduct } from '@/lib/storefront-catalog'
 import { selectProductsByIds } from '@/shopix/utils/product-utils'
 import { db as categorySeed } from '@/shopix/fake-db/categories'
 import { db as brandSeed } from '@/shopix/fake-db/brands'
-import { db as orders } from '@/shopix/fake-db/orders'
+import { getStorefrontOrders } from '@/app/server/storefront-actions'
 import { db as orderDetailGroups } from '@/shopix/fake-db/order-details'
 import { db as announcements } from '@/shopix/fake-db/announcement'
 import { db as heroLayoutProducts } from '@/shopix/fake-db/hero-layout'
@@ -99,7 +99,7 @@ export const getHeroLayoutProducts = async () => {
 }
 
 export const getOrders = async () => {
-  return orders
+  return getStorefrontOrders()
 }
 
 export const getOrderDetails = async () => {

@@ -2,8 +2,8 @@
 import { create } from 'zustand'
 
 type OrderStore = {
-  deletedIds: number[]
-  deleteRow: (id: number) => void
+  deletedIds: Array<string | number>
+  deleteRow: (id: string | number) => void
 }
 
 export const useOrderStore = create<OrderStore>(set => ({

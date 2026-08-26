@@ -19,7 +19,7 @@ import { useProductStore } from '@/store/product-store'
 import { addSkuToCart } from '@/app/server/caseflow-actions'
 import { useCaseflowSession } from '@/contexts/caseflow-session-context'
 
-const ProductRowActions = ({ rowId, skuCode }: { rowId: number; skuCode?: number | string }) => {
+const ProductRowActions = ({ rowId, skuCode }: { rowId: string | number; skuCode?: number | string }) => {
   const deleteRow = useProductStore(s => s.deleteRow)
   const { session, skus } = useCaseflowSession()
   const sku = skus.find(item => item.sku === String(skuCode))

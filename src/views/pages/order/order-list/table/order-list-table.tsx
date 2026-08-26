@@ -41,19 +41,19 @@ import OrderRowActions from './row-actions'
 import OrderTablePagination from './table-pagination'
 import OrderTableToolbar from './table-toolbar'
 
-const OrderNumberLink = ({ order }: { order: Order['order'] }) => {
+const OrderNumberLink = ({ order }: { order: Order }) => {
   const { session } = useCaseflowSession()
 
   const href =
     session?.role === 'manufacturer'
-      ? `/manufacturer/purchase-orders/${order}`
+      ? `/manufacturer/purchase-orders/${order.id}`
       : session?.role === 'vendor'
-        ? `/vendor/orders/${order}`
-        : `/distributor/orders/${order}`
+        ? `/vendor/orders/${order.id}`
+        : `/distributor/orders/${order.id}`
 
   return (
     <Link href={href} className='text-primary font-medium'>
-      #{order}
+      #{order.order}
     </Link>
   )
 }
@@ -124,7 +124,7 @@ const columns: ColumnDef<Order>[] = [
   {
     header: 'Order',
     accessorKey: 'order',
-    cell: ({ row }) => <OrderNumberLink order={row.original.order} />,
+    cell: ({ row }) => <OrderNumberLink order={row.original} />,
     size: 100
   },
   {

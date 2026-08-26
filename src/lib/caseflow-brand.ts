@@ -17,6 +17,7 @@ export function getPortalBrandName(role: CaseflowRole | null | undefined, fallba
   if (role === 'distributor') return 'Next Wave Bev'
   if (role === 'manufacturer') return MANUFACTURER_COMPANY_NAME
   if (role === 'vendor') return VENDOR_COMPANY_NAME
+  if (role === 'store') return 'Next Wave Store'
 
   return fallback
 }
@@ -103,6 +104,7 @@ export function getPortalInitials(role: CaseflowRole | null | undefined, fallbac
   if (role === 'distributor') return 'NW'
   if (role === 'manufacturer') return 'GE'
   if (role === 'vendor') return 'TC'
+  if (role === 'store') return 'NW'
 
   return fallback
 }
@@ -111,6 +113,7 @@ export function getPortalHandle(role: CaseflowRole | null | undefined) {
   if (role === 'distributor') return '@nextwave'
   if (role === 'manufacturer') return '@ghost'
   if (role === 'vendor') return '@tuscancove'
+  if (role === 'store') return '@nextwave'
 
   return '@nextwave'
 }
@@ -119,6 +122,7 @@ export function getPortalRoleLabel(role: CaseflowRole | null | undefined) {
   if (role === 'distributor') return 'Distributor'
   if (role === 'manufacturer') return 'Manufacturer'
   if (role === 'vendor') return 'Vendor'
+  if (role === 'store') return 'Store'
 
   return 'Business'
 }
