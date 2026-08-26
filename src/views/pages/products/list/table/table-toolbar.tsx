@@ -108,12 +108,6 @@ const ProductTableToolbar = ({ table, hideAdd }: Props) => {
           <Select
             items={[
               { label: 'Category', value: 'all' },
-              { label: 'Household', value: 'Household' },
-              { label: 'Office', value: 'Office' },
-              { label: 'Electronics', value: 'Electronics' },
-              { label: 'Shoes', value: 'Shoes' },
-              { label: 'Accessories', value: 'Accessories' },
-              { label: 'Game', value: 'Game' },
               { label: 'Energy Drinks', value: 'Energy Drinks' }
             ]}
             value={categoryFilter}
@@ -125,12 +119,6 @@ const ProductTableToolbar = ({ table, hideAdd }: Props) => {
             <SelectContent alignItemWithTrigger={false}>
               <SelectGroup>
                 <SelectItem value='all'>Category</SelectItem>
-                <SelectItem value='Household'>Household</SelectItem>
-                <SelectItem value='Office'>Office</SelectItem>
-                <SelectItem value='Electronics'>Electronics</SelectItem>
-                <SelectItem value='Shoes'>Shoes</SelectItem>
-                <SelectItem value='Accessories'>Accessories</SelectItem>
-                <SelectItem value='Game'>Game</SelectItem>
                 <SelectItem value='Energy Drinks'>Energy Drinks</SelectItem>
               </SelectGroup>
             </SelectContent>

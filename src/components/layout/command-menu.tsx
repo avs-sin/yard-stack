@@ -24,7 +24,8 @@ import {
 } from '@/components/ui/command'
 
 // Data Imports
-import { searchData, searchSuggestions } from '@/assets/data/search'
+import { useCaseflowSession } from '@/contexts/caseflow-session-context'
+import { getSearchDataForRole, getSearchSuggestionsForRole } from '@/lib/caseflow-search'
 
 const CommandMenu = () => {
   // States
@@ -33,6 +34,9 @@ const CommandMenu = () => {
 
   // Hooks
   const router = useRouter()
+  const { session } = useCaseflowSession()
+  const searchData = getSearchDataForRole(session?.role ?? null)
+  const searchSuggestions = getSearchSuggestionsForRole(session?.role ?? null)
 
   const runCommand = useCallback((command: () => unknown) => {
     setOpen(false)

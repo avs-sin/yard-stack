@@ -46,7 +46,7 @@ import { mainNavigation } from '@/shopix/configs/navigation'
 import { cn } from '@/shopix/lib/utils'
 
 // SVGs Imports
-import Logo from '@/assets/svg/next-wave-bev-logo'
+import StoreBrandLockup, { StoreBrandMark } from '@/shopix/components/layout/store-brand-lockup'
 import InstagramIcon from '@/shopix/assets/svg/instagram-icon'
 import FacebookIcon from '@/shopix/assets/svg/facebook-icon'
 
@@ -144,7 +144,7 @@ const Header = () => {
             <div className='flex items-center gap-2'>
               <MenuSheet
                 logoName='Next Wave'
-                logo={<Logo className='size-8' />}
+                logo={<StoreBrandMark />}
                 navigationData={mainNavigation}
                 trigger={
                   <Button variant='outline' size='icon-lg' className='rounded-md xl:hidden'>
@@ -153,9 +153,8 @@ const Header = () => {
                   </Button>
                 }
               />
-              <Link href='/store' className='flex items-center gap-2.5'>
-                <Logo className='text-primary size-8' />
-                <span className='hidden text-xl leading-6.5 font-semibold max-sm:hidden sm:block'>Next Wave</span>
+              <Link href='/store' aria-label='Next Wave' className='flex items-center gap-2.5'>
+                <StoreBrandLockup wordmarkClassName='hidden text-foreground sm:block' />
               </Link>
             </div>
 

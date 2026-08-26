@@ -29,7 +29,9 @@ const RegisterV1 = () => {
 
           <div>
             <CardTitle className='mb-2 text-2xl font-semibold'>Sign Up to {themeConfig.templateName}</CardTitle>
-            <CardDescription className='text-base'>Ship Faster and Focus on Growth.</CardDescription>
+            <CardDescription className='text-base'>
+              Ghost Energy portals for Next Wave Beverage and Tuscan Cove.
+            </CardDescription>
           </div>
         </CardHeader>
 

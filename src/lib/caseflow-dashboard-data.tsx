@@ -3,15 +3,17 @@ import { RiBox1Line, RiShoppingCartLine, RiStoreLine, RiTruckLine } from '@remix
 import { formatCents } from '@/domain/money'
 import { getCasesSoldBySku } from '@/fake-db/caseflow/dashboard-fixtures'
 import { skuImageSrc } from '@/fake-db/caseflow/sku-images'
+import { ghostPurchaseOrders, ghostSkus, ghostVendorOrders } from '@/lib/caseflow-ghost'
 import type { CaseflowSession, CaseflowState } from '@/types/caseflow'
 import type { StatisticsCardProps } from '@/views/pages/dashboard/statistics-card-03'
 
 export function getDashboardStatistics(session: CaseflowSession, state: CaseflowState): StatisticsCardProps[] {
-  const published = state.skus.filter(sku => sku.publicationStatus === 'Published').length
-  const outOfStock = state.skus.filter(sku => sku.stockStatus === 'Out of Stock').length
+  const catalog = ghostSkus(state)
+  const published = catalog.filter(sku => sku.publicationStatus === 'Published').length
+  const outOfStock = catalog.filter(sku => sku.stockStatus === 'Out of Stock').length
 
   if (session.role === 'vendor') {
-    const orders = state.orders.filter(order => order.retailerId === session.actorId)
+    const orders = ghostVendorOrders(state).filter(order => order.retailerId === session.actorId)
 
     return [
       {
@@ -50,13 +52,13 @@ export function getDashboardStatistics(session: CaseflowSession, state: Caseflow
   }
 
   if (session.role === 'manufacturer') {
-    const pos = state.purchaseOrders.filter(po => po.manufacturerId === session.actorId)
+    const pos = ghostPurchaseOrders(state).filter(po => po.manufacturerId === session.actorId)
 
     return [
       {
         icon: <RiBox1Line />,
         title: 'Assigned products',
-        value: String(state.skus.filter(sku => sku.manufacturerId === session.actorId).length),
+        value: String(ghostSkus(state).filter(sku => sku.manufacturerId === session.actorId).length),
         trend: 'up',
         changePercentage: 'Fixture',
         badgeContent: 'Own SKUs'
@@ -65,7 +67,7 @@ export function getDashboardStatistics(session: CaseflowSession, state: Caseflow
         icon: <RiStoreLine />,
         title: 'Published',
         value: String(
-          state.skus.filter(sku => sku.manufacturerId === session.actorId && sku.publicationStatus === 'Published')
+          ghostSkus(state).filter(sku => sku.manufacturerId === session.actorId && sku.publicationStatus === 'Published')
             .length
         ),
         trend: 'up',
@@ -95,7 +97,7 @@ export function getDashboardStatistics(session: CaseflowSession, state: Caseflow
     {
       icon: <RiShoppingCartLine />,
       title: 'Total orders',
-      value: String(state.orders.length),
+      value: String(ghostVendorOrders(state).length),
       trend: 'up',
       changePercentage: 'Fixture',
       badgeContent: 'Vendor orders'
@@ -103,14 +105,14 @@ export function getDashboardStatistics(session: CaseflowSession, state: Caseflow
     {
       icon: <RiTruckLine />,
       title: 'Pending orders',
-      value: String(state.orders.filter(order => order.shippingStatus === 'Pending').length),
+      value: String(ghostVendorOrders(state).filter(order => order.shippingStatus === 'Pending').length),
       trend: 'up',
       changePercentage: 'Fixture',
       badgeContent: 'Shipping'
     },
     {
       icon: <RiBox1Line />,
-      title: 'Published products',
+      title: 'Published Ghost Energy',
       value: String(published),
       trend: 'up',
       changePercentage: 'Fixture',
@@ -130,7 +132,7 @@ export function getDashboardStatistics(session: CaseflowSession, state: Caseflow
 export function getPopularProducts(state: CaseflowState) {
   const sold = getCasesSoldBySku(state)
 
-  return state.skus
+  return ghostSkus(state)
     .filter(sku => (sold.get(sku.id) ?? 0) > 0)
     .sort((left, right) => (sold.get(right.id) ?? 0) - (sold.get(left.id) ?? 0))
     .slice(0, 5)

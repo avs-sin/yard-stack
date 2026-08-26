@@ -19,7 +19,7 @@ import { Textarea } from '@/components/ui/textarea'
 // Store Imports
 import { useCategoryStore } from '@/store/category-store'
 
-const PARENT_CATEGORIES = ['Household', 'Management', 'Electronics', 'Office', 'Automotive'] as const
+const PARENT_CATEGORIES = ['Energy Drinks'] as const
 const STATUSES = ['Active', 'Expired', 'Inactive'] as const
 
 const addCategorySchema = z.object({

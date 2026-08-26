@@ -20,8 +20,7 @@ const distributorNav: NavigationSection[] = [
     items: [
       { title: 'Product List', href: '/distributor/products' },
       { title: 'Add Product', href: '/products/add' },
-      { title: 'Category List', href: '/products/categories-list' },
-      { title: 'Discount Coupons', href: '/products/discount-coupons' }
+      { title: 'Category List', href: '/products/categories-list' }
     ]
   },
   {
@@ -49,7 +48,6 @@ const distributorNav: NavigationSection[] = [
     icon: <RiStoreLine className='size-4 shrink-0' />,
     items: [
       { title: 'Manufacturer List', href: '/vendor/list' },
-      { title: 'Add Manufacturer', href: '/vendor/create' },
       { title: 'Manufacturer Details', href: '/vendor/details' }
     ]
   },

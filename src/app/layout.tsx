@@ -31,27 +31,27 @@ const notoSansHeading = Noto_Sans({ subsets: ['latin'], variable: '--font-headin
 
 export const metadata: Metadata = {
   title: {
-    default: `${themeConfig.templateName} - Shadcn UI eCommerce Admin Dashboard Template`,
+    default: `${themeConfig.templateName} — Next Wave Beverage`,
     template: `%s | ${themeConfig.templateName}`
   },
   description:
-    'Manage products, orders, customers, and analytics effortlessly with our Shadcn eCommerce Admin Dashboard Template built for modern stores.',
-  keywords: ['shadcn ecommerce dashboard', 'shadcn ecommerce admin dashboard', 'shadcn ecommerce dashboard template'],
-  metadataBase: new URL('https://shadcn-nextjs-commerceo-admin-template.vercel.app/'),
+    'Ghost Energy catalog, purchase orders, and Tuscan Cove restaurant restocks across the Next Wave Beverage, Tuscan Cove, and Ghost Energy portals.',
+  keywords: ['Ghost Energy', 'Next Wave Beverage', 'Tuscan Cove', 'energy drinks', 'purchase orders'],
+  metadataBase: new URL('https://yard-stack-lyonx.vercel.app'),
   openGraph: {
-    title: `${themeConfig.templateName} - Shadcn UI eCommerce Admin Dashboard Template`,
+    title: `${themeConfig.templateName} — Next Wave Beverage`,
     description:
-      'Manage products, orders, customers, and analytics effortlessly with our Shadcn eCommerce Admin Dashboard Template built for modern stores.',
-    url: 'https://shadcn-nextjs-commerceo-admin-template.vercel.app/',
+      'Ghost Energy catalog, purchase orders, and Tuscan Cove restaurant restocks across the Next Wave Beverage, Tuscan Cove, and Ghost Energy portals.',
+    url: 'https://yard-stack-lyonx.vercel.app',
     siteName: themeConfig.templateName,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${themeConfig.templateName} Dashboard` }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${themeConfig.templateName} portals` }],
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${themeConfig.templateName} - Shadcn UI eCommerce Admin Dashboard Template`,
+    title: `${themeConfig.templateName} — Next Wave Beverage`,
     description:
-      'Manage products, orders, customers, and analytics effortlessly with our Shadcn eCommerce Admin Dashboard Template built for modern stores.',
+      'Ghost Energy catalog, purchase orders, and Tuscan Cove restaurant restocks across the Next Wave Beverage, Tuscan Cove, and Ghost Energy portals.',
     images: ['/og-image.png']
   }
 }

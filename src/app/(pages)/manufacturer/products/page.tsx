@@ -7,6 +7,9 @@ const ManufacturerProductsPage = async () => {
 
   return (
     <ContentCard>
+      <p className='text-muted-foreground mb-4 text-sm'>
+        Ghost Energy SKUs only. Matching purchase orders stay on the purchase-order list.
+      </p>
       <ProductListView products={products} mode='supplier' />
     </ContentCard>
   )

@@ -17,7 +17,7 @@
  */
 
 const themeConfig = {
-  templateName: 'CommerceO',
+  templateName: 'Ghost Energy',
   homePageUrl: '/',
   settingsCookieName: 'shadcn-next-admin-settings',
   mode: 'system', // 'system' | 'light' | 'dark'

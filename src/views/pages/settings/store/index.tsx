@@ -14,6 +14,9 @@ import { InputGroup, InputGroupInput, InputGroupAddon } from '@/components/ui/in
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
+import { useCaseflowSession } from '@/contexts/caseflow-session-context'
+import { getStoreSettingsDefaults } from '@/lib/caseflow-brand'
+
 import SettingsLayout from '../settings-layout'
 
 const countryItems = [
@@ -73,28 +76,30 @@ const currencyItems = [
 ]
 
 const StoreDetailsView = () => {
-  // States
-  const [storeName, setStoreName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [contactEmail, setContactEmail] = useState('')
-  const [senderEmail, setSenderEmail] = useState('')
+  const { session } = useCaseflowSession()
+  const defaults = getStoreSettingsDefaults(session?.role)
 
-  const [legalName, setLegalName] = useState('')
+  const [storeName, setStoreName] = useState(defaults.storeName)
+  const [phone, setPhone] = useState(defaults.phone)
+  const [contactEmail, setContactEmail] = useState(defaults.contactEmail)
+  const [senderEmail, setSenderEmail] = useState(defaults.senderEmail)
+
+  const [legalName, setLegalName] = useState(defaults.legalName)
   const [country, setCountry] = useState('US')
-  const [address, setAddress] = useState('')
+  const [address, setAddress] = useState(defaults.address)
   const [apartment, setApartment] = useState('')
-  const [city, setCity] = useState('')
-  const [state, setState] = useState('')
-  const [pinCode, setPinCode] = useState('')
+  const [city, setCity] = useState(defaults.city)
+  const [state, setState] = useState(defaults.state)
+  const [pinCode, setPinCode] = useState(defaults.pinCode)
 
-  const [timezone, setTimezone] = useState('GMT-05')
-  const [unitSystem, setUnitSystem] = useState('metric')
-  const [weightUnit, setWeightUnit] = useState('kg')
+  const [timezone, setTimezone] = useState(defaults.timezone)
+  const [unitSystem, setUnitSystem] = useState('us_customary')
+  const [weightUnit, setWeightUnit] = useState('lb')
 
   const [currency, setCurrency] = useState('USD')
 
-  const [orderPrefix, setOrderPrefix] = useState('')
-  const [orderSuffix, setOrderSuffix] = useState('')
+  const [orderPrefix, setOrderPrefix] = useState('5430')
+  const [orderSuffix, setOrderSuffix] = useState(defaults.orderSuffix)
 
   return (
     <SettingsLayout>
@@ -111,7 +116,7 @@ const StoreDetailsView = () => {
                 <Input
                   id='store-name'
                   type='text'
-                  placeholder='John Doe'
+                  placeholder={defaults.storeName}
                   value={storeName}
                   onChange={e => setStoreName(e.target.value)}
                 />
@@ -131,7 +136,7 @@ const StoreDetailsView = () => {
                 <Input
                   id='contact-email'
                   type='email'
-                  placeholder='johndoe@gmail.com'
+                  placeholder={defaults.contactEmail}
                   value={contactEmail}
                   onChange={e => setContactEmail(e.target.value)}
                 />
@@ -141,7 +146,7 @@ const StoreDetailsView = () => {
                 <Input
                   id='sender-email'
                   type='email'
-                  placeholder='johndoe@gmail.com'
+                  placeholder={defaults.senderEmail}
                   value={senderEmail}
                   onChange={e => setSenderEmail(e.target.value)}
                 />
@@ -149,7 +154,7 @@ const StoreDetailsView = () => {
             </div>
             <div className='border-warning/20 bg-warning/10 text-warning flex items-start gap-3 rounded-lg border p-4 text-sm'>
               <RiBellLine className='mt-0.5 size-4 shrink-0' />
-              <p className='font-medium'>Confirm that you have access to johndoe@gmail.com in sender email settings.</p>
+              <p className='font-medium'>Confirm that you have access to {defaults.senderEmail} in sender email settings.</p>
             </div>
             <div className='flex justify-end'>
               <Button>Save changes</Button>
@@ -169,7 +174,7 @@ const StoreDetailsView = () => {
                 <Input
                   id='legal-name'
                   type='text'
-                  placeholder='Acme Inc.'
+                  placeholder={defaults.legalName}
                   value={legalName}
                   onChange={e => setLegalName(e.target.value)}
                 />
@@ -196,7 +201,7 @@ const StoreDetailsView = () => {
                 <Input
                   id='address'
                   type='text'
-                  placeholder='123 Main St'
+                  placeholder={defaults.address}
                   value={address}
                   onChange={e => setAddress(e.target.value)}
                 />
@@ -217,7 +222,7 @@ const StoreDetailsView = () => {
                   <Input
                     id='city'
                     type='text'
-                    placeholder='New York'
+                    placeholder={defaults.city}
                     value={city}
                     onChange={e => setCity(e.target.value)}
                   />
@@ -227,7 +232,7 @@ const StoreDetailsView = () => {
                   <Input
                     id='state'
                     type='text'
-                    placeholder='NY'
+                    placeholder={defaults.state}
                     value={state}
                     onChange={e => setState(e.target.value)}
                   />
@@ -237,7 +242,7 @@ const StoreDetailsView = () => {
                   <Input
                     id='pin-code'
                     type='text'
-                    placeholder='10001'
+                    placeholder={defaults.pinCode}
                     value={pinCode}
                     onChange={e => setPinCode(e.target.value)}
                   />
@@ -384,7 +389,9 @@ const StoreDetailsView = () => {
                 />
               </div>
             </div>
-            <p className='text-muted-foreground mt-2 text-sm'>Your order ID will appear as #1001, #1002, #1003 ...</p>
+            <p className='text-muted-foreground mt-2 text-sm'>
+              Restaurant restocks use 5431–5436. Ghost Energy purchase orders keep the -GHOST suffix.
+            </p>
             <div className='flex justify-end'>
               <Button>Save changes</Button>
             </div>

@@ -59,7 +59,7 @@ const RegisterV2 = () => {
 
             <div>
               <h2 className='mb-1.5 text-2xl font-semibold'>Sign Up to {themeConfig.templateName}</h2>
-              <p className='text-muted-foreground'>Ship Faster and Focus on Growth.</p>
+              <p className='text-muted-foreground'>Ghost Energy portals for Next Wave Beverage and Tuscan Cove.</p>
             </div>
 
             {/* Form */}

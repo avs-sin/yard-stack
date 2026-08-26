@@ -34,6 +34,7 @@ describe('placeOrder', () => {
     expect(result.order.paymentStatus).toBe('Pending')
     expect(result.purchaseOrders).toHaveLength(1)
     expect(result.purchaseOrders[0]?.poNumber).toBe('5435-GHOST')
+    expect(result.purchaseOrders[0]?.manufacturerName).toBe('Ghost Energy')
     expect(result.purchaseOrders[0]?.lines).toHaveLength(1)
   })
 

@@ -30,26 +30,20 @@ const Organize = () => {
           name='vendor'
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor={`${id}-vendor`}>Vendor</FormLabel>
+              <FormLabel htmlFor={`${id}-vendor`}>Manufacturer</FormLabel>
               <Select
-                items={[
-                  { label: "Men's Clothing", value: 'MC' },
-                  { label: "Women's Clothing", value: 'WC' },
-                  { label: "Kid's Clothing", value: 'KC' }
-                ]}
+                items={[{ label: 'Ghost Energy', value: 'ghost-energy' }]}
                 value={field.value ?? ''}
                 onValueChange={field.onChange}
               >
                 <FormControl>
                   <SelectTrigger id={`${id}-vendor`} className='w-full'>
-                    <SelectValue placeholder='Select Vendor' />
+                    <SelectValue placeholder='Ghost Energy' />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent alignItemWithTrigger={false}>
                   <SelectGroup>
-                    <SelectItem value='MC'>Men&apos;s Clothing</SelectItem>
-                    <SelectItem value='WC'>Women&apos;s Clothing</SelectItem>
-                    <SelectItem value='KC'>Kid&apos;s Clothing</SelectItem>
+                    <SelectItem value='ghost-energy'>Ghost Energy</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
@@ -66,10 +60,7 @@ const Organize = () => {
               <FormLabel htmlFor={`${id}-category`}>Category</FormLabel>
               <div className='flex w-full gap-2'>
                 <Select
-                  items={['Household', 'Management', 'Electronics', 'Office', 'Automotive'].map(c => ({
-                    label: c,
-                    value: c
-                  }))}
+                  items={[{ label: 'Energy Drinks', value: 'Energy Drinks' }]}
                   value={field.value ?? ''}
                   onValueChange={field.onChange}
                 >
@@ -80,11 +71,7 @@ const Organize = () => {
                   </FormControl>
                   <SelectContent alignItemWithTrigger={false}>
                     <SelectGroup>
-                      {['Household', 'Management', 'Electronics', 'Office', 'Automotive'].map(c => (
-                        <SelectItem key={c} value={c}>
-                          {c}
-                        </SelectItem>
-                      ))}
+                      <SelectItem value='Energy Drinks'>Energy Drinks</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -105,9 +92,9 @@ const Organize = () => {
               <FormLabel htmlFor={`${id}-collection`}>Collection</FormLabel>
               <Select
                 items={[
-                  { label: "Men's Clothing", value: 'MC' },
-                  { label: "Women's Clothing", value: 'WC' },
-                  { label: "Kid's Clothing", value: 'KC' }
+                  { label: 'RTD Energy', value: 'rtd-energy' },
+                  { label: '24-pack', value: '24-pack' },
+                  { label: 'Single', value: 'single' }
                 ]}
                 value={field.value ?? ''}
                 onValueChange={field.onChange}
@@ -119,9 +106,9 @@ const Organize = () => {
                 </FormControl>
                 <SelectContent alignItemWithTrigger={false}>
                   <SelectGroup>
-                    <SelectItem value='MC'>Men&apos;s Clothing</SelectItem>
-                    <SelectItem value='WC'>Women&apos;s Clothing</SelectItem>
-                    <SelectItem value='KC'>Kid&apos;s Clothing</SelectItem>
+                    <SelectItem value='rtd-energy'>RTD Energy</SelectItem>
+                    <SelectItem value='24-pack'>24-pack</SelectItem>
+                    <SelectItem value='single'>Single</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>

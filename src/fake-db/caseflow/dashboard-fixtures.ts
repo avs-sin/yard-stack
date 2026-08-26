@@ -2,6 +2,7 @@ import { formatCents } from '@/domain/money'
 import { vendorOrderToOrder } from '@/fake-db/caseflow/adapters'
 import { CASEFLOW_IDS } from '@/fake-db/caseflow/ids'
 import { createCaseflowSeed } from '@/fake-db/caseflow/seed'
+import { ghostSkus, ghostVendorOrders } from '@/lib/caseflow-ghost'
 import type { CaseflowState, ShippingStatus, VendorOrder } from '@/types/caseflow'
 import type { Order } from '@/types/order'
 
@@ -23,7 +24,7 @@ export type DashboardShipment = {
 }
 
 function restaurantOrders(state: CaseflowState) {
-  return state.orders.filter(order => order.retailerId === CASEFLOW_IDS.retailer)
+  return ghostVendorOrders(state).filter(order => order.retailerId === CASEFLOW_IDS.retailer)
 }
 
 function totalCents(orders: VendorOrder[]) {
@@ -214,9 +215,10 @@ export function getOrderListStats(state: CaseflowState = createCaseflowSeed()) {
 }
 
 export function getProductListStats(state: CaseflowState = createCaseflowSeed()) {
-  const published = state.skus.filter(sku => sku.publicationStatus === 'Published').length
-  const inStock = state.skus.filter(sku => sku.stockStatus === 'In Stock').length
-  const outOfStock = state.skus.filter(sku => sku.stockStatus === 'Out of Stock').length
+  const skus = ghostSkus(state)
+  const published = skus.filter(sku => sku.publicationStatus === 'Published').length
+  const inStock = skus.filter(sku => sku.stockStatus === 'In Stock').length
+  const outOfStock = skus.filter(sku => sku.stockStatus === 'Out of Stock').length
   const orders = restaurantOrders(state)
 
   return [
@@ -250,7 +252,7 @@ export function getVendorListStats(state: CaseflowState = createCaseflowSeed()) 
     { label: 'Manufacturers', value: String(manufacturers.length) },
     { label: 'Restaurant spend', value: formatCents(totalCents(restaurantOrders(state))) },
     { label: 'On delivery', value: String(inTransit) },
-    { label: 'Assigned SKUs', value: String(state.skus.length) }
+    { label: 'Assigned SKUs', value: String(ghostSkus(state).length) }
   ]
 }
 

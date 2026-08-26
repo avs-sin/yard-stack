@@ -14,6 +14,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
+import { useCaseflowSession } from '@/contexts/caseflow-session-context'
+import { getLocationSettingsDefaults } from '@/lib/caseflow-brand'
+
 import SettingsLayout from '../settings-layout'
 
 const countryItems = [
@@ -40,15 +43,18 @@ const countryItems = [
 ]
 
 const LocationsView = () => {
-  // States
+  const { session } = useCaseflowSession()
+  const defaults = getLocationSettingsDefaults(session?.role)
+
   const [fulfillOnline, setFulfillOnline] = useState(true)
+  const [locationName, setLocationName] = useState(defaults.name)
   const [country, setCountry] = useState('US')
-  const [address, setAddress] = useState('')
+  const [address, setAddress] = useState(defaults.address)
   const [apartment, setApartment] = useState('')
-  const [phone, setPhone] = useState('')
-  const [city, setCity] = useState('')
-  const [state, setState] = useState('')
-  const [pinCode, setPinCode] = useState('')
+  const [phone, setPhone] = useState('Not provided')
+  const [city, setCity] = useState(defaults.city)
+  const [state, setState] = useState(defaults.state)
+  const [pinCode, setPinCode] = useState(defaults.pinCode)
 
   return (
     <SettingsLayout>
@@ -61,7 +67,12 @@ const LocationsView = () => {
           <CardContent className='space-y-4'>
             <div className='space-y-2'>
               <Label htmlFor='location-name'>Location Name</Label>
-              <Input id='location-name' placeholder='Shop location' />
+              <Input
+                id='location-name'
+                placeholder={defaults.name}
+                value={locationName}
+                onChange={e => setLocationName(e.target.value)}
+              />
             </div>
 
             <div className='flex items-center gap-2'>
@@ -108,7 +119,7 @@ const LocationsView = () => {
                 <Label htmlFor='address'>Address</Label>
                 <Input
                   id='address'
-                  placeholder='123 Main St'
+                  placeholder={defaults.address}
                   value={address}
                   onChange={e => setAddress(e.target.value)}
                 />
@@ -136,12 +147,12 @@ const LocationsView = () => {
 
               <div className='space-y-2'>
                 <Label htmlFor='city'>City</Label>
-                <Input id='city' placeholder='New York' value={city} onChange={e => setCity(e.target.value)} />
+                <Input id='city' placeholder={defaults.city} value={city} onChange={e => setCity(e.target.value)} />
               </div>
 
               <div className='space-y-2'>
                 <Label htmlFor='state'>State</Label>
-                <Input id='state' placeholder='NY' value={state} onChange={e => setState(e.target.value)} />
+                <Input id='state' placeholder={defaults.state} value={state} onChange={e => setState(e.target.value)} />
               </div>
 
               <div className='space-y-2'>
@@ -149,7 +160,7 @@ const LocationsView = () => {
                 <Input
                   id='pin-code'
                   type='number'
-                  placeholder='10001'
+                  placeholder={defaults.pinCode}
                   value={pinCode}
                   onChange={e => setPinCode(e.target.value)}
                 />

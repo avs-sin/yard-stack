@@ -9,7 +9,6 @@ import {
   RiUserLine,
   RiSettingsLine,
   RiGroupLine,
-  RiStarLine,
   RiStoreLine,
   RiShoppingBagLine,
   RiLogoutBoxLine
@@ -42,6 +41,13 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
   const displayName = getPortalBrandName(session?.role, 'Next Wave Beverage')
   const displayHandle = getPortalHandle(session?.role)
   const initials = getPortalInitials(session?.role)
+
+  const ordersHref =
+    session?.role === 'vendor'
+      ? '/vendor/orders'
+      : session?.role === 'manufacturer'
+        ? '/manufacturer/purchase-orders'
+        : '/distributor/orders'
 
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
@@ -85,15 +91,13 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
-          <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/settings/reviews' />}>
-            <RiStarLine className='text-foreground size-4' />
-            <span>Reviews</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/vendor/list' />}>
-            <RiStoreLine className='text-foreground size-4' />
-            <span>Vendors</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/order/list' />}>
+          {session?.role === 'distributor' && (
+            <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/vendor/list' />}>
+              <RiStoreLine className='text-foreground size-4' />
+              <span>Manufacturers</span>
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href={ordersHref} />}>
             <RiShoppingBagLine className='text-foreground size-4' />
             <span>Orders</span>
           </DropdownMenuItem>

@@ -33,7 +33,7 @@ const ProductInformation = () => {
                 <FormItem>
                   <FormLabel htmlFor={`${id}-name`}>Name</FormLabel>
                   <FormControl>
-                    <Input id={`${id}-name`} placeholder='Product title' {...field} />
+                    <Input id={`${id}-name`} placeholder='Tropical Mango' {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -47,7 +47,7 @@ const ProductInformation = () => {
               <FormItem>
                 <FormLabel htmlFor={`${id}-sku`}>SKU</FormLabel>
                 <FormControl>
-                  <Input id={`${id}-sku`} placeholder='SKU' {...field} />
+                    <Input id={`${id}-sku`} placeholder='FG-RTD-ENGY-TM8.4-24PK' {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -76,7 +76,7 @@ const ProductInformation = () => {
                   <FormControl>
                     <Textarea
                       id={`${id}-description`}
-                      placeholder='Product description'
+                      placeholder='Ghost Energy RTD energy drink sold by the case'
                       className='min-h-28'
                       {...field}
                     />

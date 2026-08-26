@@ -3,9 +3,6 @@
 // React Imports
 import { useState } from 'react'
 
-// Next Imports
-import Link from 'next/link'
-
 // Third-party Imports
 import type { ColumnDef, ColumnFiltersState, PaginationState } from '@tanstack/react-table'
 import {
@@ -17,7 +14,7 @@ import {
 } from '@tanstack/react-table'
 
 import { flexRender } from '@tanstack/react-table'
-import { RiFileExcelLine, RiFileTextLine, RiAddLine, RiSearchLine, RiStarLine, RiUploadLine } from '@remixicon/react'
+import { RiFileExcelLine, RiFileTextLine, RiSearchLine, RiStarLine, RiUploadLine } from '@remixicon/react'
 import Papa from 'papaparse'
 import * as XLSX from 'xlsx'
 
@@ -27,7 +24,7 @@ import type { Vendor, VendorStatus } from '@/types/vendor'
 // Component Imports
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
   DropdownMenu,
@@ -281,10 +278,6 @@ const VendorTable = ({ data }: { data: Vendor[] }) => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Link href='/vendor/create' className={buttonVariants()}>
-              <RiAddLine className='size-4' />
-              <span className='max-sm:hidden'>Add Vendor</span>
-            </Link>
           </div>
         </div>
       </div>
