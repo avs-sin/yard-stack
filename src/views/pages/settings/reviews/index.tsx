@@ -16,16 +16,23 @@ import { type ChartConfig, ChartContainer } from '@/components/ui/chart'
 
 import ReviewTable from './table/review-table'
 
-const starBars = [
-  { label: '5 Star', value: 100, count: 124 },
-  { label: '4 Star', value: 75, count: 40 },
-  { label: '3 Star', value: 50, count: 12 },
-  { label: '2 Star', value: 25, count: 7 },
-  { label: '1 Star', value: 10, count: 2 }
-]
+function reviewSummary(reviews: Review[]) {
+  const counts = [5, 4, 3, 2, 1].map(star => reviews.filter(review => review.rating === star).length)
+  const max = Math.max(...counts, 1)
+  const average = reviews.length === 0 ? 0 : reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
+  const positive = reviews.filter(review => review.rating >= 4).length
 
-// ─── Review statistics chart ───────────────────────────────────────────────────
-const POSITIVE_PCT = 87
+  return {
+    average,
+    counts,
+    starBars: [5, 4, 3, 2, 1].map((star, index) => ({
+      label: `${star} Star`,
+      value: Math.round((counts[index] / max) * 100),
+      count: counts[index]
+    })),
+    positivePct: reviews.length === 0 ? 0 : Math.round((positive / reviews.length) * 100)
+  }
+}
 
 const reviewChartData = [
   { day: 'M', value: 3 },
@@ -45,6 +52,8 @@ type Props = {
 }
 
 const ReviewsView = ({ reviews }: Props) => {
+  const summary = reviewSummary(reviews)
+
   return (
     <div className='space-y-6'>
       <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
@@ -53,15 +62,15 @@ const ReviewsView = ({ reviews }: Props) => {
             <div className='grid grid-cols-1 gap-6 sm:grid-cols-2'>
               <div className='border-border flex flex-col gap-3 max-sm:border-b max-sm:pb-6 sm:border-r sm:pr-6'>
                 <div className='flex items-center gap-2'>
-                  <h3 className='text-primary text-3xl font-medium'>4.89</h3>
+                  <h3 className='text-primary text-3xl font-medium'>{summary.average.toFixed(2)}</h3>
                   <RiStarLine className='text-primary fill-primary size-7' />
                 </div>
-                <p className='font-medium'>Total 187 reviews</p>
-                <p className='text-muted-foreground text-sm'>All reviews are from genuine customers</p>
-                <Badge className='bg-primary/10 text-primary w-fit border-none'>+5 This week</Badge>
+                <p className='font-medium'>Total {reviews.length} reviews</p>
+                <p className='text-muted-foreground text-sm'>Ghost Energy flavor notes from Tuscan Cove</p>
+                <Badge className='bg-primary/10 text-primary w-fit border-none'>July–August 2026</Badge>
               </div>
               <div className='flex flex-col gap-3'>
-                {starBars.map(bar => (
+                {summary.starBars.map(bar => (
                   <div key={bar.label} className='flex items-center gap-2'>
                     <p className='text-muted-foreground w-10 shrink-0 text-sm'>{bar.label}</p>
                     <Progress value={bar.value} className='flex-1 **:data-[slot=progress-track]:h-2' />
@@ -80,13 +89,13 @@ const ReviewsView = ({ reviews }: Props) => {
                 <div>
                   <h5 className='text-lg font-medium'>Review statistics</h5>
                   <div className='mt-2 flex flex-wrap items-center gap-2'>
-                    <span className='text-sm'>12 New reviews</span>
-                    <Badge className='bg-primary/10 text-primary border-none'>+8.4%</Badge>
+                    <span className='text-sm'>{reviews.length} Ghost Energy reviews</span>
+                    <Badge className='bg-primary/10 text-primary border-none'>Tuscan Cove</Badge>
                   </div>
                 </div>
                 <div>
                   <p className='text-sm'>
-                    <span className='text-primary font-semibold'>{POSITIVE_PCT}%</span> Positive reviews
+                    <span className='text-primary font-semibold'>{summary.positivePct}%</span> Positive reviews
                   </p>
                   <p className='text-muted-foreground mt-1 text-sm font-medium'>Weekly Report</p>
                 </div>

@@ -4,12 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 const products = [
-  { name: 'Oneplus 10', detail: 'Storage: 128gb', price: '$896', qty: 3, total: 2688, image: 'oneplus.webp' },
-  { name: 'Nike Air Jordan', detail: 'Size: 8UK', price: '$392', qty: 1, total: 392, image: 'nikejordan.webp' },
-  { name: 'Wooden Chair', detail: 'Material: Wooden', price: '$841', qty: 2, total: 1682, image: 'woodenchair.webp' },
-  { name: 'Face Cream', detail: 'Gender: Women', price: '$813', qty: 2, total: 1626, image: 'facecream.webp' },
-  { name: 'Magic Mouse', detail: 'Tech: Mouse', price: '$500', qty: 12, total: 500, image: 'magic-mouse.webp' },
-  { name: 'iMac', detail: 'M2 Pro', price: '$999', qty: 10, total: 1500, image: 'imac-pro.webp' }
+  { name: 'Tropical Mango', detail: 'Ghost Energy · 24-pack', price: '$52.80', qty: 2, total: 105.6, image: '../ecommerce-products/tropical-mango.webp' }
 ]
 
 const TrackingOrderItemsTable = () => {

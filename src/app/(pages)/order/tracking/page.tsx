@@ -1,13 +1,7 @@
-// Component Imports
-import ContentCard from '@/components/layout/content-card'
-import OrderTrackingView from '@/views/pages/order/order-tracking'
+import { redirect } from 'next/navigation'
 
 const OrderTrackingPage = () => {
-  return (
-    <ContentCard>
-      <OrderTrackingView />
-    </ContentCard>
-  )
+  redirect('/distributor/orders/5434/tracking')
 }
 
 export default OrderTrackingPage

@@ -1,13 +1,7 @@
-// Component Imports
-import ContentCard from '@/components/layout/content-card'
-import OrderDetailsView from '@/views/pages/order/order-details'
+import { redirect } from 'next/navigation'
 
 const OrderDetailsPage = () => {
-  return (
-    <ContentCard>
-      <OrderDetailsView />
-    </ContentCard>
-  )
+  redirect('/distributor/orders/5434')
 }
 
 export default OrderDetailsPage

@@ -27,15 +27,15 @@ import ReferralTable from './table/referral-table'
 
 const statCards = [
   {
-    value: '$24,983',
-    label: 'Total Earning',
+    value: '$554.40',
+    label: 'Ghost Energy restocks',
     icon: RiMoneyDollarCircleLine,
     bg: 'bg-primary/10',
     color: 'text-primary'
   },
-  { value: '$8,647', label: 'Unpaid Earning', icon: RiGiftLine, bg: 'bg-success/10', color: 'text-success' },
-  { value: '2,367', label: 'Signups', icon: RiUserLine, bg: 'bg-destructive/10', color: 'text-destructive' },
-  { value: '4.5%', label: 'Conversion Rate', icon: RiInfinityLine, bg: 'bg-info/10', color: 'text-info' }
+  { value: '$0', label: 'Unpaid Earning', icon: RiGiftLine, bg: 'bg-success/10', color: 'text-success' },
+  { value: '3', label: 'Accounts', icon: RiUserLine, bg: 'bg-destructive/10', color: 'text-destructive' },
+  { value: '6', label: 'July–August orders', icon: RiInfinityLine, bg: 'bg-info/10', color: 'text-info' }
 ]
 
 const howToSteps = [
