@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "filename": "lava-espresso-martini-studio.png",
+  "sku": "sku_lava_espresso_martini",
+  "kind": "bottle",
+  "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, coffee beans, portafilter, leaves, extra props, people, text overlays, or watermarks. Rephotograph the attached official LAVA Espresso Martini Mix 1L bottle only. Keep the tall dark glass bottle, black cap, and official matte black label exactly: LAVA wordmark, ESPRESSO MARTINI MIX, MADE WITH COLD BREW ESPRESSO, HANDCRAFTED ARTISAN band, CONTAINS CAFFEINE badge, NON-ALCOHOLIC ONE LITER. 3/4 front-right hero. Do not invent a new bottle or rewrite the label.",
+  "model": "openai/gpt-image-2",
+  "quality": "high",
+  "size": "1024x1024",
+  "method": "edit",
+  "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/lava-espresso-martini-studio.png",
+  "bytes": 1125570,
+  "auth_method": "VERCEL_OIDC_TOKEN",
+  "usage": {
+    "total_tokens": 8221,
+    "input_tokens": 1197,
+    "output_tokens": 7024,
+    "input_tokens_details": {
+      "text_tokens": 173,
+      "image_tokens": 1024
+    }
+  },
+  "estimated_usd": 0.219777,
+  "cost_usd": {
+    "input_usd": 0.009057,
+    "output_usd": 0.21072,
+    "estimated_usd": 0.219777
+  },
+  "provider_headers": {
+    "x-vercel-cache": "MISS",
+    "x-vercel-id": "sfo1::cle1::fsh68-1787733010984-ea5bab718568"
+  }
+}

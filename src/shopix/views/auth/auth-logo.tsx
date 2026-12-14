@@ -1,14 +1,11 @@
-// Next Imports
 import Link from 'next/link'
 
-// SVGs Imports
-import Logo from '@/shopix/assets/svg/logo'
+import StoreBrandLockup from '@/shopix/components/layout/store-brand-lockup'
 
 const AuthLogo = () => {
   return (
-    <Link href='/store' className='flex items-center justify-center gap-2'>
-      <Logo className='text-primary size-7' />
-      <span className='text-xl leading-6.5 font-semibold'>Shopix</span>
+    <Link href='/store' className='inline-flex items-center justify-center'>
+      <StoreBrandLockup />
     </Link>
   )
 }

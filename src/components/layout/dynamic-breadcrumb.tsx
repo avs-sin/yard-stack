@@ -69,7 +69,6 @@ const SEGMENT_LABELS: Record<string, string> = {
 const SEGMENT_HREFS: Record<string, string> = {
   distributor: '/distributor',
   manufacturer: '/manufacturer',
-  customer: '/customer/all',
   vendor: '/vendor',
   settings: '/settings/store',
   user: '/user/profile'

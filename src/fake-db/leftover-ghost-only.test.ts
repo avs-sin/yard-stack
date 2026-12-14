@@ -69,6 +69,18 @@ describe('leftover template pages are Ghost Energy only', () => {
 
       expect(source).toMatch(/redirect\(/)
       expect(source).toMatch(/DISTRIBUTOR_VENDORS_HREF|vendorAccountHref/)
+      expect(source).toMatch(/getCaseflowSession/)
+      expect(source).toMatch(/redirect\('\/manufacturer'\)/)
+      expect(source).toMatch(/redirect\('\/vendor'\)|redirect\('\/vendor\/account'\)/)
+      expect(source).not.toMatch(
+        /CustomerAllView|CustomerOverviewView|CustomerSecurityView|CustomerBillingView|CustomerNotificationsView/
+      )
+
+      if (file.endsWith('/customer/all/page.tsx')) {
+        expect(source).toMatch(/redirect\('\/vendor'\)/)
+      } else {
+        expect(source).toMatch(/redirect\('\/vendor\/account'\)/)
+      }
     }
   })
 
@@ -79,6 +91,9 @@ describe('leftover template pages are Ghost Energy only', () => {
       expect(source).toMatch(/redirect\(/)
       expect(source).toMatch(/\/distributor\/products/)
       expect(source).toMatch(/\/manufacturer\/products/)
+      expect(source).toMatch(/getCaseflowSession/)
+      expect(source).toMatch(/\/vendor\/catalog/)
+      expect(source).not.toMatch(/ProductListView|ProductAddView|ProductCategoryListView|DiscountCouponsView/)
     }
   })
 
@@ -88,6 +103,16 @@ describe('leftover template pages are Ghost Energy only', () => {
 
       expect(source).toMatch(/redirect\(/)
       expect(source).toMatch(/DISTRIBUTOR_MANUFACTURERS_HREF|manufacturerRecordHref/)
+      expect(source).toMatch(/getCaseflowSession/)
+      expect(source).toMatch(/redirect\('\/manufacturer'\)/)
+      expect(source).toMatch(/redirect\('\/vendor'\)|redirect\('\/vendor\/account'\)/)
+      expect(source).not.toMatch(/VendorListView|VendorDetailsView|VendorCreateView/)
+
+      if (file.endsWith('/vendor/details/page.tsx')) {
+        expect(source).toMatch(/redirect\('\/vendor\/account'\)/)
+      } else {
+        expect(source).toMatch(/redirect\('\/vendor'\)/)
+      }
     }
   })
 
@@ -106,6 +131,9 @@ describe('leftover template pages are Ghost Energy only', () => {
 
       expect(source).toMatch(/redirect\(/)
       expect(source).toMatch(/\/distributor\/orders/)
+      expect(source).toMatch(/getCaseflowSession/)
+      expect(source).toMatch(/\/manufacturer\/purchase-orders\/5434-GHOST/)
+      expect(source).toMatch(/\/vendor\/orders\/5434/)
       expect(source).not.toMatch(/OrderDetailsView|OrderTrackingView/)
     }
   })

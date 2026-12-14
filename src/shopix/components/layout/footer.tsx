@@ -13,7 +13,7 @@ import { Separator } from '@/shopix/components/ui/separator'
 import ContentLayout from '@/shopix/components/layout/content-layout'
 
 // SVGs Imports
-import EcommerceLogo from '@/assets/svg/next-wave-bev-logo'
+import StoreBrandLockup from '@/shopix/components/layout/store-brand-lockup'
 import YoutubeIcon from '@/shopix/assets/svg/youtube-icon'
 import FacebookIcon from '@/shopix/assets/svg/facebook-icon'
 import InstagramIcon from '@/shopix/assets/svg/instagram-icon'
@@ -50,9 +50,8 @@ const Footer = () => {
         <div className='grid max-xl:gap-8 md:grid-cols-2 lg:grid-cols-4'>
           {/* Company info */}
           <div className='space-y-8'>
-            <Link href='/store' className='flex items-center gap-1.5 text-xl font-semibold'>
-              <EcommerceLogo className='text-primary size-8' />
-              <span>Next Wave</span>
+            <Link href='/store' className='inline-flex items-center'>
+              <StoreBrandLockup />
             </Link>
             <ul className='space-y-3'>
               <li className='flex gap-2'>

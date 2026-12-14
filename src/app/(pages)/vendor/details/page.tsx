@@ -1,12 +1,10 @@
 import { redirect } from 'next/navigation'
 
-import ContentCard from '@/components/layout/content-card'
+import { getCaseflowSession } from '@/lib/caseflow-session'
 import {
   DISTRIBUTOR_MANUFACTURER_FIXTURE_ID,
   manufacturerRecordHref
 } from '@/lib/distributor-manufacturers'
-import { getCaseflowSession } from '@/lib/caseflow-session'
-import VendorDetailsView from '@/views/pages/vendor/vendor-details'
 
 const VendorDetailsPage = async () => {
   const session = await getCaseflowSession()
@@ -14,12 +12,8 @@ const VendorDetailsPage = async () => {
   if (!session || session.role === 'distributor') {
     redirect(manufacturerRecordHref(DISTRIBUTOR_MANUFACTURER_FIXTURE_ID))
   }
-
-  return (
-    <ContentCard>
-      <VendorDetailsView />
-    </ContentCard>
-  )
+  if (session.role === 'manufacturer') redirect('/manufacturer')
+  redirect('/vendor/account')
 }
 
 export default VendorDetailsPage

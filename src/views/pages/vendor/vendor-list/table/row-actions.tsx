@@ -13,6 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import { manufacturerRecordHref } from '@/lib/distributor-manufacturers'
 import { useVendorStore } from '@/store/vendor-store'
 
 const VendorRowActions = ({
@@ -23,7 +24,7 @@ const VendorRowActions = ({
   recordHref?: (id: number) => string
 }) => {
   const deleteRow = useVendorStore(s => s.deleteRow)
-  const href = recordHref?.(rowId) ?? '/vendor/details'
+  const href = recordHref?.(rowId) ?? manufacturerRecordHref(rowId)
 
   return (
     <DropdownMenu>

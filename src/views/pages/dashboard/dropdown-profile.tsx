@@ -8,7 +8,6 @@ import Link from 'next/link'
 import {
   RiUserLine,
   RiSettingsLine,
-  RiGroupLine,
   RiStoreLine,
   RiShoppingBagLine,
   RiLogoutBoxLine
@@ -73,7 +72,7 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
         <DropdownMenuGroup>
           <DropdownMenuItem
             className='gap-2.5 px-4 py-2.5 text-sm'
-            render={<Link href={isVendor ? '/vendor/account' : '/user/profile'} />}
+            render={<Link href={isVendor ? '/vendor/account' : '/settings/store'} />}
           >
             <RiUserLine className='text-foreground size-4' />
             <span>My account</span>
@@ -81,10 +80,6 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
           <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/settings/store' />}>
             <RiSettingsLine className='text-foreground size-4' />
             <span>Setting</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem className='gap-2.5 px-4 py-2.5 text-sm' render={<Link href='/user/teams' />}>
-            <RiGroupLine className='text-foreground size-4' />
-            <span>Manage team</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 

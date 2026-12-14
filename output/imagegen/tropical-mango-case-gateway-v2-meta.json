@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "status": 200,
+  "model": "openai/gpt-image-2",
+  "size": "1024x1024",
+  "quality": "high",
+  "output": "/Users/lyonx/Projects/yard-stack/output/imagegen/tropical-mango-case-gateway-v2.png",
+  "bytes": 1545610,
+  "headers": {
+    "x-vercel-cache": "MISS",
+    "x-vercel-id": "sfo1::cle1::kkpqc-1787732474367-afd990e016c7"
+  },
+  "usage": {
+    "total_tokens": 9755,
+    "input_tokens": 2731,
+    "output_tokens": 7024,
+    "input_tokens_details": {
+      "text_tokens": 186,
+      "image_tokens": 2545
+    }
+  },
+  "created": 1787732616,
+  "cost_usd": {
+    "vercel_list_5_30": 0.224375,
+    "openai_split_if_detailed": 0.23201,
+    "input": 0.013655,
+    "output": 0.21072
+  }
+}

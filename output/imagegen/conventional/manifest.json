@@ -1,0 +1,504 @@
+{
+  "model": "openai/gpt-image-2",
+  "quality": "medium",
+  "size": "1024x1024",
+  "auth_method": "VERCEL_OIDC_TOKEN",
+  "gateway": "https://ai-gateway.vercel.sh/v1",
+  "succeeded": 12,
+  "failed": 0,
+  "batch_estimated_usd": 0.859634,
+  "images": [
+    {
+      "ok": true,
+      "filename": "welchs-grape-studio.png",
+      "sku": "sku_welch_grape",
+      "kind": "can",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Welch's Grape slim can as a conventional can hero: 3/4 front-right, one can only. Deep vibrant purple body, vertical white GHOST script with black outline, Welch's GRAPE lockup and grape cluster. Silver aluminum rim and stay-tab.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/welchs-grape-studio.png",
+      "bytes": 1221509,
+      "usage": {
+        "total_tokens": 3424,
+        "input_tokens": 1668,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 147,
+          "image_tokens": 1521
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 1668,
+        "output_tokens": 1756,
+        "total_tokens": 3424,
+        "text_tokens": 147,
+        "image_tokens": 1521
+      },
+      "estimated_usd": 0.065583,
+      "cost_usd": {
+        "input_usd": 0.012903,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.065583
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::wmm5h-1787732383990-1e281ba1aa65"
+      },
+      "elapsed_sec": 51.49,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "welchs-grape-case-studio.png",
+      "sku": "sku_welch_grape",
+      "kind": "case",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Welch's Grape wholesale tray as a conventional case pack: open brown corrugated tray packed with matching purple Welch's Grape cans, 3/4 front-right. Keep official can artwork and tray identity.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/welchs-grape-case-studio.png",
+      "bytes": 1571001,
+      "usage": {
+        "total_tokens": 4933,
+        "input_tokens": 3177,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 135,
+          "image_tokens": 3042
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 3177,
+        "output_tokens": 1756,
+        "total_tokens": 4933,
+        "text_tokens": 135,
+        "image_tokens": 3042
+      },
+      "estimated_usd": 0.077691,
+      "cost_usd": {
+        "input_usd": 0.025011,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.077691
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::q29gk-1787732384009-25720889f248"
+      },
+      "elapsed_sec": 55.85,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "tropical-mango-studio.png",
+      "sku": "sku_tropical_mango",
+      "kind": "can",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Tropical Mango slim can as a conventional can hero: 3/4 front-right, one can only. Orange body, cyan/teal bands, vertical GHOST script, ghost mark, palm-tree sun badge, TROPICAL MANGO lettering. Silver aluminum rim and stay-tab.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/tropical-mango-studio.png",
+      "bytes": 1257669,
+      "usage": {
+        "total_tokens": 3427,
+        "input_tokens": 1671,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 150,
+          "image_tokens": 1521
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 1671,
+        "output_tokens": 1756,
+        "total_tokens": 3427,
+        "text_tokens": 150,
+        "image_tokens": 1521
+      },
+      "estimated_usd": 0.065598,
+      "cost_usd": {
+        "input_usd": 0.012918,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.065598
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::zzz2b-1787732383982-96c75d5f60ab"
+      },
+      "elapsed_sec": 49.89,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "tropical-mango-case-studio.png",
+      "sku": "sku_tropical_mango",
+      "kind": "case",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Tropical Mango wholesale tray as a conventional case pack: open brown corrugated tray packed with matching Tropical Mango cans, 3/4 front-right. Keep official can artwork and tray identity.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/tropical-mango-case-studio.png",
+      "bytes": 1389824,
+      "usage": {
+        "total_tokens": 4928,
+        "input_tokens": 3172,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 130,
+          "image_tokens": 3042
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 3172,
+        "output_tokens": 1756,
+        "total_tokens": 4928,
+        "text_tokens": 130,
+        "image_tokens": 3042
+      },
+      "estimated_usd": 0.077666,
+      "cost_usd": {
+        "input_usd": 0.024986,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.077666
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::s4n4m-1787732383990-4d6e71166d5a"
+      },
+      "elapsed_sec": 54.49,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "orange-cream-studio.png",
+      "sku": "sku_orange_cream",
+      "kind": "can",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Orange Cream slim can as a conventional can hero: 3/4 front-right, one can only. Orange top/bottom bands, cream torn-paper middle, black GHOST script, ghost mark, creamsicle badge, ORANGE CREAM lettering. Silver aluminum rim and stay-tab.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/orange-cream-studio.png",
+      "bytes": 1167434,
+      "usage": {
+        "total_tokens": 3427,
+        "input_tokens": 1671,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 150,
+          "image_tokens": 1521
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 1671,
+        "output_tokens": 1756,
+        "total_tokens": 3427,
+        "text_tokens": 150,
+        "image_tokens": 1521
+      },
+      "estimated_usd": 0.065598,
+      "cost_usd": {
+        "input_usd": 0.012918,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.065598
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::6bhnz-1787732383989-4843de023e4c"
+      },
+      "elapsed_sec": 56.14,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "orange-cream-case-studio.png",
+      "sku": "sku_orange_cream",
+      "kind": "case",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Orange Cream wholesale tray as a conventional case pack: open brown corrugated tray packed with matching Orange Cream cans, 3/4 front-right. Keep official can artwork and tray identity.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/orange-cream-case-studio.png",
+      "bytes": 1520775,
+      "usage": {
+        "total_tokens": 4928,
+        "input_tokens": 3172,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 130,
+          "image_tokens": 3042
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 3172,
+        "output_tokens": 1756,
+        "total_tokens": 4928,
+        "text_tokens": 130,
+        "image_tokens": 3042
+      },
+      "estimated_usd": 0.077666,
+      "cost_usd": {
+        "input_usd": 0.024986,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.077666
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::848x8-1787732433792-627c96e48d27"
+      },
+      "elapsed_sec": 51.74,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "original-grape-og-studio.png",
+      "sku": "sku_original_grape",
+      "kind": "can",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Original Grape OG slim can as a conventional can hero: 3/4 front-right, one can only. Matte white graffiti body, black GHOST script, OG smiley badge, ORIGINAL lettering. Do not recolor purple. Silver aluminum rim and stay-tab.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/original-grape-og-studio.png",
+      "bytes": 1194934,
+      "usage": {
+        "total_tokens": 3424,
+        "input_tokens": 1668,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 147,
+          "image_tokens": 1521
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 1668,
+        "output_tokens": 1756,
+        "total_tokens": 3424,
+        "text_tokens": 147,
+        "image_tokens": 1521
+      },
+      "estimated_usd": 0.065583,
+      "cost_usd": {
+        "input_usd": 0.012903,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.065583
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::t56vl-1787732435423-d5ee62c4de99"
+      },
+      "elapsed_sec": 49.36,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "original-grape-og-case-studio.png",
+      "sku": "sku_original_grape",
+      "kind": "case",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Original Grape OG wholesale tray as a conventional case pack: open brown corrugated tray packed with matching white Original OG cans, 3/4 front-right. Keep official can artwork and tray identity. Do not recolor purple.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/original-grape-og-case-studio.png",
+      "bytes": 1344795,
+      "usage": {
+        "total_tokens": 4937,
+        "input_tokens": 3181,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 139,
+          "image_tokens": 3042
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 3181,
+        "output_tokens": 1756,
+        "total_tokens": 4937,
+        "text_tokens": 139,
+        "image_tokens": 3042
+      },
+      "estimated_usd": 0.077711,
+      "cost_usd": {
+        "input_usd": 0.025031,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.077711
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::fsh68-1787732438393-cbb4393194ce"
+      },
+      "elapsed_sec": 48.35,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "strawberry-watermelon-studio.png",
+      "sku": "sku_strawberry_watermelon",
+      "kind": "can",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Strawberry Watermelon slim can as a conventional can hero: 3/4 front-right, one can only. Neon-pink body, lime-green bands, vertical GHOST script, ghost mascot, STRAWBERRY WATERMELON lettering. Silver aluminum rim and stay-tab.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/strawberry-watermelon-studio.png",
+      "bytes": 1189875,
+      "usage": {
+        "total_tokens": 3426,
+        "input_tokens": 1670,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 149,
+          "image_tokens": 1521
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 1670,
+        "output_tokens": 1756,
+        "total_tokens": 3426,
+        "text_tokens": 149,
+        "image_tokens": 1521
+      },
+      "estimated_usd": 0.065593,
+      "cost_usd": {
+        "input_usd": 0.012913,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.065593
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::dlbk6-1787732439752-13cca0f3a1af"
+      },
+      "elapsed_sec": 45.03,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "strawberry-watermelon-case-studio.png",
+      "sku": "sku_strawberry_watermelon",
+      "kind": "case",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy Strawberry Watermelon wholesale tray as a conventional case pack: open brown corrugated tray packed with matching pink/lime Strawberry Watermelon cans, 3/4 front-right. Keep official can artwork and tray identity.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/strawberry-watermelon-case-studio.png",
+      "bytes": 1630638,
+      "usage": {
+        "total_tokens": 4933,
+        "input_tokens": 3177,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 135,
+          "image_tokens": 3042
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 3177,
+        "output_tokens": 1756,
+        "total_tokens": 4933,
+        "text_tokens": 135,
+        "image_tokens": 3042
+      },
+      "estimated_usd": 0.077691,
+      "cost_usd": {
+        "input_usd": 0.025011,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.077691
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::6bhnz-1787732440041-f096192414e9"
+      },
+      "elapsed_sec": 48.21,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "og-colada-studio.png",
+      "sku": "sku_og_colada",
+      "kind": "can",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy OG Colada slim can as a conventional can hero: 3/4 front-right, one can only. Matte white body, pale yellow bands, vertical GHOST script, OG seal, ORIGINAL COLADA lettering. Silver aluminum rim and stay-tab.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/og-colada-studio.png",
+      "bytes": 1224573,
+      "usage": {
+        "total_tokens": 3420,
+        "input_tokens": 1664,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 143,
+          "image_tokens": 1521
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 1664,
+        "output_tokens": 1756,
+        "total_tokens": 3420,
+        "text_tokens": 143,
+        "image_tokens": 1521
+      },
+      "estimated_usd": 0.065563,
+      "cost_usd": {
+        "input_usd": 0.012883,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.065563
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::7v7rb-1787732484753-49f86c05ab3f"
+      },
+      "elapsed_sec": 45.19,
+      "fallback_note": null
+    },
+    {
+      "ok": true,
+      "filename": "og-colada-case-studio.png",
+      "sku": "sku_og_colada",
+      "kind": "case",
+      "prompt": "Clean wholesale/e-commerce studio product photography. Seamless light gray studio sweep. Soft even studio lighting. Subtle contact shadow. Single product, centered, square 1024 crop with even padding. No lifestyle, garnish, party clutter, extra props, people, text overlays, or watermarks. Do not invent a new Ghost can. Preserve official artwork, colors, logo, and lettering exactly. Rephotograph the attached official Ghost Energy OG Colada wholesale tray as a conventional case pack: open brown corrugated tray packed with matching white/yellow OG Colada cans, 3/4 front-right. Keep official can artwork and tray identity.",
+      "model": "openai/gpt-image-2",
+      "quality": "medium",
+      "size": "1024x1024",
+      "method": "edit",
+      "path": "/Users/lyonx/Projects/yard-stack/output/imagegen/conventional/og-colada-case-studio.png",
+      "bytes": 1575741,
+      "usage": {
+        "total_tokens": 4933,
+        "input_tokens": 3177,
+        "output_tokens": 1756,
+        "input_tokens_details": {
+          "text_tokens": 135,
+          "image_tokens": 3042
+        }
+      },
+      "usage_tokens": {
+        "input_tokens": 3177,
+        "output_tokens": 1756,
+        "total_tokens": 4933,
+        "text_tokens": 135,
+        "image_tokens": 3042
+      },
+      "estimated_usd": 0.077691,
+      "cost_usd": {
+        "input_usd": 0.025011,
+        "output_usd": 0.05268,
+        "estimated_usd": 0.077691
+      },
+      "provider_headers": {
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sfo1::cle1::lkkwd-1787732484789-4281d32b074d"
+      },
+      "elapsed_sec": 50.5,
+      "fallback_note": null
+    }
+  ]
+}
